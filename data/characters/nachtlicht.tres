@@ -15,14 +15,9 @@ script = ExtResource("2_fkp22")
 stat = &"hp_regen"
 value = 7.0
 
-[sub_resource type="Resource" id="Resource_r43lm"]
-script = ExtResource("2_fkp22")
-stat = &"damage_pct"
-value = -15.0
-
 [sub_resource type="Resource" id="Resource_mgteh"]
 script = ExtResource("3_dqui5")
-modifiers = Array[ExtResource("2_fkp22")]([SubResource("Resource_5gt3u"), SubResource("Resource_r43lm")])
+modifiers = Array[ExtResource("2_fkp22")]([SubResource("Resource_5gt3u")])
 
 [sub_resource type="Resource" id="Resource_qrgcg"]
 script = ExtResource("2_fkp22")

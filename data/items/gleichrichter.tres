@@ -9,7 +9,7 @@
 script = ExtResource("2_flmif")
 from_stat = &"attack_speed"
 to_stat = &"elemental_dmg"
-per = 5.0
+per = 6.0
 
 [resource]
 script = ExtResource("4_xiy3x")

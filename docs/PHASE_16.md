@@ -23,7 +23,8 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 27.12.2026 | 4a | #10 Start von Welle 1 |
 | 27.12.2026 | 4a | #13 Shop |
 | 27.12.2026 | 4a | Simulator kalibriert (Treffer je Angriff aus echten Wellen); Auswertung neu: Ranking dreht sich, absolute Werte unsicher |
-| 27.12.2026 | 4a | Verteidigung mit zwei Bots gemessen, Historie abgeglichen, Balancing-Tabelle vorgelegt; warte auf OK und die 4 Runs des Spielers |
+| 27.12.2026 | 4a | Verteidigung mit zwei Bots gemessen, Historie abgeglichen, Balancing-Tabelle vorgelegt und freigegeben |
+| 27.12.2026 | 4a | Balancing umgesetzt; warte auf die 4 Runs des Spielers |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -329,3 +330,25 @@ Die beiden sehr frühen Tode erklärt nur der Quadrat-Bot (und selbst der kaum f
 | 12 | Schwungrad | – | pro 6 % Tempo | unverändert | gezielter Build +13 Punkte, im Rahmen | (Abschwächung aus 8d bleibt) |
 | 3 | Sieg-Items | – | – | vorerst keine Änderung | Die „Fallen“ sind größtenteils Artefakte: Der Simulator rechnet Durchschlag und Abpraller aus Items nicht (Prismenlinse, Glasfaser gehen nur mit ihrem Schadensmalus ein), Werkstattkoffer und Zündspule wurden an Charakteren ohne Türme bzw. Brand getestet. Zuerst Durchschlag/Abpraller messen und mit passenden Builds testen. Blitzableiter (+1 Punkt) bleibt ein Kandidat. | |
 | 2 | Schwierigkeitskurve | Zielwerte | – | Vorschlag S0 ~80 %, S3 ~50 %, S5 ~30 % | mit allen Vorschlägen (Mitte) 74 / 29 / 13 %; endgültige Ziele und Hebel nach den Runs | |
+
+### Umsetzung der Balancing-Tabelle (27.12.2026)
+
+Vom Spieler freigegeben und umgesetzt (Commit „Balancing: kalibrierter Simulator (Phase 16)“). Abweichungen von der Tabelle:
+- **Tier-Faustregel** (T2/T3/T4 = T1 × 1,5 / 2,2 / 3,2, gerundet, Tier I ganzzahlig; Test `test_new_weapons.gd`) eingehalten, deshalb leicht gerundet: Kristallstab 12/18/26/38, Voodoo-Nadel 4/6/9/13, Taschenlampenstrahl 10/15/22/32, Lötkolben 9/14/20/29, Batterie-Schleuder 11/17/24/35, Funkenfaust 7/11/15/22 (höchstens ±4 % zur Tabelle).
+- **Feuerzeugwerfer:** Tier I bleibt 2 (ganzzahlig), die Abschwächung (−14 % Schaden pro Sekunde) läuft über die Abklingzeit 0,25/0,23/0,21/0,20 → 0,29/0,27/0,25/0,23 s.
+- Nicht übernommen (wie in der Tabelle vermerkt): Vampirbirne-HP-Verlust, Zündkerze-Brandschaden.
+- Texte angepasst: Synergie-Hinweise (Smartbulb ohne Schadensmalus, Discokugel −25 %, Halogenstrahler +40 %, Drohnenleuchte +15 Technik, Lampenhammer 1,7 s), vier neue Hinweise für die zurückgetauschten Startwaffen, GDD Abschnitt 10.
+- Kalibrierung: nachgemessene Treffer je Angriff der geänderten Waffen übernommen (Feuerzeugwerfer behält die Originalwerte, weil der Schaden je Treffer gleich blieb).
+
+**Endstand** (kalibrierte Offensive, mittlere Verteidigung): Schnitt 74 / 29 / 12 % auf Spannung 0 / 3 / 5 (vorher 66 / 24 / 12 %). Größte Ausreißer weiterhin: Zündkerze 93 / 75 / 53 %, Blitzlicht 87 / 51 %; schwach Stroboskop 56 / 5 %, Halogenstrahler 61 / 7 %, LED-Schütze 69 / 8 %, Lichterkette 61 / 10 %.
+
+**Vorhersage für die 4 Runs des Spielers auf dem neuen Stand** (Siegquote Mitte / Quadrat-Bot / Ausweich-Bot):
+
+| Run | Spannung | Vorhersage |
+|---|---|---|
+| Standardbirne, Funkenpistole | 0 | 68 / 1 / 95 % |
+| Standardbirne, Funkenfaust | 0 | 85 / 52 / 99 % |
+| Glühfaden-Boxer, Funkenfaust | 3 | 85 / 25 / 100 % |
+| LED-Schütze, Laserpointer | 3 | 12 / 0 / 91 % |
+
+Nach den Runs: Verteidigung zwischen den Grenzen festlegen, dann Zielwerte #2 und die offenen Hebel (Funkenfaust Stufe 2, Zündkerze, Stroboskop, Flammenturm, Sieg-Items mit Durchschlag/Abprall im Simulator).

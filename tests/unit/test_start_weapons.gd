@@ -8,7 +8,7 @@ const EXPECTED: Dictionary[StringName, Array] = {
 	&"gluehfaden_boxer": [&"funkenfaust", &"lampenhammer"],
 	&"neonroehre": [&"glasscherbe", &"taschenlampenstrahl", &"kristallstab"],
 	&"led_schuetze": [&"funkenpistole", &"laserpointer", &"batterie_schleuder", &"prisma"],
-	&"lavalampe": [&"taschenlampenstrahl", &"blitzwerfer", &"voodoo_nadel", &"kristallstab"],
+	&"lavalampe": [&"loetkolben", &"blitzwerfer", &"voodoo_nadel", &"kristallstab"],
 	&"taschenlampe": [&"schraubenzieher", &"loetkolben"],
 	&"discokugel": [&"funkenpistole", &"prisma", &"laserpointer"],
 	&"lichterkette": [&"funkenpistole", &"glasscherbe", &"laserpointer"],
@@ -20,12 +20,12 @@ const EXPECTED: Dictionary[StringName, Array] = {
 	&"zuendkerze": [&"feuerzeugwerfer", &"blitzwerfer"],
 	&"kronleuchter": [&"kristallstab", &"blitzwerfer", &"taschenlampenstrahl"],
 	&"schwarzlicht": [&"voodoo_nadel", &"blitzwerfer"],
-	&"gewaechshauslampe": [&"dornenranke", &"kabelpeitsche", &"heilstrahl"],
-	&"smartbulb": [&"funkenpistole", &"leuchtrakete", &"laserpointer"],
+	&"gewaechshauslampe": [&"dornenranke", &"ast", &"heilstrahl"],
+	&"smartbulb": [&"funkenpistole", &"funkensieb", &"laserpointer"],
 	&"drohnenleuchte": [&"schraubenzieher", &"funkenpistole"],
 	&"stroboskop": [&"laserpointer", &"prisma", &"taschenlampenstrahl"],
 	&"vampirbirne": [&"glasscherbe", &"kabelpeitsche", &"funkenfaust"],
-	&"spiegelkugel": [&"prisma", &"funkenpistole", &"laserpointer"],
+	&"spiegelkugel": [&"prisma", &"glasscherbe", &"laserpointer"],
 }
 
 
@@ -83,12 +83,12 @@ func test_weak_combinations_are_described_honestly() -> void:
 func test_saved_choice_and_fallback() -> void:
 	var lava: CharacterData = _char(&"lavalampe")
 	assert_eq(SaveManager.get_start_weapon(lava.id), &"")
-	assert_eq(lava.find_starting_weapon(SaveManager.get_start_weapon(lava.id)).id, &"taschenlampenstrahl")
+	assert_eq(lava.find_starting_weapon(SaveManager.get_start_weapon(lava.id)).id, &"loetkolben")
 	SaveManager.set_start_weapon(lava.id, &"kristallstab")
 	assert_eq(SaveManager.get_start_weapon(lava.id), &"kristallstab")
 	assert_eq(lava.find_starting_weapon(&"kristallstab").id, &"kristallstab")
 	# Gespeicherte Waffe nicht (mehr) in der Liste: erste Startwaffe
-	assert_eq(lava.find_starting_weapon(&"funkenpistole").id, &"taschenlampenstrahl")
+	assert_eq(lava.find_starting_weapon(&"funkenpistole").id, &"loetkolben")
 	SaveManager.load_game()
 	assert_eq(SaveManager.get_start_weapon(lava.id), &"kristallstab", "bleibt nach dem Laden erhalten")
 

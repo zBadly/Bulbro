@@ -11,7 +11,7 @@ base_damage = 11.0
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 1.0
 })
-cooldown = 1.1
+cooldown = 0.85
 range = 350.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -25,7 +25,7 @@ base_damage = 17.0
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 1.0
 })
-cooldown = 1.01
+cooldown = 0.78
 range = 350.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -39,7 +39,7 @@ base_damage = 24.0
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 1.0
 })
-cooldown = 0.9400000000000001
+cooldown = 0.72
 range = 350.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -53,7 +53,7 @@ base_damage = 35.0
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 1.0
 })
-cooldown = 0.86
+cooldown = 0.66
 range = 350.0
 crit_chance = 0.03
 crit_multiplier = 2.0

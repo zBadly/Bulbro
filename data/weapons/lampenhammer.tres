@@ -10,7 +10,7 @@ base_damage = 30.0
 scalings = Dictionary[StringName, float]({
 &"melee_dmg": 2.0
 })
-cooldown = 2.2
+cooldown = 1.7
 range = 175.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -23,7 +23,7 @@ base_damage = 45.0
 scalings = Dictionary[StringName, float]({
 &"melee_dmg": 2.0
 })
-cooldown = 2.02
+cooldown = 1.56
 range = 175.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -36,7 +36,7 @@ base_damage = 66.0
 scalings = Dictionary[StringName, float]({
 &"melee_dmg": 2.0
 })
-cooldown = 1.87
+cooldown = 1.44
 range = 175.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -49,7 +49,7 @@ base_damage = 96.0
 scalings = Dictionary[StringName, float]({
 &"melee_dmg": 2.0
 })
-cooldown = 1.72
+cooldown = 1.33
 range = 175.0
 crit_chance = 0.03
 crit_multiplier = 2.0

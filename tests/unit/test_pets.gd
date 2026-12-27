@@ -89,10 +89,10 @@ func test_firefly_and_hedgehog_match_the_spec() -> void:
 	assert_eq(firefly.scalings.get(Stats.RANGED_DMG, 0.0), 0.5)
 	assert_eq(firefly.cooldown, 1.0)
 	var hedgehog: PetTierStats = _pet("igel").get_tier(1)
-	assert_eq(hedgehog.base_damage, 10.0)
+	assert_eq(hedgehog.base_damage, 8.0)
 	assert_eq(hedgehog.scalings.get(Stats.MELEE_DMG, 0.0), 0.6)
 	assert_eq(_pet("funkenspatz").get_tier(1).radius, 300.0)
-	assert_eq(_pet("schildkroete").get_tier(1).cooldown, 3.0)
+	assert_eq(_pet("schildkroete").get_tier(1).cooldown, 2.5)
 	assert_eq(_pet("mini_birne").get_tier(1).damage_factor, 0.25)
 
 

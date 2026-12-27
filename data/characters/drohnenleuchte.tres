@@ -21,7 +21,7 @@ extra_at_levels = Array[int]([5, 10, 15])
 [sub_resource type="Resource" id="Resource_r2eng"]
 script = ExtResource("r2_mod")
 stat = &"engineering"
-value = 30.0
+value = 15.0
 
 [sub_resource type="Resource" id="Resource_r2stats"]
 script = ExtResource("r2_eff")

@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="Resource_vf53i"]
 script = ExtResource("4_ap6s1")
-base_damage = 5.0
+base_damage = 4.0
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 0.7
 })
@@ -20,7 +20,7 @@ price = 25
 
 [sub_resource type="Resource" id="Resource_woiq0"]
 script = ExtResource("4_ap6s1")
-base_damage = 8.0
+base_damage = 6.0
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 0.7
 })
@@ -33,7 +33,7 @@ price = 50
 
 [sub_resource type="Resource" id="Resource_4pdwi"]
 script = ExtResource("4_ap6s1")
-base_damage = 11.0
+base_damage = 9.0
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 0.7
 })
@@ -46,7 +46,7 @@ price = 90
 
 [sub_resource type="Resource" id="Resource_q4ucw"]
 script = ExtResource("4_ap6s1")
-base_damage = 16.0
+base_damage = 13.0
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 0.7
 })

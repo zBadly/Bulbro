@@ -9,7 +9,7 @@ id = &"flammenturm"
 kind = 2
 name_key = "STRUCTURE_FLAMMENTURM"
 texture = ExtResource("2_tex")
-base_damage = 2.0
+base_damage = 1.8
 scalings = Dictionary[StringName, float]({
 &"engineering": 0.5
 })

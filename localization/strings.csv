@@ -1112,7 +1112,7 @@ HINT_STANDARDBIRNE_FUNKENPISTOLE,"Keine Charakter-Synergie: sicherer Fernkampf, 
 HINT_STANDARDBIRNE_GLASSCHERBE,"Keine Charakter-Synergie: 20 % Krit-Chance, Klinge-Set gibt Lebensraub.","No character synergy: 20% crit chance, Blade set grants life steal."
 HINT_STANDARDBIRNE_FUNKENFAUST,"Keine Charakter-Synergie: schnelle Schläge mit Rückstoß, Unbewaffnet-Set gibt Ausweichen.","No character synergy: fast punches with knockback, Unarmed set grants dodge."
 HINT_GLUEHFADEN_BOXER_FUNKENFAUST,"Profitiert von +50 % Unbewaffnet-Angriffstempo, Unbewaffnet-Set gibt noch mehr Ausweichen.","Benefits from +50% Unarmed attack speed, Unarmed set adds even more dodge."
-HINT_GLUEHFADEN_BOXER_LAMPENHAMMER,"Kein Unbewaffnet-Bonus und sehr langsam (2,2 s). Dafür 200 % Nah-Skalierung, Stumpf-Set gibt Rüstung.","No Unarmed bonus and very slow (2.2 s). In return 200% Melee scaling, Blunt set grants armor."
+HINT_GLUEHFADEN_BOXER_LAMPENHAMMER,"Kein Unbewaffnet-Bonus und langsam (1,7 s). Dafür 200 % Nah-Skalierung, Stumpf-Set gibt Rüstung.","No Unarmed bonus and slow (1.7 s). In return 200% Melee scaling, Blunt set grants armor."
 HINT_NEONROEHRE_GLASSCHERBE,"Profitiert von +100 Reichweite für Präzise-Waffen und +25 % Angriffstempo, dazu 20 % Krit-Chance.","Benefits from +100 range for Precise weapons and +25% attack speed, plus 20% crit chance."
 HINT_LED_SCHUETZE_FUNKENPISTOLE,"Profitiert von Fern-Modifikationen +50 % und +50 Reichweite, Schusswaffe-Set gibt mehr Reichweite.","Benefits from Ranged modifications +50% and +50 range, Gun set adds more range."
 HINT_LED_SCHUETZE_LASERPOINTER,"Profitiert von Fern-Modifikationen +50 %: sehr schnelle Schüsse, Präzise-Set gibt Krit-Chance.","Benefits from Ranged modifications +50%: very fast shots, Precise set grants crit chance."
@@ -1122,13 +1122,13 @@ HINT_LAVALAMPE_BLITZWERFER,Profitiert von +5 Strom und Strom-Modifikationen +33 
 HINT_LAVALAMPE_KRISTALLSTAB,Profitiert von +5 Strom und Strom-Modifikationen +33 %: zerspringt in 3 Splitter.,Benefits from +5 Elemental and Elemental modifications +33%: shatters into 3 shards.
 HINT_TASCHENLAMPE_SCHRAUBENZIEHER,"Baut jede Welle einen Lampenturm, der von +20 Technik und Technik-Modifikationen +25 % profitiert.",Builds a Lamp Tower every wave that benefits from +20 Engineering and Engineering modifications +25%.
 HINT_TASCHENLAMPE_LOETKOLBEN,"Kein Strom-Bonus: Schaden nur aus Grundwert und Brand, baut keine Türme. Werkzeug-Set gibt etwas Technik.","No Elemental bonus: damage only from base value and burn, builds no towers. Tool set grants some Engineering."
-HINT_DISCOKUGEL_FUNKENPISTOLE,"Keine Glück-Synergie und -40 % Angriffstempo: sicherer Fernkampf, bis die Funken-Treffer tragen.",No Luck synergy and -40% attack speed: safe ranged weapon until the spark hits carry.
-HINT_DISCOKUGEL_PRISMA,Keine Glück-Synergie: 3 Projektile pro Schuss mildern die -40 % Angriffstempo.,No Luck synergy: 3 projectiles per shot soften the -40% attack speed.
+HINT_DISCOKUGEL_FUNKENPISTOLE,"Keine Glück-Synergie und -25 % Angriffstempo: sicherer Fernkampf, bis die Funken-Treffer tragen.",No Luck synergy and -25% attack speed: safe ranged weapon until the spark hits carry.
+HINT_DISCOKUGEL_PRISMA,Keine Glück-Synergie: 3 Projektile pro Schuss mildern die -25 % Angriffstempo.,No Luck synergy: 3 projectiles per shot soften the -25% attack speed.
 HINT_LICHTERKETTE_FUNKENPISTOLE,"Jede Waffe kostet 5 % Schaden. Pistolen bleiben auf Abstand, Schusswaffe-Set gibt Reichweite.","Every weapon costs 5% damage. Pistols keep their distance, Gun set grants range."
 HINT_LICHTERKETTE_GLASSCHERBE,"Jede Waffe kostet 5 % Schaden. 20 % Krit-Chance, Klinge-Set gibt Lebensraub.","Every weapon costs 5% damage. 20% crit chance, Blade set grants life steal."
-HINT_HALOGENSTRAHLER_LAMPENHAMMER,"+30 % Schaden auf einen harten, langsamen Treffer (2,2 s), Schwer-Set gibt noch mehr Schaden.","+30% damage on a hard, slow hit (2.2 s), Heavy set adds even more damage."
-HINT_HALOGENSTRAHLER_LEUCHTRAKETE,+30 % Schaden auf Explosionen: trifft mehrere der 25 % zusätzlichen Gegner.,+30% damage on explosions: hits several of the 25% extra enemies.
-HINT_HALOGENSTRAHLER_TASCHENLAMPENSTRAHL,"+30 % Schaden, durchdringt alle Gegner in der Linie. Strom startet aber bei 0.","+30% damage, pierces every enemy in line. Elemental starts at 0 though."
+HINT_HALOGENSTRAHLER_LAMPENHAMMER,"+40 % Schaden auf einen harten, langsamen Treffer (1,7 s), Schwer-Set gibt noch mehr Schaden.","+40% damage on a hard, slow hit (1.7 s), Heavy set adds even more damage."
+HINT_HALOGENSTRAHLER_LEUCHTRAKETE,+40 % Schaden auf Explosionen: trifft mehrere der 25 % zusätzlichen Gegner.,+40% damage on explosions: hits several of the 25% extra enemies.
+HINT_HALOGENSTRAHLER_TASCHENLAMPENSTRAHL,"+40 % Schaden, durchdringt alle Gegner in der Linie. Strom startet aber bei 0.","+40% damage, pierces every enemy in line. Elemental starts at 0 though."
 HINT_NACHTLICHT_HEILSTRAHL,"Heilt bei 10 % der Treffer, Medizinisch-Set gibt HP-Regeneration (+50 % durch den Charakter).","Heals on 10% of hits, Medical set grants HP regeneration (+50% from the character)."
 HINT_NACHTLICHT_DORNENRANKE,"Hält Gegner fest (25 %), Medizinisch-Set gibt HP-Regeneration (+50 %), Primitiv-Set Max HP.","Roots enemies (25%), Medical set grants HP regeneration (+50%), Primitive set Max HP."
 HINT_BLITZLICHT_FUNKENFAUST,"Profitiert von +1 Nah pro 2 % Tempo bei 100 % Nah-Skalierung, schnelle Schläge.","Benefits from +1 Melee per 2% speed at 100% Melee scaling, fast punches."
@@ -1144,9 +1144,7 @@ HINT_KRONLEUCHTER_TASCHENLAMPENSTRAHL,"Durchdringt alle Gegner in der Linie, jed
 HINT_SCHWARZLICHT_VOODOO_NADEL,"Schnell (0,65 s) und durchbohrt 2: verflucht viele Gegner und stapelt den Fluch schnell.",Fast (0.65 s) and pierces 2: curses many enemies and stacks the curse quickly.
 HINT_GEWAECHSHAUSLAMPE_DORNENRANKE,"Festhalten (25 %) ergänzt die Lichtranken, Primitiv-Set gibt Max HP.","Rooting (25%) complements the light vines, Primitive set grants Max HP."
 HINT_GEWAECHSHAUSLAMPE_HEILSTRAHL,"Heilt bei 10 % der Treffer, Medizinisch-Set gibt HP-Regeneration. Keine Synergie mit Batterien.","Heals on 10% of hits, Medical set grants HP regeneration. No synergy with batteries."
-HINT_SMARTBULB_FUNKENPISTOLE,"Keine Händler-Synergie: sicherer Fernkampf, -15 % Schaden gilt auch hier.","No merchant synergy: safe ranged weapon, -15% damage applies here too."
-HINT_SMARTBULB_LASERPOINTER,"Keine Händler-Synergie: schnelle kleine Treffer, wächst mit Fern-Items aus dem günstigeren Shop.","No merchant synergy: fast small hits, grows with Ranged items from the cheaper shop."
-HINT_DROHNENLEUCHTE_SCHRAUBENZIEHER,"Baut jede Welle einen Lampenturm, der wie die Drohnen von +30 Technik profitiert.",Builds a Lamp Tower every wave that benefits from +30 Engineering like the drones.
+HINT_DROHNENLEUCHTE_SCHRAUBENZIEHER,"Baut jede Welle einen Lampenturm, der wie die Drohnen von +15 Technik profitiert.",Builds a Lamp Tower every wave that benefits from +15 Engineering like the drones.
 HINT_DROHNENLEUCHTE_FUNKENPISTOLE,Keine Technik-Synergie: Fernkampf auf Abstand neben den Drohnen.,No Engineering synergy: ranged weapon at a distance next to the drones.
 HINT_STROBOSKOP_LASERPOINTER,"Schnelle Schüsse nutzen die Einfrierzeit, 450 Grundreichweite fängt -30 Reichweite ab.","Fast shots use the freeze time, 450 base range absorbs -30 range."
 HINT_STROBOSKOP_PRISMA,"3 Projektile treffen eingefrorene Gruppen, -30 Reichweite gilt auch hier.","3 projectiles hit frozen groups, -30 range applies here too."
@@ -1155,22 +1153,18 @@ HINT_VAMPIRBIRNE_GLASSCHERBE,"Schnelle Treffer lösen den Lebensraub oft aus, Kl
 HINT_VAMPIRBIRNE_KABELPEITSCHE,Lebensraub mit 200 Reichweite: heilt aus etwas größerem Abstand.,Life steal with 200 range: heals from a bit further away.
 HINT_VAMPIRBIRNE_FUNKENFAUST,"Schnelle Schläge (0,78 s) lösen den Lebensraub oft aus, Unbewaffnet-Set gibt Ausweichen.","Fast punches (0.78 s) trigger life steal often, Unarmed set grants dodge."
 HINT_SPIEGELKUGEL_PRISMA,Das Spiegelbild kopiert alle 3 Projektile mit 40 % Schaden.,The reflection copies all 3 projectiles at 40% damage.
-HINT_SPIEGELKUGEL_FUNKENPISTOLE,"Das Spiegelbild feuert mit 40 % Schaden mit, Durchschlag trifft 2 Gegner.","The reflection fires along at 40% damage, piercing hits 2 enemies."
 SELECT_WEAPON_FOR,Startwaffe für %s,Starting weapon for %s
 START_WEAPON_SYNERGY,Synergie,Synergy
 HINT_STANDARDBIRNE_KABELPEITSCHE,"Keine Charakter-Synergie: 200 Reichweite für eine Nahkampfwaffe, Präzise-Set gibt Krit-Chance.","No character synergy: 200 range for a melee weapon, Precise set grants crit chance."
 HINT_NEONROEHRE_TASCHENLAMPENSTRAHL,"Profitiert von +100 Reichweite für Präzise-Waffen und +25 % Angriffstempo, durchdringt alle Gegner. Strom startet bei 0.","Benefits from +100 range for Precise weapons and +25% attack speed, pierces every enemy. Elemental starts at 0."
 HINT_NEONROEHRE_KRISTALLSTAB,"Profitiert von +100 Reichweite für Präzise-Waffen und +25 % Angriffstempo, zerspringt in 3 Splitter. Strom startet bei 0.","Benefits from +100 range for Precise weapons and +25% attack speed, shatters into 3 shards. Elemental starts at 0."
-HINT_LAVALAMPE_TASCHENLAMPENSTRAHL,Profitiert von +5 Strom und Strom-Modifikationen +33 %: durchdringt alle Gegner in der Linie.,Benefits from +5 Elemental and Elemental modifications +33%: pierces every enemy in line.
 HINT_LAVALAMPE_VOODOO_NADEL,"Profitiert von +5 Strom und Strom-Modifikationen +33 % (70 % Skalierung): schnell (0,65 s), durchbohrt 2.","Benefits from +5 Elemental and Elemental modifications +33% (70% scaling): fast (0.65 s), pierces 2."
-HINT_DISCOKUGEL_LASERPOINTER,"Keine Glück-Synergie: sehr schnelle Schüsse mildern die -40 % Angriffstempo, Präzise-Set gibt Krit-Chance.","No Luck synergy: very fast shots soften the -40% attack speed, Precise set grants crit chance."
+HINT_DISCOKUGEL_LASERPOINTER,"Keine Glück-Synergie: sehr schnelle Schüsse mildern die -25 % Angriffstempo, Präzise-Set gibt Krit-Chance.","No Luck synergy: very fast shots soften the -25% attack speed, Precise set grants crit chance."
 HINT_LICHTERKETTE_LASERPOINTER,"Jede Waffe kostet 5 % Schaden. Sehr schnelle Schüsse auf Abstand, Präzise-Set gibt Krit-Chance.","Every weapon costs 5% damage. Very fast shots from a distance, Precise set grants crit chance."
 HINT_BLITZLICHT_LAMPENHAMMER,"Profitiert von +1 Nah pro 2 % Tempo mit 200 % Nah-Skalierung, aber langsam (2,2 s). Stumpf-Set kostet Tempo und damit Nah.","Benefits from +1 Melee per 2% speed with 200% Melee scaling, but slow (2.2 s). Blunt set costs speed and thus Melee."
 HINT_KERZE_DORNENRANKE,"Primitiv-Set zählt doppelt (Max HP), dazu Medizinisch-Set (HP-Regeneration) und Festhalten (25 %).","Primitive set counts double (Max HP), plus Medical set (HP regeneration) and rooting (25%)."
 HINT_ZUENDKERZE_BLITZWERFER,"Kein eigener Brand, aber jeder Treffer, auch jeder Kettensprung, hat die 25 % Brandchance des Charakters.","No burn of its own, but every hit, including each chain jump, has the character's 25% burn chance."
 HINT_SCHWARZLICHT_BLITZWERFER,"Schnell (0,7 s), der Blitz springt auf 2 weitere Gegner und verflucht auch sie.","Fast (0.7 s), the lightning jumps to 2 more enemies and curses them too."
-HINT_GEWAECHSHAUSLAMPE_KABELPEITSCHE,"Keine Charakter-Synergie: 200 Reichweite hält Abstand, -15 % Angriffstempo gilt auch hier.","No character synergy: 200 range keeps distance, -15% attack speed applies here too."
-HINT_SMARTBULB_LEUCHTRAKETE,"Keine Händler-Synergie: Explosionen treffen Gruppen, -15 % Schaden gilt auch hier.","No merchant synergy: explosions hit groups, -15% damage applies here too."
 HINT_SPIEGELKUGEL_LASERPOINTER,Das Spiegelbild kopiert jeden der schnellen Schüsse mit 40 % Schaden.,The reflection copies every one of the fast shots at 40% damage.
 ACH_ERSTER_FUNKE,Erster Funke,First Spark
 ACH_ERSTER_FUNKE_DESC,Beende einen Run.,Finish a run.
@@ -1348,3 +1342,9 @@ META_HISTORY_SOURCES,Stärkste Quellen,Top sources
 LEVEL_UP_TITLE_BATCH,Level %d erreicht! (%d/%d),Level %d reached! (%d/%d)
 LEVEL_UP_CURRENT,Aktuell:,Current:
 META_START_WEAPON,Startwaffe,Starting weapon
+HINT_LAVALAMPE_LOETKOLBEN,Profitiert von +5 Strom und Strom-Modifikationen +33 %: Brand bei jedem Treffer.,Benefits from +5 Elemental and Elemental modifications +33%: burns on every hit.
+HINT_SMARTBULB_FUNKENSIEB,"Händler-Synergie: 15 % Chance auf einen zusätzlichen Funken pro Kill, dazu +30 % Funken durch Kills.","Merchant synergy: 15% chance for an extra spark per kill, plus +30% sparks from kills."
+HINT_SMARTBULB_FUNKENPISTOLE,"Keine Händler-Synergie: sicherer Fernkampf mit Durchschlag, wächst mit Fern-Items aus dem günstigeren Shop.","No merchant synergy: safe ranged weapon with piercing, grows with ranged items from the cheaper shop."
+HINT_SMARTBULB_LASERPOINTER,"Keine Händler-Synergie: schnelle kleine Treffer, wächst mit Fern-Items aus dem günstigeren Shop.","No merchant synergy: fast small hits, grows with ranged items from the cheaper shop."
+HINT_SPIEGELKUGEL_GLASSCHERBE,"Das Spiegelbild sticht mit 40 % Schaden mit; hohe Krit-Chance (20 %), Präzise-Set gibt Krit.","The reflection stabs along at 40% damage; high crit chance (20%), Precise set grants crit."
+HINT_GEWAECHSHAUSLAMPE_AST,"Keine Charakter-Synergie: günstiger Nahkampf, Primitiv-Set gibt Max HP; Gegner in den Lichtranken sind leichte Ziele.","No character synergy: cheap melee, Primitive set grants Max HP; enemies held by light vines are easy targets."

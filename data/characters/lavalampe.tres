@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scripts/data/character_data.gd" id="4_yaesr"]
 [ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="5_8stsk"]
 [ext_resource type="Resource" path="res://data/weapons/blitzwerfer.tres" id="7_i8wca"]
-[ext_resource type="Resource" path="res://data/weapons/taschenlampenstrahl.tres" id="7_yaesr"]
+[ext_resource type="Resource" path="res://data/weapons/loetkolben.tres" id="7_yaesr"]
 [ext_resource type="Texture2D" path="res://art/characters/lavalampe.svg" id="8_2t254"]
 [ext_resource type="Resource" path="res://data/weapons/voodoo_nadel.tres" id="9_8stsk"]
 [ext_resource type="Resource" path="res://data/weapons/kristallstab.tres" id="10_8stsk"]
@@ -60,7 +60,7 @@ starting_weapons = Array[ExtResource("5_8stsk")]([ExtResource("7_yaesr"), ExtRes
 start_weapon_hints = Dictionary[StringName, String]({
 &"blitzwerfer": "HINT_LAVALAMPE_BLITZWERFER",
 &"kristallstab": "HINT_LAVALAMPE_KRISTALLSTAB",
-&"taschenlampenstrahl": "HINT_LAVALAMPE_TASCHENLAMPENSTRAHL",
+&"loetkolben": "HINT_LAVALAMPE_LOETKOLBEN",
 &"voodoo_nadel": "HINT_LAVALAMPE_VOODOO_NADEL"
 })
 weapon_slots = 6

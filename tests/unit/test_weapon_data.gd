@@ -19,8 +19,8 @@ func test_all_start_weapons_exist_with_four_tiers() -> void:
 
 func test_tier_one_values_match_gdd() -> void:
 	var pistol: WeaponTierStats = _load("funkenpistole").get_tier(1)
-	assert_eq(pistol.base_damage, 12.0)
-	assert_eq(pistol.cooldown, 1.2)
+	assert_eq(pistol.base_damage, 9.0)
+	assert_eq(pistol.cooldown, 0.85)
 	assert_eq(pistol.range, 400.0)
 	assert_eq(pistol.piercing, 1)
 	var shard: WeaponTierStats = _load("glasscherbe").get_tier(1)
@@ -33,8 +33,8 @@ func test_tier_one_values_match_gdd() -> void:
 
 func test_tier_rule_of_thumb() -> void:
 	var pistol: WeaponData = _load("funkenpistole")
-	assert_eq(pistol.get_tier(2).base_damage, 18.0, "T2 x1,5 Schaden")
-	assert_almost_eq(pistol.get_tier(4).cooldown, 1.2 * 0.78, 0.01, "T4 x0,78 Abklingzeit")
+	assert_eq(pistol.get_tier(2).base_damage, 14.0, "T2 x1,5 Schaden")
+	assert_almost_eq(pistol.get_tier(4).cooldown, 0.85 * 0.78, 0.01, "T4 x0,78 Abklingzeit")
 	assert_eq(pistol.get_tier(3).price, 90, "T3 Preis x3,6")
 
 
