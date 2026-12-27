@@ -122,13 +122,15 @@ func _split(origin: Vector2, direction: Vector2, spec: ProjectileSpec, ignore_id
 	if projectile_pool == null:
 		return
 	var amount: int = maxi(CombatMath.MIN_DAMAGE, roundi(spec.info.amount * spec.split_damage_pct / CombatMath.PERCENT))
+	# Die Waffe kann inzwischen entfernt sein (Recyceln, Admin): Splitter fliegen dann ohne Quelle, Herkunft bleibt.
+	var source: Node = spec.info.source if is_instance_valid(spec.info.source) else null
 	var spread: float = deg_to_rad(COMBAT.split_spread_deg)
 	for i in spec.split_count:
 		var shard: ProjectileSpec = ProjectileSpec.new()
 		shard.texture = spec.split_texture if spec.split_texture != null else spec.texture
 		shard.speed = spec.speed
 		shard.max_range = COMBAT.split_range
-		shard.info = DamageInfo.create(amount, spec.info.is_crit, 0.0, spec.info.source, spec.info.origin)
+		shard.info = DamageInfo.create(amount, spec.info.is_crit, 0.0, source, spec.info.origin)
 		shard.player = spec.player
 		shard.lifesteal = spec.lifesteal
 		var t: float = float(i) / float(maxi(1, spec.split_count - 1)) if spec.split_count > 1 else 0.5
