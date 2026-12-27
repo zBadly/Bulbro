@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="SimCalibration" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/sim_calibration.gd" id="1_6oqef"]
+
+[resource]
+script = ExtResource("1_6oqef")
+waves = Array[int]([3, 8, 13, 18])
+targets = Dictionary[StringName, PackedFloat32Array]({
+&"ast": PackedFloat32Array(1.18, 0.97, 0.9, 1.09),
+&"batterie_schleuder": PackedFloat32Array(0.75, 0.78, 0.75, 0.85),
+&"blitzwerfer": PackedFloat32Array(1.51, 1, 0.88, 1.06),
+&"dornenranke": PackedFloat32Array(0.99, 1.11, 0.93, 1.17),
+&"feuerzeugwerfer": PackedFloat32Array(1.56, 1.04, 1.05, 1.06),
+&"funkenfaust": PackedFloat32Array(1.37, 1.1, 1.11, 1.09),
+&"funkenpistole": PackedFloat32Array(0.46, 0.65, 0.62, 0.68),
+&"funkensieb": PackedFloat32Array(1.66, 1.35, 1.38, 1.73),
+&"glasscherbe": PackedFloat32Array(1.03, 0.81, 0.89, 0.9),
+&"gluehwuermchen_stab": PackedFloat32Array(0.27, 0.44, 0.53, 0.5),
+&"heilstrahl": PackedFloat32Array(0.42, 0.59, 0.55, 0.61),
+&"kabelpeitsche": PackedFloat32Array(1.27, 1, 0.82, 1.06),
+&"kristallstab": PackedFloat32Array(0.83, 0.59, 0.58, 0.62),
+&"lampenhammer": PackedFloat32Array(0.42, 0.46, 0.57, 0.64),
+&"laserpointer": PackedFloat32Array(0.63, 0.59, 0.55, 0.56),
+&"leuchtrakete": PackedFloat32Array(0.72, 0.54, 0.56, 0.71),
+&"loetkolben": PackedFloat32Array(0.99, 0.98, 1.07, 1.18),
+&"prisma": PackedFloat32Array(1.21, 0.93, 1.02, 1.07),
+&"schraubenzieher": PackedFloat32Array(1.1, 0.73, 0.86, 1.14),
+&"seelenlaterne": PackedFloat32Array(0.25, 0.46, 0.48, 0.5),
+&"taschenlampenstrahl": PackedFloat32Array(1.06, 0.71, 0.52, 0.75),
+&"voodoo_nadel": PackedFloat32Array(1.38, 0.83, 0.87, 0.93)
+})

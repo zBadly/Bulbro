@@ -5,8 +5,12 @@ extends Node
 ##      gegen CharacterSim.weapon_model (Schaden je Treffer x Angriffe pro Sekunde).
 ##   2. Wellen: erschienene Gegner und ihre HP je Welle gegen BalanceModel.wave_load.
 ##   3. Mehrfachtreffer: Treffer je Angriff gegen eine dichte Dummy-Gruppe gegen BalanceModel.targets_per_attack.
+##   4. "field": echte Wellen mit dem Simulator-Build je Waffe (nur diese Waffe, Anzahl und Tier wie im Simulator):
+##      verursachter Schaden geteilt durch Angriffe x Modellschaden je Treffer = effektive Treffer je Angriff
+##      (mit echter Gegnerdichte und verlorenem Überschuss-Schaden), gegen das Modell.
 ## Aufruf: godot --headless --path . res://tools/sim_check.tscn -- [weapons] [crowd] [waves] [spannung=0]
-## (ohne Angabe alles; "crowd" nur die Mehrfachtreffer; spacing=88 für eine lockerere Gruppe)
+## (ohne Angabe alles außer "field"; "crowd" nur die Mehrfachtreffer; spacing=88 für eine lockerere Gruppe;
+## "field" nur die Messung in echten Wellen, etwa 20 Minuten; "field --apply" schreibt data/config/sim_calibration.tres)
 ## Spieltempo x SPEED mit ebenso vielen Physikschritten mehr, damit jeder Schritt gleich lang bleibt wie im Spiel.
 
 const MAIN_SCENE: String = "res://scenes/world/main.tscn"
@@ -26,6 +30,12 @@ const LATE_STATS: Dictionary[StringName, float] = {
 const WAVE_DAMAGE_FACTOR: float = 1000.0
 const WAVE_WEAPON: String = "res://data/weapons/blitzwerfer.tres"
 const WAVE_WEAPON_COUNT: int = 6
+## Feldmessung: Wellen, Vorlauf und Messdauer (Spielsekunden), Kreislauf des Spielers.
+const FIELD_WAVES: Array[int] = [3, 8, 13, 18]
+const FIELD_WARMUP: float = 6.0
+const FIELD_MEASURE: float = 30.0
+const CIRCLE_LEG: float = 1.2
+const DIRECTIONS: Array[StringName] = [&"move_right", &"move_down", &"move_left", &"move_up"]
 
 var arena: Node
 var player: Player
@@ -42,6 +52,12 @@ func _ready() -> void:
 	for arg: String in args:
 		if arg.begins_with("spannung="):
 			level = int(arg.get_slice("=", 1))
+	if "field" in args:
+		await get_tree().process_frame
+		await _check_field(load(DIFFICULTY_PATH % level))
+		print("SIM CHECK DONE")
+		get_tree().quit()
+		return
 	var only_crowd: bool = "crowd" in args
 	for arg: String in args:
 		if arg.begins_with("spacing="):
@@ -128,6 +144,117 @@ func _check_crowd(weapons: Array[WeaponData], dummy: TrainingDummy) -> void:
 			" **" if absf(deviation) > TOLERANCE else ""])
 	for other: TrainingDummy in crowd:
 		other.queue_free()
+
+
+# --- Feldmessung ---
+
+var _field_weapon: WeaponData
+var _field_attacks: int = 0
+var _field_damage: int = 0
+
+
+func _check_field(difficulty: DifficultyData) -> void:
+	var weapons: Array[WeaponData] = []
+	for res: Resource in DataRegistry.get_all("weapons"):
+		weapons.append(res as WeaponData)
+	weapons.sort_custom(func(a: WeaponData, b: WeaponData) -> bool: return String(a.id) < String(b.id))
+	print("\nFeld: effektive Treffer je Angriff in echten Wellen (Simulator-Build, %s, %d s je Messung)" % [
+		tr(difficulty.name_key), FIELD_MEASURE])
+	print("| Waffe | Art | Welle | Waffen x Tier | Modell | Spiel | Abweichung |")
+	print("|---|---|---|---|---|---|---|")
+	var table: SimCalibration = SimCalibration.new()
+	table.waves = FIELD_WAVES.duplicate()
+	for weapon_data: WeaponData in weapons:
+		var values: PackedFloat32Array = []
+		for wave: int in FIELD_WAVES:
+			var result: Dictionary = await _measure_field(weapon_data, wave, difficulty)
+			values.append(snappedf(float(result["real"]), 0.01))
+			print("| %s | %s | %d | %s | %.2f | %.2f | %+.0f %% |" % [weapon_data.id, WeaponData.Kind.keys()[weapon_data.kind],
+				wave, result["build"], result["model"], result["real"], SimCheck.deviation(result) * 100.0])
+		table.targets[weapon_data.id] = values
+	if "--apply" in OS.get_cmdline_user_args():
+		var err: Error = ResourceSaver.save(table, CharacterSim.CALIBRATION_PATH)
+		print("Kalibrierung gespeichert: %s (%s)" % [CharacterSim.CALIBRATION_PATH, error_string(err)])
+
+
+## Brand rechnet der Simulator getrennt: für die Messung eine Kopie der Waffe ohne Brand.
+func _without_burn(weapon_data: WeaponData) -> WeaponData:
+	var has_burn: bool = false
+	for t: WeaponTierStats in weapon_data.tiers:
+		has_burn = has_burn or t.burn_damage > 0.0
+	if not has_burn:
+		return weapon_data
+	var copy: WeaponData = weapon_data.duplicate(true)
+	for t: WeaponTierStats in copy.tiers:
+		t.burn_damage = 0.0
+	return copy
+
+
+func _measure_field(weapon_data: WeaponData, wave: int, difficulty: DifficultyData) -> Dictionary:
+	if is_instance_valid(arena):
+		arena.get_parent().queue_free()
+		await _frames(3)
+	GameState.set_run_setup(load(CHARACTER), null, difficulty)
+	var main: Node = load(MAIN_SCENE).instantiate()
+	get_tree().root.add_child(main)
+	arena = main.get_node("Arena")
+	player = arena.get("player")
+	await _frames(5)
+	GameState.admin.used = true
+	GameState.admin.infinite_hp = true
+	# Build wie im Simulator: Wachstum bis zur Welle, Waffenzahl und Tier nach Formel, nur Kopien dieser Waffe
+	weapon_data = _without_burn(weapon_data)
+	var sim: CharacterSim = CharacterSim.new(self)
+	var state: Dictionary = {"xp": 0.0, "level": 0, "weapon_ids": [weapon_data], "focus": {}}
+	for number: int in range(2, wave + 1):
+		sim.call("_grow", player, number, weapon_data, 1.0, state)
+	var empty: Array[WeaponData] = []
+	sim.call("_update_weapons", player, wave, weapon_data, empty, GameState.rng, state)
+	var weapons: Array[Weapon] = player.weapon_slots.get_weapons()
+	var model: Dictionary = CharacterSim.weapon_model(player, weapons[0])
+	SimCheck.set_speed(SPEED)
+	arena.wave_manager.admin_jump_to_wave(wave)
+	_field_weapon = weapon_data
+	var origin: StringName = DamageSource.weapon(weapon_data.id)
+	var on_attack: Callable = func(weapon: Weapon, _target: Node) -> void:
+		if weapon.data == _field_weapon:
+			_field_attacks += 1
+	var on_damage: Callable = func(from: StringName, amount: int) -> void:
+		if from == origin:
+			_field_damage += amount
+	var wave_data: WaveData = DataRegistry.get_all("waves").filter(func(w: Resource) -> bool: return (w as WaveData).wave_number == wave)[0]
+	var measure: float = minf(FIELD_MEASURE, wave_data.duration - FIELD_WARMUP - 1.0)
+	await _circle(FIELD_WARMUP)
+	_field_attacks = 0
+	_field_damage = 0
+	player.weapon_attacked.connect(on_attack)
+	Events.enemy_damaged.connect(on_damage)
+	await _circle(measure)
+	Events.enemy_damaged.disconnect(on_damage)
+	player.weapon_attacked.disconnect(on_attack)
+	SimCheck.set_speed(1.0)
+	var per_attack: float = float(model["per_hit"]) * maxf(1.0, _field_attacks)
+	return {"model": model["targets"], "real": _field_damage / per_attack,
+		"build": "%d x T%d" % [weapons.size(), weapons[0].tier]}
+
+
+## Spieler läuft im Quadrat (alle CIRCLE_LEG Spielsekunden eine Vierteldrehung).
+func _circle(seconds: float) -> void:
+	var left: float = seconds
+	var leg: float = 0.0
+	var direction: int = 0
+	Input.action_press(DIRECTIONS[direction])
+	while left > 0.0 and GameState.phase == GameState.Phase.WAVE:
+		await get_tree().physics_frame
+		var step: float = 1.0 / Engine.physics_ticks_per_second * Engine.time_scale
+		left -= step
+		leg += step
+		if leg >= CIRCLE_LEG:
+			leg = 0.0
+			Input.action_release(DIRECTIONS[direction])
+			direction = (direction + 1) % DIRECTIONS.size()
+			Input.action_press(DIRECTIONS[direction])
+	Input.action_release(DIRECTIONS[direction])
 
 
 # --- Wellen ---

@@ -436,6 +436,12 @@ func _weapon_dps(weapon: WeaponData, tier: int, wave: int) -> float:
 	var targets: float = BalanceModel.targets_per_attack(weapon, t)
 	dps += t.burn_damage * t.burn_ticks * t.burn_chance * rate * targets
 	dps += t.split_count * t.split_damage_pct / CombatMath.PERCENT * CharacterSim.SPLIT_HIT_SHARE * dps / targets
+	# Gemessene Treffer je Angriff (Kalibrierung) ersetzen die festen Faktoren samt Splittern; Brand bleibt geschätzt
+	var table: SimCalibration = CharacterSim.calibration()
+	if table != null and table.has_weapon(weapon.id):
+		var single: float = BalanceModel.weapon_dps(weapon, tier, stats) / targets
+		var measured: float = table.targets_for(weapon.id, wave)
+		dps = single * measured + t.burn_damage * t.burn_ticks * t.burn_chance * rate * measured
 	return dps
 
 

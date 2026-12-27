@@ -135,6 +135,10 @@ const HEAL_UPTIME: float = 0.35
 ## Minen: Anteil, der wirklich einen Gegner erwischt, bevor die Welle endet oder die älteste ersetzt wird.
 const MINE_HIT_SHARE: float = 0.8
 const TOWERS: TowerConfig = preload("res://data/config/tower_config.tres")
+## Gemessene Treffer je Angriff aus dem echten Spiel (tools/sim_check.tscn -- field --apply); ohne Datei feste Faktoren.
+const CALIBRATION_PATH: String = "res://data/config/sim_calibration.tres"
+static var _calibration: SimCalibration
+static var _calibration_loaded: bool = false
 
 var host: Node
 var waves: Array[WaveData] = []
@@ -439,6 +443,7 @@ func _play_wave(player: Player, wave: WaveData, difficulty: DifficultyData, rng:
 		required += elite.hp_for_wave(wave.wave_number) * scale.get("elite_hp", ELITE_HP_FACTOR) * hp_scale * _hp_factor(difficulty) / duration
 	var count: float = load_info["count"] * enemy_factor
 	var spawn_rate: float = count / duration
+	state["wave"] = wave.wave_number
 	var low_hp: Array[StatModifier] = _add_low_hp_bonus(player)
 	state["density"] = enemy_factor
 	var offense: Dictionary = _offense(player, state, spawn_rate)
@@ -499,6 +504,7 @@ func _play_boss(player: Player, difficulty: DifficultyData, rng: RandomNumberGen
 	var damage_scale: float = scale.get("damage", 1.0)
 	var low_hp: Array[StatModifier] = _add_low_hp_bonus(player)
 	state["density"] = 1.0
+	state["wave"] = wave_number
 	var offense: Dictionary = _offense(player, state, 1.0)
 	var time: float = boss_hp / maxf(offense["single"] + state["overheal_dps"], 0.01)
 	if time > BOSS_MAX_TIME:
@@ -644,7 +650,7 @@ func _offense(player: Player, state: Dictionary, spawn_rate: float) -> Dictionar
 	var weapon_count: float = maxf(1.0, player.weapon_slots.get_weapons().size())
 	for weapon: Weapon in player.weapon_slots.get_weapons():
 		var t: WeaponTierStats = weapon.get_tier_stats()
-		var model: Dictionary = weapon_model(player, weapon)
+		var model: Dictionary = weapon_model(player, weapon, int(state.get("wave", 0)))
 		var per_hit: float = model["per_hit"]
 		var rate: float = model["rate"]
 		var targets: float = model["targets"]
@@ -804,7 +810,15 @@ func _offense(player: Player, state: Dictionary, spawn_rate: float) -> Dictionar
 
 ## Modell einer Waffe: erwarteter Schaden je Treffer (mit Krit und Nahkampf-Reichweite), Angriffe pro Sekunde und
 ## Treffer je Angriff. Einzelziel-DPS = per_hit * rate. Abgleich mit dem echten Spiel: tools/sim_check.tscn.
-static func weapon_model(player: Player, weapon: Weapon) -> Dictionary:
+static func calibration() -> SimCalibration:
+	if not _calibration_loaded:
+		_calibration_loaded = true
+		_calibration = load(CALIBRATION_PATH) as SimCalibration if ResourceLoader.exists(CALIBRATION_PATH) else null
+	return _calibration
+
+
+## `wave` > 0: Treffer je Angriff aus der Kalibrierung (gemessene Gegnerdichte dieser Welle), sonst feste Faktoren.
+static func weapon_model(player: Player, weapon: Weapon, wave: int = 0) -> Dictionary:
 	var stats: StatSystem = player.stats
 	var t: WeaponTierStats = weapon.get_tier_stats()
 	var base: float = t.base_damage + weapon.data.damage_per_same_weapon * (player.weapon_slots.count_of(weapon.data.id) - 1)
@@ -814,8 +828,11 @@ static func weapon_model(player: Player, weapon: Weapon) -> Dictionary:
 	var range_gain: float = weapon.get_range() / maxf(1.0, CombatMath.effective_range(t.range, 0.0, weapon.data.is_melee())) - 1.0
 	if weapon.data.is_melee():
 		per_hit *= 1.0 + clampf(range_gain * MELEE_RANGE_DPS_FACTOR, -RANGE_EFFECT_MAX, RANGE_EFFECT_MAX)
-	return {"per_hit": per_hit, "rate": 1.0 / weapon.get_cooldown(), "range_gain": range_gain,
-		"targets": BalanceModel.targets_per_attack(weapon.data, t) + t.split_count * t.split_damage_pct / PERCENT * SPLIT_HIT_SHARE}
+	var targets: float = BalanceModel.targets_per_attack(weapon.data, t) + t.split_count * t.split_damage_pct / PERCENT * SPLIT_HIT_SHARE
+	var table: SimCalibration = calibration()
+	if wave > 0 and table != null and table.has_weapon(weapon.data.id):
+		targets = table.targets_for(weapon.data.id, wave)
+	return {"per_hit": per_hit, "rate": 1.0 / weapon.get_cooldown(), "range_gain": range_gain, "targets": targets}
 
 
 func _add(parts: Dictionary[String, float], key: String, value: float) -> void:
