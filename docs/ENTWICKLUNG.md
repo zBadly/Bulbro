@@ -4,7 +4,9 @@ Ergänzt [GDD.md](GDD.md) und [ART_STYLE.md](ART_STYLE.md). Hier stehen der Stan
 
 ## Nächste Sitzung
 
-Stand 01.11.2026, Spezifikation in [PHASE_15.md](PHASE_15.md):
+Stand 27.12.2026: **Phase 16 läuft**, Arbeitsdokument [PHASE_16.md](PHASE_16.md). Stufe 1 (Analyse) ist fertig, die Top 15 liegen dem Spieler vor; **warten auf seine Auswahl**, dann Stufe 2 (Recherche neue Charaktere und Gegner). Simulator-Rohdaten der Analyse stehen zusammengefasst in PHASE_16.md.
+
+Phase 15 (abgeschlossen), Spezifikation in [PHASE_15.md](PHASE_15.md):
 
 - **Erledigt:** Paket 1 (Crash nach Bosssieg, `a4c51cb`, Nacharbeit typisierte Literale `89833f1`) und Paket 2 (Lexikon-Erweiterungen, `55bf4bc`).
 - **Crash-Fix im echten Spiel bestätigt:** Bosssieg mit LED-Schütze auf Spannung 0. „Glasfaser“ wurde freigeschaltet, Sieg, Challenge und Statistik sind gespeichert, der Fortsetzen-Stand wurde gelöscht.
