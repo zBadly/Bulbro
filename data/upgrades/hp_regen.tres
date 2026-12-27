@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1_pe5am"]
 
+[ext_resource type="Texture2D" path="res://art/ui/stats/hp_regen.svg" id="2_icon"]
+
 [resource]
 script = ExtResource("1_pe5am")
 id = &"upgrade_hp_regen"
 stat = &"hp_regen"
 tier_values = Array[float]([2.0, 3.0, 4.0, 5.0])
+icon = ExtResource("2_icon")

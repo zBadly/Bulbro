@@ -1345,3 +1345,5 @@ META_HISTORY_EMPTY,Noch keine Runs gespeichert.,No runs saved yet.
 META_HISTORY_HEADING,Letzte Runs (%d),Recent runs (%d)
 META_HISTORY_DETAIL,Details,Details
 META_HISTORY_SOURCES,Stärkste Quellen,Top sources
+LEVEL_UP_TITLE_BATCH,Level %d erreicht! (%d/%d),Level %d reached! (%d/%d)
+LEVEL_UP_CURRENT,Aktuell:,Current:

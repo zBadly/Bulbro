@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1_ndavr"]
 
+[ext_resource type="Texture2D" path="res://art/ui/stats/ranged_dmg.svg" id="2_icon"]
+
 [resource]
 script = ExtResource("1_ndavr")
 id = &"upgrade_ranged_dmg"
 stat = &"ranged_dmg"
 tier_values = Array[float]([1.0, 2.0, 3.0, 4.0])
+icon = ExtResource("2_icon")

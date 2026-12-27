@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1_ekgut"]
 
+[ext_resource type="Texture2D" path="res://art/ui/stats/luck.svg" id="2_icon"]
+
 [resource]
 script = ExtResource("1_ekgut")
 id = &"upgrade_luck"
 stat = &"luck"
 tier_values = Array[float]([5.0, 10.0, 15.0, 20.0])
+icon = ExtResource("2_icon")

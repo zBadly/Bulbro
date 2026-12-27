@@ -4,7 +4,7 @@ Ergänzt [GDD.md](GDD.md) und [ART_STYLE.md](ART_STYLE.md). Hier stehen der Stan
 
 ## Nächste Sitzung
 
-Stand 27.12.2026: **Phase 16 läuft**, Arbeitsdokument [PHASE_16.md](PHASE_16.md). Stufe 1 (Analyse) fertig, Auswahl des Spielers in PHASE_16.md (Entscheidungen). Stufe 4a läuft: #14 (Abgleich Simulator gegen Spiel) , #15 (Tests, Fix Splitter) und #8 (Boden außerhalb der Arena) fertig; als Nächstes #9, #10, #13 (je ein Commit), dann Mehrfachtreffer-Modell kalibrieren und Balancing-Vorschläge als Tabelle (OK abwarten). Danach Stufe 3 (Grafik) vor Stufe 2.
+Stand 27.12.2026: **Phase 16 läuft**, Arbeitsdokument [PHASE_16.md](PHASE_16.md). Stufe 1 (Analyse) fertig, Auswahl des Spielers in PHASE_16.md (Entscheidungen). Stufe 4a läuft: #14 (Abgleich Simulator gegen Spiel) , #15 (Tests, Fix Splitter) , #8 (Boden außerhalb der Arena) und #9 (Level-up) fertig; als Nächstes #10, #13 (je ein Commit), dann Mehrfachtreffer-Modell kalibrieren und Balancing-Vorschläge als Tabelle (OK abwarten). Danach Stufe 3 (Grafik) vor Stufe 2.
 
 Phase 15 (abgeschlossen), Spezifikation in [PHASE_15.md](PHASE_15.md):
 
@@ -638,6 +638,7 @@ Kerze-Freischaltung („Run nur mit Primitiv-Waffen gewinnen“) nach dem Tausch
 | `… -- 3 --towers [--runs 120]` | Turm-Items (1 und 3 Exemplare) für Taschenlampe, Drohnenleuchte und Standardbirne: Δ Siegquote, Δ Ø Welle, Wertung je 100 Funken, Turmanteil, Ausreißer; ändert nichts. Etwa 1,5 Minuten |
 | `… -- --start-weapons [--runs 150]` | Siegquote und Ø Welle je Charakter und Startwaffe auf Spannung 0 und 3, Abstand zur besten Startwaffe des Charakters, Fallen (mehr als 15 Punkte darunter) markiert; ändert nichts |
 | `… -- <Spannung> --trace <charakter-id>` | Einen Run Welle für Welle ausgeben (Kalibrierung) |
+| `python tools/make_stat_icons.py` | Stat-Icons (`art/ui/stats/`) erzeugen und in die Upgrades eintragen |
 | `godot --headless --path . res://tools/sim_check.tscn -- [weapons] [crowd] [waves] [spannung=0] [spacing=44]` | Abgleich Simulator gegen Spiel im echten Spiel (Spieltempo x4, Physik unverfälscht): Einzelziel-DPS aller Waffen am Dummy, Treffer je Angriff gegen eine Dummy-Gruppe, Gegnerzahl und HP je Welle. Ohne Angabe alles (etwa 15 Minuten); nicht parallel zu anderen Godot-Läufen starten |
 | `… -- <Spannung> --endless [--runs 40] [key=wert …]` | Endlos-Modus: Sieger spielen weiter bis zum Tod; je Charakter P10/Median/P90 der erreichten Endlos-Stufe, Anteil Tod in Bosswellen, häufigste Todesstufen. `key=wert` setzt `EndlessConfig`-Werte nur für diesen Lauf (z. B. `hp_growth=0.06`). Mit `--trace <id> --endless` auch Welle für Welle |
 | `python tools/make_portraits.py` | Charakter-Porträts aus den Spielsprites erzeugen |

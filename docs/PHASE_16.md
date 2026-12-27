@@ -19,6 +19,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 27.12.2026 | 4a | Auswahl erhalten; #14 Abgleich Simulator gegen Spiel fertig (Mehrfachtreffer-Modell muss kalibriert werden) |
 | 27.12.2026 | 4a | #15 Tests (Gegnerverhalten, Menüs, Arena-Lebenszyklus) und Fix Splitter |
 | 27.12.2026 | 4a | #8 Boden außerhalb der Arena |
+| 27.12.2026 | 4a | #9 Level-up-Bildschirm |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -187,3 +188,10 @@ Neu: `tools/sim_check.tscn` (Aufruf in ENTWICKLUNG.md, Werkzeuge) und Test `test
 
 - Unter dem Arenaboden liegt jetzt ein abgedunkelter Boden (`OutsideFloor`), der 1.400 px über den Rand reicht (`ArenaConfig.outside_margin`, Abdunklung `outside_tint`). Die Kamera darf weiter 150 px über den Rand schauen; dort sieht man jetzt Gelände statt einer leeren grauen Fläche, auch auf sehr breiten Bildschirmen. Der Rand selbst bleibt als helle Linie klar erkennbar.
 - Test in `test_arena_lifecycle.gd` (Abdeckung größer als der Kamera-Spielraum, liegt unter dem Arenaboden).
+
+### #9 Level-up-Bildschirm (27.12.2026)
+
+- Titel bei mehreren Level-ups nach einer Welle mit Zähler: „Level 2 erreicht! (2/3)“. Die Levelzahl ist das Level, dessen Belohnung gewählt wird; vorher fehlte der Zähler, deshalb wirkte „Level 1“ bei Level 4 falsch.
+- Karten 380 statt 500 px hoch, mit Icon, Zuwachs und Vorschau „Aktuell: 3 » 5“ (neuer Wert grün bzw. rot).
+- 16 Stat-Icons (`art/ui/stats/`), erzeugt mit `python tools/make_stat_icons.py`, das sie auch in `data/upgrades/*.tres` einträgt. Sie werden in Stufe 3 im neuen Stil neu gezeichnet.
+- Test `test_level_up_ui.gd` (Icons aller Upgrades, Vorschau, Zähler über mehrere Wellenenden).

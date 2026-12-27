@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/data/upgrade_data.gd" id="1_fjdfc"]
 
+[ext_resource type="Texture2D" path="res://art/ui/stats/lifesteal.svg" id="2_icon"]
+
 [resource]
 script = ExtResource("1_fjdfc")
 id = &"upgrade_lifesteal"
 stat = &"lifesteal"
 tier_values = Array[float]([1.0, 2.0, 3.0, 4.0])
+icon = ExtResource("2_icon")
