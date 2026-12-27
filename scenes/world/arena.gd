@@ -80,6 +80,7 @@ func _ready() -> void:
 	var rect: Rect2 = config.get_rect()
 	_floor.region_rect = Rect2(Vector2.ZERO, config.size)
 	_floor.position = rect.get_center()
+	_add_outside_floor(rect)
 	player.arena_bounds = rect
 	if resume.is_empty():
 		player.apply_character(GameState.character)
@@ -193,6 +194,21 @@ func hit_stop() -> void:
 
 func _draw() -> void:
 	draw_rect(config.get_rect(), config.border_color, false, config.border_width)
+
+
+## Abgedunkelter Boden rund um die Arena (unter dem Arenaboden), damit nie leere Fläche zu sehen ist.
+func _add_outside_floor(rect: Rect2) -> void:
+	var outside: Sprite2D = Sprite2D.new()
+	outside.name = "OutsideFloor"
+	outside.texture = _floor.texture
+	outside.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	outside.region_enabled = true
+	outside.region_rect = Rect2(Vector2.ZERO, config.size + Vector2.ONE * config.outside_margin * 2.0)
+	outside.position = rect.get_center()
+	outside.z_index = _floor.z_index - 1
+	outside.modulate = config.outside_tint
+	add_child(outside)
+	move_child(outside, _floor.get_index())
 
 
 func _setup_camera(rect: Rect2) -> void:

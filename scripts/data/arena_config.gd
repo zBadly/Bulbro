@@ -9,6 +9,10 @@ extends Resource
 ## Wie weit die Kamera über den Arenarand hinaus zeigen darf.
 @export var camera_margin: float = 0.0
 @export var camera_zoom: float = 1.0
+## Boden außerhalb der Arena: so weit über den Rand hinaus, abgedunkelt mit dieser Farbe. Verhindert leere Flächen,
+## wenn die Kamera am Rand steht oder das Bild breiter als die Arena ist.
+@export var outside_margin: float = 0.0
+@export var outside_tint: Color = Color.WHITE
 ## Abdunklung der Szene (CanvasModulate), wenn Licht in den Optionen aktiv ist.
 @export var darkness_color: Color = Color.WHITE
 

@@ -48,3 +48,16 @@ func test_leaving_during_game_over_delay_is_safe() -> void:
 	arena.queue_free()
 	await wait_seconds(WAVES.game_over_delay + 0.3)
 	assert_eq(GameState.phase, GameState.Phase.ENDED, "Run beendet, Run-Ende-Bildschirm einer entfernten Arena bleibt aus")
+
+
+## #8: Rund um die Arena liegt abgedunkelter Boden, damit die Kamera am Rand nie leere Fläche zeigt.
+func test_outside_floor_covers_camera_margin() -> void:
+	var arena: Arena = await _arena()
+	var outside: Sprite2D = arena.get_node("OutsideFloor") as Sprite2D
+	assert_not_null(outside)
+	var covered: Vector2 = outside.region_rect.size
+	var config: ArenaConfig = arena.config
+	assert_gt(config.outside_margin, config.camera_margin, "reicht weiter als die Kamera über den Rand schaut")
+	assert_eq(covered, config.size + Vector2.ONE * config.outside_margin * 2.0)
+	assert_lt(outside.z_index, (arena.get_node("Floor") as Sprite2D).z_index, "liegt unter dem Arenaboden")
+	arena.queue_free()

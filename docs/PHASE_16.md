@@ -18,6 +18,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 27.12.2026 | 1 | Analyse fertig (Simulator, eigene Runs, Code, UX); Top 15 vorgelegt |
 | 27.12.2026 | 4a | Auswahl erhalten; #14 Abgleich Simulator gegen Spiel fertig (Mehrfachtreffer-Modell muss kalibriert werden) |
 | 27.12.2026 | 4a | #15 Tests (Gegnerverhalten, Menüs, Arena-Lebenszyklus) und Fix Splitter |
+| 27.12.2026 | 4a | #8 Boden außerhalb der Arena |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -181,3 +182,8 @@ Neu: `tools/sim_check.tscn` (Aufruf in ENTWICKLUNG.md, Werkzeuge) und Test `test
 - **Neue Tests:** `test_enemy_behaviors.gd` (Verfolgen, Ansturm mit Ausholen und starrer Sprintrichtung, Flucht inkl. Wand und ruhigem Tempo, Schütze mit Wunschabstand und Schuss nur in Reichweite, Kreisschütze auf seiner Bahn), `test_menus.gd` (Pause per Taste, nur in der Welle und wenn erlaubt, Aufgeben, Optionen speichern und melden), `test_arena_lifecycle.gd`, `test_projectile_split.gd`.
 - **Wartezeit am Wellenende:** Das Risiko aus der Analyse ist widerlegt. Wird die Arena während der Wartezeit nach dem Wellenende oder nach dem Tod entfernt, verwirft Godot 4.7 die wartende Funktion still; der Spielzustand bleibt unberührt (Test). Kein Umbau nötig.
 - **Fix Splitter:** `Projectile._split` übernimmt die Quelle nur noch, wenn die Waffe noch existiert; sonst fliegen die Splitter ohne Quelle, die Herkunft für die Statistik bleibt.
+
+### #8 Boden außerhalb der Arena (27.12.2026)
+
+- Unter dem Arenaboden liegt jetzt ein abgedunkelter Boden (`OutsideFloor`), der 1.400 px über den Rand reicht (`ArenaConfig.outside_margin`, Abdunklung `outside_tint`). Die Kamera darf weiter 150 px über den Rand schauen; dort sieht man jetzt Gelände statt einer leeren grauen Fläche, auch auf sehr breiten Bildschirmen. Der Rand selbst bleibt als helle Linie klar erkennbar.
+- Test in `test_arena_lifecycle.gd` (Abdeckung größer als der Kamera-Spielraum, liegt unter dem Arenaboden).
