@@ -22,7 +22,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 27.12.2026 | 4a | #9 Level-up-Bildschirm |
 | 27.12.2026 | 4a | #10 Start von Welle 1 |
 | 27.12.2026 | 4a | #13 Shop |
-| 27.12.2026 | 4a | Simulator kalibriert (Treffer je Angriff aus echten Wellen); Balancing-Auswertung läuft neu |
+| 27.12.2026 | 4a | Simulator kalibriert (Treffer je Angriff aus echten Wellen); Auswertung neu: Ranking dreht sich, absolute Werte unsicher, Entscheidung zur Verteidigungs-Kalibrierung offen |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -246,3 +246,12 @@ Einzelmessungen streuen um etwa ±15 %. Das Muster ist eindeutig: Nahkampf-Stoß
 Umsetzung: `SimCalibration` (`data/config/sim_calibration.tres`, geschrieben mit `field --apply`), linear zwischen den Messwellen, außerhalb der Randwert. `CharacterSim.weapon_model` und die Waffen-Tabelle nutzen die Messwerte, sobald eine Welle bekannt ist; der Bosskampf rechnet weiter mit Einzelziel-Schaden (großes Ziel, kein Überschuss). Neue Waffen brauchen einen neuen `field --apply`-Lauf, sonst gelten die festen Faktoren. Test `test_sim_calibration.gd`.
 
 Grenzen: Der Spieler läuft im Quadrat statt gezielt zu weichen; gemessen nur auf Spannung 0 und mit reinen Kopien einer Waffe; Brand-Waffen ohne Brand gemessen.
+
+### Auswertung mit dem kalibrierten Simulator (27.12.2026)
+
+Alle Simulator-Auswertungen neu, nacheinander (Rohdaten im Scratchpad, Kernzahlen hier):
+
+- **Siegquote Schnitt:** Spannung 0 / 3 / 5 jetzt etwa 66 / 24 / 12 % (vorher 90 / 68 / 44 %). Viele Runs scheitern laut Modell schon in Welle 3: Ein einzelnes Fernkampf-Geschoss tötet früh nur einen Gegner pro Treffer und verschwendet den Rest des Schadens, die Wellen-Anforderung (alle HP in der Wellendauer) wird knapp, und das Verteidigungsmodell bestraft knappe Wellen stark.
+- **Ranking dreht sich:** Funkenfaust wird zur stärksten Startwaffe (Glühfaden-Boxer 95 / 85 %, Vampirbirne mit Funkenfaust 93 / 83 %, Standardbirne 87 / 69 %), Funkenpistole wird zur Falle (Standardbirne 27 / 0 %, Smartbulb 5 / 0 %), Lampenhammer und Heilstrahl ebenfalls. Waffen-Tabelle: Lötkolben +68 %, Voodoo-Nadel +73 %, Dornenranke +61 %, Feuerzeugwerfer +49 % über dem Klassenschnitt; Heilstrahl -58 %, Seelenlaterne -46 %, Schraubenzieher -45 %.
+- **Einordnung:** Die Offensive ist jetzt gemessen, die Verteidigung (Druck, erlittene Treffer bei knappen Wellen) aber noch nach dem alten Modell abgestimmt, das zur überschätzten Offensive passte. Absolute Siegquoten sind deshalb im Moment nicht belastbar; relative Vergleiche (Charaktere, Waffen, Startwaffen untereinander) schon eher. Die Ausschläge in beide Richtungen sind größer, als echte Spieler sie erleben dürften (z. B. 0 % mit Funkenpistole auf Spannung 3).
+- **STOPP:** Entscheidung des Spielers nötig, wie die absolute Schwierigkeit kalibriert wird (Verteidigung ebenfalls im echten Spiel messen, Spieltests oder Mischung), bevor die Balancing-Tabelle (inkl. #11 und Markierung früherer Änderungen) erstellt wird.
