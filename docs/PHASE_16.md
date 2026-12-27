@@ -22,7 +22,8 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 27.12.2026 | 4a | #9 Level-up-Bildschirm |
 | 27.12.2026 | 4a | #10 Start von Welle 1 |
 | 27.12.2026 | 4a | #13 Shop |
-| 27.12.2026 | 4a | Simulator kalibriert (Treffer je Angriff aus echten Wellen); Auswertung neu: Ranking dreht sich, absolute Werte unsicher, Entscheidung zur Verteidigungs-Kalibrierung offen |
+| 27.12.2026 | 4a | Simulator kalibriert (Treffer je Angriff aus echten Wellen); Auswertung neu: Ranking dreht sich, absolute Werte unsicher |
+| 27.12.2026 | 4a | Verteidigung mit zwei Bots gemessen, Historie abgeglichen, Balancing-Tabelle vorgelegt; warte auf OK und die 4 Runs des Spielers |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -255,3 +256,76 @@ Alle Simulator-Auswertungen neu, nacheinander (Rohdaten im Scratchpad, Kernzahle
 - **Ranking dreht sich:** Funkenfaust wird zur stärksten Startwaffe (Glühfaden-Boxer 95 / 85 %, Vampirbirne mit Funkenfaust 93 / 83 %, Standardbirne 87 / 69 %), Funkenpistole wird zur Falle (Standardbirne 27 / 0 %, Smartbulb 5 / 0 %), Lampenhammer und Heilstrahl ebenfalls. Waffen-Tabelle: Lötkolben +68 %, Voodoo-Nadel +73 %, Dornenranke +61 %, Feuerzeugwerfer +49 % über dem Klassenschnitt; Heilstrahl -58 %, Seelenlaterne -46 %, Schraubenzieher -45 %.
 - **Einordnung:** Die Offensive ist jetzt gemessen, die Verteidigung (Druck, erlittene Treffer bei knappen Wellen) aber noch nach dem alten Modell abgestimmt, das zur überschätzten Offensive passte. Absolute Siegquoten sind deshalb im Moment nicht belastbar; relative Vergleiche (Charaktere, Waffen, Startwaffen untereinander) schon eher. Die Ausschläge in beide Richtungen sind größer, als echte Spieler sie erleben dürften (z. B. 0 % mit Funkenpistole auf Spannung 3).
 - **STOPP:** Entscheidung des Spielers nötig, wie die absolute Schwierigkeit kalibriert wird (Verteidigung ebenfalls im echten Spiel messen, Spieltests oder Mischung), bevor die Balancing-Tabelle (inkl. #11 und Markierung früherer Änderungen) erstellt wird.
+
+### Verteidigung mit zwei Bots, Abgleich mit der Run-Historie, Balancing-Vorschläge (27.12.2026)
+
+Entscheidung des Spielers: Option 3 (Verteidigung im echten Spiel messen, dazu Abgleich mit seinen Runs).
+
+**Verteidigung** (`tools/sim_check.tscn -- defense`): Trefferversuche pro Sekunde in echten Wellen 3/8/13/18 auf Spannung 0 und 3, je 5 Waffen (Funkenpistole, Laserpointer, Funkenfaust, Glasscherbe, Lampenhammer) mit dem Simulator-Build, 80 Messungen.
+
+| Bot | Versuche pro Sekunde (Schnitt) | Messungen ohne Treffer | Rate / Druck-Exponent / Nahkampf-Faktor |
+|---|---|---|---|
+| Quadrat (läuft stur im Quadrat, pessimistisch) | 0,231 | 0 von 40 | 0,285 / 0,90 / 0,90 |
+| Ausweichend (Abstand zu Gegnern, kreist am Rand, weicht Projektilen aus) | 0,018 | 29 von 40 | 0,027 / 0,80 / 0,60 |
+| bisheriger Simulator (Mitte) | 0,122 | – | 0,120 / 1,50 / 1,30 |
+
+Beide Sätze stehen in `sim_calibration.tres` (`balance_sim --bot square|evasive`); ohne Flag rechnet der Simulator weiter mit der Mitte. Siegquote im Schnitt aller Charaktere (Offensive kalibriert): Quadrat-Bot 15 / 3 / 1 %, Mitte 66 / 24 / 12 %, Ausweich-Bot 97 / 90 / 78 % auf Spannung 0 / 3 / 5. Ein Mensch liegt dazwischen; wo genau, klären die Runs des Spielers.
+
+**Abgleich mit der Run-Historie** (echter Spielstand, nur gelesen; die Historie enthielt bis jetzt keine Startwaffe, sie wird ab sofort gespeichert):
+
+| Run | Ergebnis | Mitte | Quadrat-Bot | Ausweich-Bot |
+|---|---|---|---|---|
+| Smartbulb, Funkenpistole, S0 | Tod in Welle 1 nach 13 s | 10 % Sieg, 0 % Tod bis Welle 1 | 0 % Sieg, 9 % Tod bis Welle 1 | 97 % Sieg |
+| Spiegelkugel, Funkenpistole, S0 | Tod in Welle 2 | 51 % Sieg, 0 % Tod bis Welle 2 | 0 % Sieg, 31 % Tod bis Welle 2 | 96 % Sieg |
+| LED-Schütze, Laserpointer (aus den Kills erschlossen), S0 | Sieg | 66 % Sieg | 0 % Sieg | 96 % Sieg |
+
+Die beiden sehr frühen Tode erklärt nur der Quadrat-Bot (und selbst der kaum für Welle 1), den Sieg nur die Mitte oder der Ausweich-Bot. Vermutlich waren die frühen Tode kurze Tests ohne volle Aufmerksamkeit; belastbar ist die Historie mit 3 Runs nicht.
+
+**Empfohlene Runs des Spielers** (aktueller Stand, vor den Balancing-Änderungen; Vorhersage Mitte / Quadrat / Ausweichen):
+
+| Run | Typ | Spannung | Siegquote laut Simulator |
+|---|---|---|---|
+| Standardbirne, Funkenpistole | Fernkampf | 0 | 27 % / 0 % / 94 % |
+| Standardbirne, Funkenfaust | Nahkampf | 0 | 87 % / 55 % / 99 % |
+| Glühfaden-Boxer, Funkenfaust | Nahkampf | 3 | 85 % / 29 % / 100 % |
+| LED-Schütze, Laserpointer | Fernkampf | 3 | 12 % / 0 % / 91 % |
+
+**Balancing-Vorschläge** (Simulator mit kalibrierter Offensive und mittlerer Verteidigung; Waffenänderungen im echten Spiel nachgemessen und mit den neuen Treffern je Angriff gerechnet; alle Vorschläge gemeinsam). R = nimmt eine frühere, simulatorgestützte Änderung ganz oder teilweise zurück.
+
+| Nr. | Bereich | Wert | alt | neu | Wirkung (Siegquote S0 / S3 / S5, vorher → nachher) | R |
+|---|---|---|---|---|---|---|
+| 1 | Vampirbirne | – | – | keine Änderung am Charakter | Charakter 77 / 35 / 20 % liegt über dem Schnitt; das Problem waren die Startwaffen (Funkenfaust 94 / 77 %, Glasscherbe 13 % auf S3); getestet und verworfen: HP-Verlust alle 6 statt 4 s (80 / 35 / 16 %) | |
+| 7, 11 | Funkenpistole | Schaden / Abklingzeit | 12/18/26/38, 1,20/1,10/1,02/0,94 s | 9/14/20/29, 0,85/0,78/0,72/0,67 s | gleicher Schaden pro Sekunde (+6 %), 40 % mehr Treffer, weniger Überschuss; Standardbirne mit Pistole 27 / 0 / 0 → 68 / 9 / 2 %, LED-Schütze 23 → 65 % (S0) | |
+| 7, 11 | Glühwürmchen-Stab | Schaden / Abklingzeit | 12/18/26/38, 1,20/1,10/1,02/0,94 s | 9/14/20/29, 0,85/0,78/0,72/0,67 s | Irrlicht mit Stab 37 / 3 → 59 / 9 % | |
+| 7 | Seelenlaterne | Abklingzeit | 1,10/1,01/0,94/0,86 s | 0,85/0,78/0,72/0,66 s | Irrlicht mit Laterne 45 / 6 → 66 / 15 % | (Buff aus 14c-5 bleibt) |
+| 7, 11 | Lampenhammer | Abklingzeit | 2,20/2,02/1,87/1,72 s | 1,70/1,56/1,44/1,33 s | Boxer 5 → 49 % (S0), Blitzlicht 77 / 5 → 85 / 17 %, Halogenstrahler 7 → 59 % (S0) | |
+| 7 | Heilstrahl | Schaden | 8/12/18/26 | 10/15/22/32 | Nachtlicht mit Heilstrahl 37 / 1 → 55 / 3 % | |
+| 7 | Kristallstab | Schaden | 10/15/22/32 | 12/17/25/37 | Waffen-Tabelle -34 → -32 % (noch schwach) | |
+| 7 | Taschenlampenstrahl | Schaden | 8/12/18/26 | 10/14/21/31 | Lavalampe 71 / 16 → 74 / 23 %, Halogenstrahler 55 / 4 → 64 / 9 % | |
+| 7 | Batterie-Schleuder | Schaden | 10/15/22/32 | 11/17/25/37 | Waffen-Tabelle -25 → -24 % | |
+| 7 | Voodoo-Nadel | Schaden | 5/8/11/16 | 4/6,5/9/13 | Waffen-Tabelle +73 → +26 % | (Abschwächung aus 14c-5 bleibt) |
+| 7 | Lötkolben | Schaden | 10/15/22/32 | 9/13/19/28 | Waffen-Tabelle +68 → +63 % (Klassenschnitt verschiebt sich mit) | |
+| 7 | Dornenranke | Schaden | 12/18/26/38 | 10/15/22/32 | Waffen-Tabelle +61 → +60 % | |
+| 6, 7 | Feuerzeugwerfer | Schaden | 2/3/4/6 | 2/2,5/3,5/5 | Waffen-Tabelle +49 → +45 % | (Abschwächung aus 14c-5 bleibt) |
+| 7, 11 | Funkenfaust | Schaden | 8/12/18/26 | 7/11/16/23 | Boxer 95 / 85 → 93 / 85 %, Vampirbirne 93 / 83 → 94 / 77 %, Standardbirne 87 / 69 → 88 / 67 %; reicht nicht, eine zweite Stufe (etwa -20 %) erst nach den Runs | |
+| 11 | Startwaffen Lavalampe | Liste | Taschenlampenstrahl, Blitzwerfer, Voodoo-Nadel, Kristallstab | Lötkolben statt Taschenlampenstrahl | 74 / 23 → 71 / 41 % | R (Tausch Phase 15) |
+| 11 | Startwaffen Smartbulb | Liste | Funkenpistole, Leuchtrakete, Laserpointer | Funkensieb statt Leuchtrakete | 73 / 8 → 78 / 14 % | R (Tausch Phase 15) |
+| 11 | Startwaffen Spiegelkugel | Liste | Prisma, Funkenpistole, Laserpointer | Glasscherbe statt Funkenpistole | 75 / 19 → 75 / 29 % | R (Tausch Phase 15) |
+| 11 | Startwaffen Gewächshauslampe | Liste | Dornenranke, Kabelpeitsche, Heilstrahl | Ast statt Kabelpeitsche | Kabelpeitsche 68 / 9 → Ast 73 / 15 % | R (Tausch Phase 15) |
+| 11 | Startwaffen Blitzlicht, Boxer, Standardbirne, Lichterkette, Neonröhre | Liste | – | unverändert | mit dem schnelleren Lampenhammer ist der Tausch beim Blitzlicht richtig; Ast bzw. Kabelpeitsche liegen bei den anderen gleichauf | (geprüft, keine Rücknahme) |
+| 4 | Smartbulb | Schaden % | -15 | 0 | 44 / 2 / 0 → 79 / 20 / 5 % (mit Pistole und Liste) | R (14c-5) |
+| 4 | Nachtlicht | Schaden % | -15 | 0 | 60 / 11 / 2 → 72 / 17 / 9 % | R (14c-5) |
+| 4 | Halogenstrahler | Schaden % | +30 | +40 | 35 / 2 / 1 → 60 / 7 / 1 % | |
+| 4 | Discokugel | Angriffstempo % | -40 | -25 | 59 / 14 / 3 → 70 / 25 / 7 % | R teilweise (14c-5) |
+| 4 | Stroboskop | Blitz alle | 10 s | 8 s | 48 / 3 / 1 → 55 / 4 / 1 %; reicht nicht, weiterer Hebel nach den Runs | |
+| 4 | Irrlicht, LED-Schütze, Lichterkette, Gewächshauslampe | – | – | über die Waffen | Irrlicht 45 / 6 → 67 / 17 %, LED 59 / 6 → 70 / 8 %, Lichterkette 52 / 8 → 60 / 10 %, Gewächshauslampe 62 / 10 → 61 / 13 % | |
+| 6 | Zündkerze | Brandschaden % | +50 | +30 | 92 / 75 / 56 → 93 / 75 / 57 %: wirkungslos, deshalb nicht übernehmen; anderer Hebel (Explosion beim brennenden Tod) nach den Runs | |
+| 6 | Drohnenleuchte | Technik | +30 | +15 | 84 / 59 / 28 → 79 / 46 / 21 % | R teilweise (14c-5) |
+| 12 | Batterie-Igel | Schaden | 10/15/22/32 | 8/12/18/26 | Wertung je 100 Funken +1,91 → +1,42 (Schnitt +1,3) | R (8d) |
+| 12 | Lampenschirm-Schildkröte | Abklingzeit | 3,0/2,6/2,2/1,8 s | 2,5/2,15/1,8/1,5 s | +0,77 → +0,92, noch schwächster Begleiter | |
+| 12 | Kondensator | Kills bis Ladung | 13 | 15 | +10 → +9 Punkte | R (8d) |
+| 12 | Gleichrichter | Strom pro x % Angriffstempo | 5 | 6 | gezielter Build +19 → +16 Punkte, noch Ausreißer | |
+| 12 | Flammenturm | Grundschaden | 2,0 | 1,8 | Taschenlampe +17 Punkte, weiter Ausreißer; stärkere Absenkung nach den Runs | |
+| 12 | Schwungrad | – | pro 6 % Tempo | unverändert | gezielter Build +13 Punkte, im Rahmen | (Abschwächung aus 8d bleibt) |
+| 3 | Sieg-Items | – | – | vorerst keine Änderung | Die „Fallen“ sind größtenteils Artefakte: Der Simulator rechnet Durchschlag und Abpraller aus Items nicht (Prismenlinse, Glasfaser gehen nur mit ihrem Schadensmalus ein), Werkstattkoffer und Zündspule wurden an Charakteren ohne Türme bzw. Brand getestet. Zuerst Durchschlag/Abpraller messen und mit passenden Builds testen. Blitzableiter (+1 Punkt) bleibt ein Kandidat. | |
+| 2 | Schwierigkeitskurve | Zielwerte | – | Vorschlag S0 ~80 %, S3 ~50 %, S5 ~30 % | mit allen Vorschlägen (Mitte) 74 / 29 / 13 %; endgültige Ziele und Hebel nach den Runs | |
