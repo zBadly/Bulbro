@@ -18,6 +18,8 @@ static func make_entry(victory: bool) -> Dictionary:
 	return {
 		"id": GameState.run_id,
 		"character": String(GameState.character.id) if GameState.character != null else "",
+		# Startwaffe des Run-Starts (Abgleich mit dem Simulator, Phase 16)
+		"weapon": String(GameState.setup_weapon.id) if GameState.setup_weapon != null else "",
 		"difficulty": GameState.difficulty.level if GameState.difficulty != null else 0,
 		"result": RESULT_VICTORY if victory or GameState.endless else RESULT_DEFEAT,
 		"wave": GameState.current_wave,

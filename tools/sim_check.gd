@@ -8,9 +8,14 @@ extends Node
 ##   4. "field": echte Wellen mit dem Simulator-Build je Waffe (nur diese Waffe, Anzahl und Tier wie im Simulator):
 ##      verursachter Schaden geteilt durch Angriffe x Modellschaden je Treffer = effektive Treffer je Angriff
 ##      (mit echter Gegnerdichte und verlorenem Überschuss-Schaden), gegen das Modell.
+##   5. "defense": erlittene Trefferversuche pro Sekunde (Treffer + Ausweichen) in echten Wellen mit dem Simulator-Build,
+##      für zwei Bots: "square" (läuft stur im Quadrat, pessimistisch) und "evasive" (hält Abstand zu Gegnern, kreist
+##      nahe am Arenarand, weicht Projektilen aus). Passt je Bot Trefferrate, Druck-Exponent und Nahkampf-Faktor an;
+##      "defense --apply" schreibt sie in data/config/sim_calibration.tres.
 ## Aufruf: godot --headless --path . res://tools/sim_check.tscn -- [weapons] [crowd] [waves] [spannung=0]
 ## (ohne Angabe alles außer "field"; "crowd" nur die Mehrfachtreffer; spacing=88 für eine lockerere Gruppe;
-## "field" nur die Messung in echten Wellen, etwa 20 Minuten; "field --apply" schreibt data/config/sim_calibration.tres)
+## "field" nur die Messung in echten Wellen, etwa 20 Minuten; "field --apply" schreibt data/config/sim_calibration.tres;
+## "field weapons=a,b --set ..." misst nur diese Waffen mit geänderten Werten, ohne zu speichern)
 ## Spieltempo x SPEED mit ebenso vielen Physikschritten mehr, damit jeder Schritt gleich lang bleibt wie im Spiel.
 
 const MAIN_SCENE: String = "res://scenes/world/main.tscn"
@@ -44,6 +49,8 @@ var _wave_spawned: int = 0
 var _wave_hp: float = 0.0
 var _wave_killed: int = 0
 var _spacing: float = SimCheck.CROWD_SPACING
+## Feldmessung nur für diese Waffen-IDs (weapons=a,b); leer = alle.
+var _only_weapons: Array = []
 
 
 func _ready() -> void:
@@ -52,6 +59,17 @@ func _ready() -> void:
 	for arg: String in args:
 		if arg.begins_with("spannung="):
 			level = int(arg.get_slice("=", 1))
+	if "--set" in args:
+		SimCheck.apply_overrides(args.slice(args.find("--set") + 1))
+	for arg: String in args:
+		if arg.begins_with("weapons="):
+			_only_weapons = Array(arg.get_slice("=", 1).split(","))
+	if "defense" in args:
+		await get_tree().process_frame
+		await _check_defense("--apply" in args)
+		print("SIM CHECK DONE")
+		get_tree().quit()
+		return
 	if "field" in args:
 		await get_tree().process_frame
 		await _check_field(load(DIFFICULTY_PATH % level))
@@ -158,6 +176,8 @@ func _check_field(difficulty: DifficultyData) -> void:
 	for res: Resource in DataRegistry.get_all("weapons"):
 		weapons.append(res as WeaponData)
 	weapons.sort_custom(func(a: WeaponData, b: WeaponData) -> bool: return String(a.id) < String(b.id))
+	if not _only_weapons.is_empty():
+		weapons = weapons.filter(func(w: WeaponData) -> bool: return String(w.id) in _only_weapons)
 	print("\nFeld: effektive Treffer je Angriff in echten Wellen (Simulator-Build, %s, %d s je Messung)" % [
 		tr(difficulty.name_key), FIELD_MEASURE])
 	print("| Waffe | Art | Welle | Waffen x Tier | Modell | Spiel | Abweichung |")
@@ -172,7 +192,7 @@ func _check_field(difficulty: DifficultyData) -> void:
 			print("| %s | %s | %d | %s | %.2f | %.2f | %+.0f %% |" % [weapon_data.id, WeaponData.Kind.keys()[weapon_data.kind],
 				wave, result["build"], result["model"], result["real"], SimCheck.deviation(result) * 100.0])
 		table.targets[weapon_data.id] = values
-	if "--apply" in OS.get_cmdline_user_args():
+	if "--apply" in OS.get_cmdline_user_args() and _only_weapons.is_empty():
 		var err: Error = ResourceSaver.save(table, CharacterSim.CALIBRATION_PATH)
 		print("Kalibrierung gespeichert: %s (%s)" % [CharacterSim.CALIBRATION_PATH, error_string(err)])
 
@@ -255,6 +275,176 @@ func _circle(seconds: float) -> void:
 			direction = (direction + 1) % DIRECTIONS.size()
 			Input.action_press(DIRECTIONS[direction])
 	Input.action_release(DIRECTIONS[direction])
+
+
+# --- Verteidigung ---
+
+const DEFENSE_WEAPONS: Array[String] = ["funkenpistole", "laserpointer", "funkenfaust", "glasscherbe", "lampenhammer"]
+const DEFENSE_DIFFICULTIES: Array[int] = [0, 3]
+const DEFENSE_WAVES: Array[int] = [3, 8, 13, 18]
+const BOTS: Array[StringName] = [&"square", &"evasive"]
+## Ausweich-Bot: Sichtweite für Gegner und Projektile, Ring am Rand (Anteil der halben Arenagröße), Gewichte.
+const EVADE_ENEMY_RADIUS: float = 260.0
+const EVADE_PROJECTILE_RADIUS: float = 170.0
+const EVADE_RING_SHARE: float = 0.78
+const EVADE_WEIGHTS: Vector4 = Vector4(1.0, 1.2, 2.2, 3.0)
+## Grenzen der Anpassung (Druck-Exponent, Nahkampf-Faktor) und Glättung für Messungen ohne Treffer.
+const FIT_EXPONENTS: Vector3 = Vector3(0.3, 3.0, 0.1)
+const FIT_MELEE: Vector3 = Vector3(0.5, 2.5, 0.1)
+const FIT_SMOOTH: float = 0.02
+
+var _hits: int = 0
+
+
+func _check_defense(apply: bool) -> void:
+	var points: Array[Dictionary] = []
+	print("\nVerteidigung: Trefferversuche pro Sekunde in echten Wellen (Simulator-Build, %d s je Messung)" % FIELD_MEASURE)
+	print("| Bot | Waffe | Spannung | Welle | Verhältnis DPS | Simulator alt | Spiel |")
+	print("|---|---|---|---|---|---|---|")
+	for bot: StringName in BOTS:
+		for level: int in DEFENSE_DIFFICULTIES:
+			var difficulty: DifficultyData = load(DIFFICULTY_PATH % level)
+			for id: String in DEFENSE_WEAPONS:
+				for wave: int in DEFENSE_WAVES:
+					var point: Dictionary = await _measure_defense(load("res://data/weapons/%s.tres" % id), wave, difficulty, bot)
+					points.append(point)
+					print("| %s | %s | %d | %d | %.2f | %.3f | %.3f |" % [bot, id, level, wave, point["ratio"], point["predicted"], point["real"]])
+	var table: SimCalibration = CharacterSim.calibration()
+	for bot: StringName in BOTS:
+		var fit: PackedFloat32Array = _fit_defense(points.filter(func(p: Dictionary) -> bool: return p["bot"] == bot))
+		print("Bot %s: Trefferrate %.3f, Druck-Exponent %.2f, Nahkampf-Faktor %.2f (alt %.3f / %.2f / %.2f)" % [bot, fit[0], fit[1], fit[2],
+			CharacterSim.HIT_COEF, CharacterSim.PRESSURE_EXPONENT, CharacterSim.MELEE_HIT_FACTOR])
+		if table != null:
+			table.defense[bot] = fit
+	if apply and table != null:
+		print("Kalibrierung gespeichert: %s (%s)" % [CharacterSim.CALIBRATION_PATH, error_string(ResourceSaver.save(table, CharacterSim.CALIBRATION_PATH))])
+
+
+func _measure_defense(weapon_data: WeaponData, wave: int, difficulty: DifficultyData, bot: StringName) -> Dictionary:
+	if is_instance_valid(arena):
+		arena.get_parent().queue_free()
+		await _frames(3)
+	GameState.set_run_setup(load(CHARACTER), null, difficulty)
+	var main: Node = load(MAIN_SCENE).instantiate()
+	get_tree().root.add_child(main)
+	arena = main.get_node("Arena")
+	player = arena.get("player")
+	await _frames(5)
+	GameState.admin.used = true
+	GameState.admin.infinite_hp = true
+	var sim: CharacterSim = CharacterSim.new(self)
+	var state: Dictionary = {"xp": 0.0, "level": 0, "weapon_ids": [weapon_data], "focus": {}, "overheal_dps": 0.0, "kills": 0.0}
+	for number: int in range(2, wave + 1):
+		sim.call("_grow", player, number, weapon_data, 1.0, state)
+	var empty: Array[WeaponData] = []
+	sim.call("_update_weapons", player, wave, weapon_data, empty, GameState.rng, state)
+	var wave_data: WaveData = DataRegistry.get_all("waves").filter(func(w: Resource) -> bool: return (w as WaveData).wave_number == wave)[0]
+	var prediction: Dictionary = sim.predict_wave(player, wave_data, difficulty, state)
+	var flows: Dictionary = prediction["flows"]
+	SimCheck.set_speed(SPEED)
+	arena.wave_manager.admin_jump_to_wave(wave)
+	var measure: float = minf(FIELD_MEASURE, wave_data.duration - FIELD_WARMUP - 1.0)
+	var on_hit: Callable = func(_amount: int) -> void: _hits += 1
+	var on_dodge: Callable = func() -> void: _hits += 1
+	await _move(bot, FIELD_WARMUP)
+	_hits = 0
+	player.damaged.connect(on_hit)
+	player.dodged.connect(on_dodge)
+	await _move(bot, measure)
+	player.damaged.disconnect(on_hit)
+	player.dodged.disconnect(on_dodge)
+	SimCheck.set_speed(1.0)
+	return {"bot": bot, "ratio": prediction["ratio"], "predicted": flows["attempts"], "real": _hits / measure,
+		"melee_share": flows["melee_share"], "relief": flows["relief"]}
+
+
+## Trefferrate, Druck-Exponent und Nahkampf-Faktor so wählen, dass die vorhergesagten Versuche (log) am besten passen.
+## Die Rate folgt für jeden Exponenten und Faktor geschlossen aus dem Verhältnis der Summen.
+func _fit_defense(points: Array) -> PackedFloat32Array:
+	var best: PackedFloat32Array = PackedFloat32Array([CharacterSim.HIT_COEF, CharacterSim.PRESSURE_EXPONENT, CharacterSim.MELEE_HIT_FACTOR])
+	var best_error: float = INF
+	var exponent: float = FIT_EXPONENTS.x
+	while exponent <= FIT_EXPONENTS.y + 0.001:
+		var melee: float = FIT_MELEE.x
+		while melee <= FIT_MELEE.y + 0.001:
+			var shapes: Array[float] = []
+			var real_sum: float = 0.0
+			var shape_sum: float = 0.0
+			for point: Dictionary in points:
+				var shape: float = CharacterSim.pressure_for(point["ratio"], exponent) * lerpf(1.0, melee, point["melee_share"]) * float(point["relief"])
+				shapes.append(shape)
+				real_sum += point["real"]
+				shape_sum += shape
+			var rate: float = real_sum / maxf(shape_sum, 0.0001)
+			var error: float = 0.0
+			for i: int in points.size():
+				var predicted: float = minf(rate * shapes[i], CharacterSim.MAX_HITS_PER_SECOND)
+				error += pow(log(float(points[i]["real"]) + FIT_SMOOTH) - log(predicted + FIT_SMOOTH), 2.0)
+			if error < best_error:
+				best_error = error
+				best = PackedFloat32Array([snappedf(rate, 0.001), snappedf(exponent, 0.01), snappedf(melee, 0.01)])
+			melee += FIT_MELEE.z
+		exponent += FIT_EXPONENTS.z
+	return best
+
+
+func _move(bot: StringName, seconds: float) -> void:
+	if bot == &"square":
+		await _circle(seconds)
+		return
+	var left: float = seconds
+	var tangent_sign: float = 1.0
+	while left > 0.0 and GameState.phase == GameState.Phase.WAVE:
+		await get_tree().physics_frame
+		left -= 1.0 / Engine.physics_ticks_per_second * Engine.time_scale
+		_steer(_evade_direction(tangent_sign))
+	_steer(Vector2.ZERO)
+
+
+## Ausweichen: weg von nahen Gegnern (stärker, je näher), quer zu anfliegenden Projektilen, entlang eines Rings
+## nahe dem Arenarand kreisen und zum Ring zurückziehen.
+func _evade_direction(tangent_sign: float) -> Vector2:
+	var pos: Vector2 = player.global_position
+	var rect: Rect2 = arena.get("config").call("get_rect")
+	var center: Vector2 = rect.get_center()
+	var half: Vector2 = rect.size * 0.5
+	var offset: Vector2 = (pos - center) / half
+	var angle: float = offset.angle()
+	var ring_point: Vector2 = center + Vector2(cos(angle), sin(angle)) * half * EVADE_RING_SHARE
+	var tangent: Vector2 = Vector2(-sin(angle), cos(angle)) * tangent_sign
+	var to_ring: Vector2 = (ring_point - pos) / maxf(half.x, half.y)
+	var away: Vector2 = Vector2.ZERO
+	for enemy: Enemy in arena.wave_manager.get("_active"):
+		var delta: Vector2 = pos - enemy.global_position
+		var distance: float = delta.length()
+		if distance < EVADE_ENEMY_RADIUS and distance > 0.01:
+			away += delta / distance * pow(1.0 - distance / EVADE_ENEMY_RADIUS, 2.0)
+	var dodge: Vector2 = Vector2.ZERO
+	var projectiles: ObjectPool = Pools.get_pool(get_tree(), Pools.ENEMY_PROJECTILES)
+	if projectiles != null:
+		for node: Node in projectiles.get_active():
+			var projectile: Node2D = node as Node2D
+			var delta: Vector2 = pos - projectile.global_position
+			var direction: Vector2 = projectile.get("_direction")
+			if delta.length() < EVADE_PROJECTILE_RADIUS and direction.dot(delta) > 0.0:
+				var side: Vector2 = direction.orthogonal()
+				dodge += side * signf(side.dot(delta))
+	var steer: Vector2 = tangent * EVADE_WEIGHTS.x + to_ring * EVADE_WEIGHTS.y * 4.0 + away * EVADE_WEIGHTS.z + dodge * EVADE_WEIGHTS.w
+	return steer.normalized() if steer.length() > 0.001 else tangent
+
+
+## Analoge Eingabe aus einer Richtung (die Aktionen mit Stärke drücken).
+func _steer(direction: Vector2) -> void:
+	for action: StringName in DIRECTIONS:
+		Input.action_release(action)
+	if direction.x > 0.0:
+		Input.action_press(&"move_right", direction.x)
+	elif direction.x < 0.0:
+		Input.action_press(&"move_left", -direction.x)
+	if direction.y > 0.0:
+		Input.action_press(&"move_down", direction.y)
+	elif direction.y < 0.0:
+		Input.action_press(&"move_up", -direction.y)
 
 
 # --- Wellen ---

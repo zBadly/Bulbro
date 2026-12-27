@@ -29,3 +29,7 @@ targets = Dictionary[StringName, PackedFloat32Array]({
 &"taschenlampenstrahl": PackedFloat32Array(1.06, 0.71, 0.52, 0.75),
 &"voodoo_nadel": PackedFloat32Array(1.38, 0.83, 0.87, 0.93)
 })
+defense = Dictionary[StringName, PackedFloat32Array]({
+&"evasive": PackedFloat32Array(0.027, 0.8, 0.6),
+&"square": PackedFloat32Array(0.285, 0.9, 0.9)
+})

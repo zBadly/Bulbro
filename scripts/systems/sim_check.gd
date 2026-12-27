@@ -79,6 +79,28 @@ static func _total(dummy: TrainingDummy, crowd: Array[TrainingDummy]) -> int:
 	return total
 
 
+## Datenwerte nur für diesen Lauf ändern: "res://pfad.tres:feld.0.wert=x" je Eintrag bis zum nächsten "--"-Flag.
+## Gemeinsam genutzt von balance_sim (--set) und sim_check (--set), damit Messung und Simulator dieselben Werte sehen.
+static func apply_overrides(specs: PackedStringArray) -> void:
+	for spec: String in specs:
+		if spec.begins_with("--"):
+			break
+		var path: String = spec.get_slice(":", 0) + ":" + spec.get_slice(":", 1)
+		var chain: PackedStringArray = spec.trim_prefix(path + ":").get_slice("=", 0).split(".")
+		var text: String = spec.get_slice("=", 1)
+		var target: Variant = load(path)
+		for part: String in chain.slice(0, chain.size() - 1):
+			target = target[int(part)] if target is Array else (target as Object).get(part)
+		var key: String = chain[chain.size() - 1]
+		var old: Variant = target[int(key)] if target is Array else (target as Object).get(key)
+		var value: Variant = int(text) if old is int else float(text)
+		if target is Array:
+			target[int(key)] = value
+		else:
+			(target as Object).set(key, value)
+		print("Override: %s %s: %s -> %s" % [path.get_file(), ".".join(chain), str(old), str(value)])
+
+
 static func deviation(result: Dictionary) -> float:
 	return float(result["real"]) / maxf(float(result["model"]), 0.01) - 1.0
 

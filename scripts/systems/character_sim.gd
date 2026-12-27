@@ -139,6 +139,9 @@ const TOWERS: TowerConfig = preload("res://data/config/tower_config.tres")
 const CALIBRATION_PATH: String = "res://data/config/sim_calibration.tres"
 static var _calibration: SimCalibration
 static var _calibration_loaded: bool = false
+## Bot, dessen gemessene Verteidigung gilt: "square" (Quadrat-Bot, pessimistische Grenze), "evasive" (Ausweich-Bot,
+## optimistische Grenze), leer = bisherige Werte (liegen zwischen beiden). balance_sim --bot square|evasive.
+static var defense_bot: StringName = &""
 
 var host: Node
 var waves: Array[WaveData] = []
@@ -434,6 +437,38 @@ func _has_effect(player: Player, class_name_text: String) -> bool:
 func _play_wave(player: Player, wave: WaveData, difficulty: DifficultyData, rng: RandomNumberGenerator, state: Dictionary, with_elite: bool,
 		scale: Dictionary = {}) -> bool:
 	var stats: StatSystem = player.stats
+	var core: Dictionary = _wave_core(player, wave, difficulty, state, with_elite, scale)
+	var duration: float = wave.duration
+	var offense: Dictionary = core["offense"]
+	var kills: float = core["kills"]
+	state["kills"] = float(state["kills"]) + kills * duration
+	state["xp"] = float(state["xp"]) + kills * duration * SPARKS_PER_KILL * maxf(0.0, 1.0 + stats.get_stat(Stats.XP_GAIN_PCT) / PERCENT)
+	for key: String in offense["parts"]:
+		state["shares"][key] = state["shares"].get(key, 0.0) + offense["parts"][key] * duration
+	var noise: float = exp(rng.randfn(0.0, WAVE_NOISE_SD))
+	var flows: Dictionary = _defense(player, offense, kills, core["pressure"] * noise, core["hit_damage"], state)
+	state["landed"] = flows["landed"]
+	player.stats.remove_modifiers(core["low_hp"])
+	var alive: bool = _apply_hp(player, state, flows, duration)
+	if state.get("trace", false):
+		print("W%2d dps %6.1f nötig %6.1f R %.2f | Treffer %.2f/s x %.1f -> %.2f HP/s, Heilung %.2f HP/s | HP %.1f / %.1f" % [
+			wave.wave_number, core["total"], core["required"], core["ratio"], flows["attempts"], flows["per_hit"], flows["damage"], flows["heal"],
+			state["hp"], player.get_max_hp()])
+	return alive
+
+
+## Vorhersage einer Welle ohne Zufall und ohne den Zustand fortzuschreiben (Abgleich mit dem Spiel, sim_check).
+func predict_wave(player: Player, wave: WaveData, difficulty: DifficultyData, state: Dictionary) -> Dictionary:
+	var core: Dictionary = _wave_core(player, wave, difficulty, state, false, {})
+	var flows: Dictionary = _defense(player, core["offense"], core["kills"], core["pressure"], core["hit_damage"], state)
+	player.stats.remove_modifiers(core["low_hp"])
+	return {"ratio": core["ratio"], "flows": flows}
+
+
+## Gemeinsamer Teil von Welle und Vorhersage: Offensive, Verhältnis zur benötigten DPS, Druck, Gegnerschaden.
+## Fügt den Bonus bei niedrigen HP hinzu; der Aufrufer entfernt ihn (core["low_hp"]).
+func _wave_core(player: Player, wave: WaveData, difficulty: DifficultyData, state: Dictionary, with_elite: bool, scale: Dictionary) -> Dictionary:
+	var stats: StatSystem = player.stats
 	var load_info: Dictionary = BalanceModel.wave_load(wave, difficulty)
 	var enemy_factor: float = maxf(0.0, 1.0 + stats.get_stat(Stats.ENEMIES_PCT) / PERCENT) * scale.get("density", 1.0) * scale.get("horde", 1.0)
 	var hp_scale: float = scale.get("hp", 1.0)
@@ -449,25 +484,11 @@ func _play_wave(player: Player, wave: WaveData, difficulty: DifficultyData, rng:
 	var offense: Dictionary = _offense(player, state, spawn_rate)
 	var total: float = offense["total"] + state["overheal_dps"]
 	var ratio: float = total / maxf(required, 0.01)
-	var kills: float = spawn_rate * minf(1.0, ratio)
-	state["kills"] = float(state["kills"]) + kills * duration
-	state["xp"] = float(state["xp"]) + kills * duration * SPARKS_PER_KILL * maxf(0.0, 1.0 + stats.get_stat(Stats.XP_GAIN_PCT) / PERCENT)
-	for key: String in offense["parts"]:
-		state["shares"][key] = state["shares"].get(key, 0.0) + offense["parts"][key] * duration
-
-	var pressure: float = clampf(pow(1.0 / maxf(ratio, 0.01), PRESSURE_EXPONENT), PRESSURE_MIN, PRESSURE_MAX) * scale.get("speed", 1.0)
-	var hit_damage: float = _average_enemy_damage(wave, difficulty) * scale.get("damage", 1.0)
 	state["projectile_share"] = _projectile_share(wave, difficulty)
 	state["projectile_rate"] = _projectile_rate(wave, difficulty) * enemy_factor
-	var noise: float = exp(rng.randfn(0.0, WAVE_NOISE_SD))
-	var flows: Dictionary = _defense(player, offense, kills, pressure * noise, hit_damage, state)
-	state["landed"] = flows["landed"]
-	player.stats.remove_modifiers(low_hp)
-	var alive: bool = _apply_hp(player, state, flows, duration)
-	if state.get("trace", false):
-		print("W%2d dps %6.1f nötig %6.1f R %.2f | Treffer %.2f/s x %.1f -> %.2f HP/s, Heilung %.2f HP/s | HP %.1f / %.1f" % [
-			wave.wave_number, total, required, ratio, flows["attempts"], flows["per_hit"], flows["damage"], flows["heal"], state["hp"], player.get_max_hp()])
-	return alive
+	return {"offense": offense, "total": total, "required": required, "ratio": ratio, "low_hp": low_hp,
+		"kills": spawn_rate * minf(1.0, ratio), "hit_damage": _average_enemy_damage(wave, difficulty) * scale.get("damage", 1.0),
+		"pressure": pressure_for(ratio, defense_params()[1]) * scale.get("speed", 1.0)}
 
 
 ## HP über die Welle: Treffer gegen Heilung; HP-Verlust (Vampirbirne) tötet nie. Überschuss bei vollen HP
@@ -522,7 +543,7 @@ func _play_boss(player: Player, difficulty: DifficultyData, rng: RandomNumberGen
 	var boss_count: float = float(bosses.size()) if not scale.is_empty() else 1.0
 	state["projectile_share"] = BOSS_PROJECTILE_SHARE
 	state["projectile_rate"] = BOSS_NEAR_PROJECTILES_PER_SECOND * boss_count + float(state["projectile_rate"])
-	var boss_flows: Dictionary = _defense(player, offense, 0.0, BOSS_HIT_RATE / HIT_COEF * noise * boss_count, boss_damage, state)
+	var boss_flows: Dictionary = _defense(player, offense, 0.0, BOSS_HIT_RATE / defense_params()[0] * noise * boss_count, boss_damage, state)
 	player.stats.remove_modifiers(low_hp)
 	var hp: float = float(state["hp"]) + (add_flows["heal"] - add_flows["damage"]) * add_time - boss_flows["damage"] * time
 	hp += boss_flows["heal"] * (time - add_time)
@@ -817,6 +838,19 @@ static func calibration() -> SimCalibration:
 	return _calibration
 
 
+## Verteidigung: [Trefferrate, Druck-Exponent, Nahkampf-Faktor] des gewählten Bots, ohne Messung die alten Werte.
+static func defense_params() -> PackedFloat32Array:
+	var table: SimCalibration = calibration()
+	if table != null and table.has_defense(defense_bot):
+		return table.defense[defense_bot]
+	return PackedFloat32Array([HIT_COEF, PRESSURE_EXPONENT, MELEE_HIT_FACTOR])
+
+
+## Druck einer Welle aus dem Verhältnis Build-DPS / benötigte DPS (mehr Gegner am Leben = mehr Trefferversuche).
+static func pressure_for(ratio: float, exponent: float) -> float:
+	return clampf(pow(1.0 / maxf(ratio, 0.01), exponent), PRESSURE_MIN, PRESSURE_MAX)
+
+
 ## `wave` > 0: Treffer je Angriff aus der Kalibrierung (gemessene Gegnerdichte dieser Welle), sonst feste Faktoren.
 static func weapon_model(player: Player, weapon: Weapon, wave: int = 0) -> Dictionary:
 	var stats: StatSystem = player.stats
@@ -945,8 +979,10 @@ func _defense(player: Player, offense: Dictionary, kills: float, pressure: float
 		if weapon.data.is_melee():
 			melee_share += 1.0 / weapons_now.size()
 	var speed_relief: float = clampf(stats.get_stat(Stats.SPEED) / SPEED_HIT_DIVISOR, -SPEED_HIT_MAX_REDUCTION, SPEED_HIT_MAX_REDUCTION)
-	var attempts: float = HIT_COEF * pressure * lerpf(1.0, MELEE_HIT_FACTOR, melee_share) * (1.0 - speed_relief)
-	attempts *= (1.0 - offense["freeze"]) * (1.0 - offense["stop"]) * (1.0 - offense["slow"] * SLOW_DEFENSE_SHARE) * (1.0 - offense["range_relief"])
+	var params: PackedFloat32Array = defense_params()
+	var relief: float = (1.0 - speed_relief) * (1.0 - offense["freeze"]) * (1.0 - offense["stop"]) \
+		* (1.0 - offense["slow"] * SLOW_DEFENSE_SHARE) * (1.0 - offense["range_relief"])
+	var attempts: float = params[0] * pressure * lerpf(1.0, params[2], melee_share) * relief
 	attempts = minf(attempts, MAX_HITS_PER_SECOND)
 	for entry: Array in state.get("pets", []):
 		var pet: PetData = entry[0]
@@ -984,4 +1020,5 @@ func _defense(player: Player, offense: Dictionary, kills: float, pressure: float
 	for weapon: Weapon in weapons_now:
 		var t: WeaponTierStats = weapon.get_tier_stats()
 		heal += t.heal_on_hit_chance / weapon.get_cooldown() * BalanceModel.targets_per_attack(weapon.data, t)
-	return {"damage": damage, "drain": drain, "min_hp": min_hp, "heal": heal, "attempts": attempts, "per_hit": per_hit, "landed": landed}
+	return {"damage": damage, "drain": drain, "min_hp": min_hp, "heal": heal, "attempts": attempts, "per_hit": per_hit, "landed": landed,
+		"melee_share": melee_share, "relief": relief}

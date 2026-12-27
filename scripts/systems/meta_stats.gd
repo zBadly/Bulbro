@@ -218,6 +218,7 @@ static func history_rows(entry: Dictionary) -> Array[PackedStringArray]:
 		PackedStringArray([TextFormat.t("META_COL_STAT"), TextFormat.t("META_COL_VALUE")]),
 		PackedStringArray([TextFormat.t("META_COL_DATE"), format_date(int(entry.get("date", 0)))]),
 		PackedStringArray([TextFormat.t("META_COL_CHARACTER"), _name_or_dash(character)]),
+		PackedStringArray([TextFormat.t("META_START_WEAPON"), _name_or_dash(RunSave.find("weapons", String(entry.get("weapon", ""))))]),
 		PackedStringArray([TextFormat.t("META_COL_DIFFICULTY"), str(int(entry.get("difficulty", 0)))]),
 		PackedStringArray([TextFormat.t("META_COL_RESULT"), _result_text(entry)]),
 		PackedStringArray([TextFormat.t("RUN_STATS_WAVE"), _wave_text(entry)]),

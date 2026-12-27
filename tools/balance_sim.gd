@@ -87,6 +87,15 @@ const START_WEAPON_RUNS: int = 150
 ## Falle: Siegquote liegt um mehr als so viele Prozentpunkte unter der besten Startwaffe desselben Charakters.
 const START_WEAPON_TRAP_POINTS: float = 15.0
 const TRY_FLAG: String = "--try"
+## Verteidigung aus der Messung eines Bots: "square" (pessimistisch) oder "evasive" (optimistisch); ohne Flag die alten Werte.
+const BOT_FLAG: String = "--bot"
+## Beliebige Paare "charakter:waffe" (Startwaffe muss nicht in der Liste stehen) auf PAIR_LEVELS prüfen; mit --set kombinierbar.
+## Gemessene Treffer je Angriff für diesen Lauf ersetzen: "waffe=w1/w2/w3/w4" (Werte zu den Messwellen der Kalibrierung),
+## z. B. nach einer Nachmessung mit geänderten Waffenwerten (sim_check -- field weapons=... --set ...).
+const TARGETS_FLAG: String = "--targets"
+const PAIRS_FLAG: String = "--pairs"
+const PAIR_LEVELS: Array[int] = [0, 3, 5]
+const PAIR_RUNS: int = 150
 const ENDLESS_FLAG: String = "--endless"
 ## Perzentile für "durchschnittlicher" und "starker" Build unter den Siegern.
 const AVERAGE_PERCENTILE: float = 0.5
@@ -121,12 +130,20 @@ func _ready() -> void:
 		runs = int(args[runs_index + 1])
 	if SET_FLAG in args:
 		_apply_overrides(args.slice(args.find(SET_FLAG) + 1))
+	if TARGETS_FLAG in args:
+		_apply_targets(args.slice(args.find(TARGETS_FLAG) + 1))
+	var bot_index: int = args.find(BOT_FLAG)
+	if bot_index >= 0 and bot_index + 1 < args.size():
+		CharacterSim.defense_bot = StringName(args[bot_index + 1])
+		print("Verteidigung nach Bot: %s" % args[bot_index + 1])
 	if "--trace" in args:
 		var sim: CharacterSim = CharacterSim.new(self)
 		var character: CharacterData = load("res://data/characters/%s.tres" % args[args.find("--trace") + 1])
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 		rng.seed = SEED
 		print(sim.simulate_run(character, difficulty, rng, {"trace": true, "endless": ENDLESS_FLAG in args}))
+	elif PAIRS_FLAG in args:
+		await _pairs(args.slice(args.find(PAIRS_FLAG) + 1), runs if runs_index >= 0 else PAIR_RUNS)
 	elif ENDLESS_FLAG in args:
 		await _endless(difficulty, runs, args.slice(args.find(ENDLESS_FLAG) + 1))
 	elif TRY_FLAG in args:
@@ -156,23 +173,7 @@ func _ready() -> void:
 ## Array-Indizes; der Wert wird im Typ des alten Werts gesetzt. Die Resource ist dieselbe Instanz wie in der
 ## DataRegistry (Cache), die Änderung wirkt also überall und wird nicht gespeichert.
 func _apply_overrides(specs: PackedStringArray) -> void:
-	for spec: String in specs:
-		if spec.begins_with("--"):
-			break
-		var path: String = spec.get_slice(":", 0) + ":" + spec.get_slice(":", 1)
-		var chain: PackedStringArray = spec.trim_prefix(path + ":").get_slice("=", 0).split(".")
-		var text: String = spec.get_slice("=", 1)
-		var target: Variant = load(path)
-		for part: String in chain.slice(0, chain.size() - 1):
-			target = target[int(part)] if target is Array else (target as Object).get(part)
-		var key: String = chain[chain.size() - 1]
-		var old: Variant = target[int(key)] if target is Array else (target as Object).get(key)
-		var value: Variant = int(text) if old is int else float(text)
-		if target is Array:
-			target[int(key)] = value
-		else:
-			(target as Object).set(key, value)
-		print("Override: %s %s: %s -> %s" % [path.get_file(), ".".join(chain), str(old), str(value)])
+	SimCheck.apply_overrides(specs)
 
 
 # --- Startwaffen (Phase 15, Paket 9) ---
@@ -376,6 +377,39 @@ func _try_variant(spec: PackedStringArray, runs: int) -> void:
 			await get_tree().process_frame
 			cells.append("%d %%, Ø %.1f, meist %s" % [roundi(result["win_rate"] * 100.0), result["avg_wave"], str(result["fail_wave"]) if result["fail_wave"] > 0 else "-"])
 		print("| %s | %s |" % [variant[0], " | ".join(cells)])
+
+
+func _apply_targets(specs: PackedStringArray) -> void:
+	var table: SimCalibration = CharacterSim.calibration()
+	for spec: String in specs:
+		if spec.begins_with("--") or table == null:
+			break
+		var values: PackedFloat32Array = []
+		for text: String in spec.get_slice("=", 1).split("/"):
+			values.append(float(text))
+		table.targets[StringName(spec.get_slice("=", 0))] = values
+		print("Treffer je Angriff: %s = %s" % [spec.get_slice("=", 0), str(values)])
+
+
+## Siegquote und Ø Welle je Paar und Spannung (ändert nichts; Vorschläge vorher per --set setzen).
+func _pairs(specs: PackedStringArray, runs: int) -> void:
+	var sim: CharacterSim = CharacterSim.new(self)
+	var header: PackedStringArray = ["Charakter", "Startwaffe"]
+	for level: int in PAIR_LEVELS:
+		header.append("S%d Sieg / Ø Welle" % level)
+	print("| %s |" % " | ".join(header))
+	print("|%s" % "---|".repeat(header.size()))
+	for spec: String in specs:
+		if spec.begins_with("--"):
+			break
+		var character: CharacterData = load("res://data/characters/%s.tres" % spec.get_slice(":", 0))
+		var weapon: WeaponData = load("res://data/weapons/%s.tres" % spec.get_slice(":", 1))
+		var cells: PackedStringArray = [tr(character.name_key), tr(weapon.name_key)]
+		for level: int in PAIR_LEVELS:
+			var result: Dictionary = sim.run_many(character, load(DIFFICULTY_PATH % level), runs, SEED, {"weapon": weapon})
+			await get_tree().process_frame
+			cells.append("%d %% / %.1f" % [roundi(result["win_rate"] * 100.0), result["avg_wave"]])
+		print("| %s |" % " | ".join(cells))
 
 
 func _score(result: Dictionary) -> float:

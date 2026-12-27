@@ -9,6 +9,13 @@ extends Resource
 @export var waves: Array[int] = []
 ## Waffen-ID -> effektive Treffer je Angriff, ein Wert je Eintrag in `waves`.
 @export var targets: Dictionary[StringName, PackedFloat32Array] = {}
+## Verteidigung je Mess-Bot (tools/sim_check.tscn -- defense --apply): [Trefferrate, Druck-Exponent, Nahkampf-Faktor].
+## "square" läuft stur im Quadrat (pessimistisch), "evasive" weicht Gruppen und Projektilen aus (realistischer).
+@export var defense: Dictionary[StringName, PackedFloat32Array] = {}
+
+
+func has_defense(bot: StringName) -> bool:
+	return defense.has(bot) and defense[bot].size() == 3
 
 
 func has_weapon(weapon_id: StringName) -> bool:

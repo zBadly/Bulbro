@@ -230,6 +230,8 @@ func test_run_end_records_history_entry() -> void:
 	var entry: Dictionary = history[0]
 	assert_eq(entry["id"], GameState.run_id)
 	assert_eq(entry["character"], String(GameState.character.id))
+	var weapon: String = String(GameState.setup_weapon.id) if GameState.setup_weapon != null else ""
+	assert_eq(entry["weapon"], weapon, "Startwaffe für den Abgleich mit dem Simulator")
 	assert_eq(entry["result"], RunHistory.RESULT_DEFEAT)
 	assert_eq(entry["top_sources"].size(), CONFIG.history_top_sources)
 	assert_eq(entry["top_sources"][0]["source"], String(AST))
