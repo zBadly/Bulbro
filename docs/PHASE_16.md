@@ -22,6 +22,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 27.12.2026 | 4a | #9 Level-up-Bildschirm |
 | 27.12.2026 | 4a | #10 Start von Welle 1 |
 | 27.12.2026 | 4a | #13 Shop |
+| 27.12.2026 | 4a | Simulator kalibriert (Treffer je Angriff aus echten Wellen); Balancing-Auswertung läuft neu |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -210,3 +211,38 @@ Neu: `tools/sim_check.tscn` (Aufruf in ENTWICKLUNG.md, Werkzeuge) und Test `test
 - Korrektur zur Analyse: Funkensieb und Heilstrahl nannten ihren Nutzen schon („15 % Chance +1 Funke bei Kill“, „10 % Chance +1 HP pro Treffer“). Neu ist die Größenordnung beim Heilstrahl: „etwa 0.1 HP pro Sekunde“ (Chance durch Grund-Abklingzeit, ein Ziel).
 - Test `test_shop_ui.gd`.
 - Beim Screenshot schien die Wellenuhr des HUD hinter „Funken“ durch; das lag am Skript (Shop mitten in der angehaltenen Welle geöffnet). Im echten Ablauf ist die Uhr beim Shop leer.
+
+### Kalibrierung des Simulators (27.12.2026)
+
+Die Dummy-Gruppen aus #14 zeigten nur, dass Treffer je Angriff von der Dichte abhängen. Deshalb jetzt die Messung in echten Wellen (`tools/sim_check.tscn -- field`): je Waffe derselbe Build wie im Simulator (Wachstum bis zur Welle, Anzahl und Tier nach Formel, nur Kopien dieser Waffe), Spieler läuft im Quadrat, Wellen 3, 8, 13, 18 auf Spannung 0, je bis zu 30 s. Gemessen: verursachter Schaden der Waffe geteilt durch Angriffe mal Modellschaden je Treffer, also effektive Treffer je Angriff samt echter Dichte, Fehlschüssen und verlorenem Überschuss-Schaden. Brand ist herausgerechnet (der Simulator rechnet ihn getrennt).
+
+| Waffe | Modell vorher | Spiel W3 / W8 / W13 / W18 |
+|---|---|---|
+| Ast | 1,00 | 1,18 / 0,97 / 0,90 / 1,09 |
+| Funkenfaust | 1,00 | 1,37 / 1,10 / 1,11 / 1,09 |
+| Glasscherbe | 1,00 | 1,03 / 0,81 / 0,89 / 0,90 |
+| Lötkolben | 1,00 | 0,99 / 0,98 / 1,07 / 1,18 |
+| Funkensieb | 1,00 | 1,66 / 1,35 / 1,38 / 1,73 |
+| Kabelpeitsche | 1,50 | 1,27 / 1,00 / 0,82 / 1,06 |
+| Dornenranke | 1,50 | 0,99 / 1,11 / 0,93 / 1,17 |
+| Schraubenzieher | 1,50 | 1,10 / 0,73 / 0,86 / 1,14 |
+| Lampenhammer | 1,50 | 0,42 / 0,46 / 0,57 / 0,64 |
+| Funkenpistole | 1,50 | 0,46 / 0,65 / 0,62 / 0,68 |
+| Batterie-Schleuder | 1,50 | 0,75 / 0,78 / 0,75 / 0,85 |
+| Laserpointer | 1,00 | 0,63 / 0,59 / 0,55 / 0,56 |
+| Heilstrahl | 1,00 | 0,42 / 0,59 / 0,55 / 0,61 |
+| Glühwürmchen-Stab | 1,00 | 0,27 / 0,44 / 0,53 / 0,50 |
+| Seelenlaterne | 1,00 | 0,25 / 0,46 / 0,48 / 0,50 |
+| Kristallstab | 1,45 | 0,83 / 0,59 / 0,58 / 0,62 |
+| Prisma | 3,00 | 1,21 / 0,93 / 1,02 / 1,07 |
+| Leuchtrakete | 2,50 | 0,72 / 0,54 / 0,56 / 0,71 |
+| Feuerzeugwerfer | 2,50 | 1,56 / 1,04 / 1,05 / 1,06 |
+| Taschenlampenstrahl | 2,50 | 1,06 / 0,71 / 0,52 / 0,75 |
+| Blitzwerfer | 2,60 | 1,51 / 1,00 / 0,88 / 1,06 |
+| Voodoo-Nadel | 2,00 | 1,38 / 0,83 / 0,87 / 0,93 |
+
+Einzelmessungen streuen um etwa ±15 %. Das Muster ist eindeutig: Nahkampf-Stoß trifft wie angenommen, Fernkampf verliert viel (Projektile verfehlen bewegte Gegner oder fliegen an schon getöteten vorbei, Überschuss-Schaden an schwachen Gegnern), langsame und zielsuchende Geschosse am meisten. Der alte Simulator überschätzte Fernkampf gegenüber Nahkampf grob um den Faktor 2. Das stützt den Verdacht zu #11 und passt zum echten Spielstand (1 Sieg aus 5 Runs bei angeblich 90 % auf Spannung 0).
+
+Umsetzung: `SimCalibration` (`data/config/sim_calibration.tres`, geschrieben mit `field --apply`), linear zwischen den Messwellen, außerhalb der Randwert. `CharacterSim.weapon_model` und die Waffen-Tabelle nutzen die Messwerte, sobald eine Welle bekannt ist; der Bosskampf rechnet weiter mit Einzelziel-Schaden (großes Ziel, kein Überschuss). Neue Waffen brauchen einen neuen `field --apply`-Lauf, sonst gelten die festen Faktoren. Test `test_sim_calibration.gd`.
+
+Grenzen: Der Spieler läuft im Quadrat statt gezielt zu weichen; gemessen nur auf Spannung 0 und mit reinen Kopien einer Waffe; Brand-Waffen ohne Brand gemessen.

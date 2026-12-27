@@ -4,7 +4,7 @@ Ergänzt [GDD.md](GDD.md) und [ART_STYLE.md](ART_STYLE.md). Hier stehen der Stan
 
 ## Nächste Sitzung
 
-Stand 27.12.2026: **Phase 16 läuft**, Arbeitsdokument [PHASE_16.md](PHASE_16.md). Stufe 1 (Analyse) fertig, Auswahl des Spielers in PHASE_16.md (Entscheidungen). Stufe 4a läuft: #14 (Abgleich Simulator gegen Spiel), #15 (Tests, Fix Splitter), #8 (Boden außerhalb der Arena), #9 (Level-up), #10 (Start Welle 1) und #13 (Shop) fertig, je ein Commit. Als Nächstes: Mehrfachtreffer-Modell des Simulators kalibrieren (Treffer je Angriff abhängig von der Gegnerdichte, siehe PHASE_16.md #14), dann Balancing 1, 2, 3, 4, 6, 7, 12 als Tabelle alt → neu vorlegen und OK abwarten. Danach Stufe 3 (Grafik) vor Stufe 2.
+Stand 27.12.2026: **Phase 16 läuft**, Arbeitsdokument [PHASE_16.md](PHASE_16.md). Stufe 1 (Analyse) fertig, Auswahl des Spielers in PHASE_16.md (Entscheidungen). Stufe 4a läuft: #14 (Abgleich Simulator gegen Spiel), #15 (Tests, Fix Splitter), #8 (Boden außerhalb der Arena), #9 (Level-up), #10 (Start Welle 1) und #13 (Shop) fertig, je ein Commit. Simulator kalibriert (Treffer je Angriff aus Messungen in echten Wellen, PHASE_16.md „Kalibrierung“). Als Nächstes: alle Simulator-Auswertungen mit dem kalibrierten Modell neu (nacheinander, nicht parallel), dann Balancing 1, 2, 3, 4, 6, 7, 12 als Tabelle alt → neu vorlegen und OK abwarten. Danach Stufe 3 (Grafik) vor Stufe 2.
 
 Phase 15 (abgeschlossen), Spezifikation in [PHASE_15.md](PHASE_15.md):
 
@@ -639,6 +639,7 @@ Kerze-Freischaltung („Run nur mit Primitiv-Waffen gewinnen“) nach dem Tausch
 | `… -- --start-weapons [--runs 150]` | Siegquote und Ø Welle je Charakter und Startwaffe auf Spannung 0 und 3, Abstand zur besten Startwaffe des Charakters, Fallen (mehr als 15 Punkte darunter) markiert; ändert nichts |
 | `… -- <Spannung> --trace <charakter-id>` | Einen Run Welle für Welle ausgeben (Kalibrierung) |
 | `python tools/make_stat_icons.py` | Stat-Icons (`art/ui/stats/`) erzeugen und in die Upgrades eintragen |
+| `godot --headless --path . res://tools/sim_check.tscn -- field [--apply]` | Treffer je Angriff je Waffe in echten Wellen mit dem Simulator-Build messen; `--apply` schreibt `data/config/sim_calibration.tres`, die der Simulator nutzt. Nach neuen oder geänderten Waffen neu ausführen (etwa 25 Minuten) |
 | `godot --headless --path . res://tools/sim_check.tscn -- [weapons] [crowd] [waves] [spannung=0] [spacing=44]` | Abgleich Simulator gegen Spiel im echten Spiel (Spieltempo x4, Physik unverfälscht): Einzelziel-DPS aller Waffen am Dummy, Treffer je Angriff gegen eine Dummy-Gruppe, Gegnerzahl und HP je Welle. Ohne Angabe alles (etwa 15 Minuten); nicht parallel zu anderen Godot-Läufen starten |
 | `… -- <Spannung> --endless [--runs 40] [key=wert …]` | Endlos-Modus: Sieger spielen weiter bis zum Tod; je Charakter P10/Median/P90 der erreichten Endlos-Stufe, Anteil Tod in Bosswellen, häufigste Todesstufen. `key=wert` setzt `EndlessConfig`-Werte nur für diesen Lauf (z. B. `hp_growth=0.06`). Mit `--trace <id> --endless` auch Welle für Welle |
 | `python tools/make_portraits.py` | Charakter-Porträts aus den Spielsprites erzeugen |
