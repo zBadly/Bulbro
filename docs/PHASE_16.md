@@ -5,9 +5,9 @@ Laufendes Arbeitsdokument: Ziele, Erkenntnisse, Entscheidungen und Fortschritt. 
 ## Ziele
 
 - **Stufe 1 – Analyse:** Balancing (Simulator: alle Charaktere auf Spannung 0/3/5 und Endlos; Waffen, Items, Einzigartige, Begleiter, Türme), Spielgefühl (eigene Admin-Runs mit Screenshots), Technik, UX, Inhaltslücken. Priorisierte Tabelle. STOPP: Top 15, Auswahl durch den Spieler.
-- **Stufe 2 – Recherche:** 8 neue Charaktere, 8 neue Gegner, 2 neue Elites (optional bis zu 3 Waffen), nur Mechaniken übernehmen, mit Quellen. STOPP: Auswahl durch den Spieler.
-- **Stufe 3 – Grafik:** Stilstudie, Werkzeugwahl, Prototyp mit Vorher/Nachher. STOPP: OK des Spielers.
-- **Stufe 4 – Umsetzung in Paketen:** 4a Verbesserungen, 4b Charaktere und Gegner, 4c Grafiken in Gruppen.
+- **Stufe 4a – Verbesserungen aus Stufe 1** (Auswahl des Spielers, Reihenfolge siehe Entscheidungen).
+- **Stufe 3 – Grafik** (vorgezogen, damit neue Inhalte gleich im neuen Stil entstehen): Stilstudie, Werkzeugwahl, Prototyp mit Vorher/Nachher; eigener, cartooniger Stil mit kräftigen handgezeichneten Konturen und eigenen Motiven. STOPP: OK des Spielers. Danach 4c: alle Grafiken in Gruppen.
+- **Stufe 2 – Recherche:** 8 neue Charaktere, 8 neue Gegner, 2 neue Elites (optional bis zu 3 Waffen), nur Mechaniken übernehmen, mit Quellen. STOPP: Auswahl durch den Spieler. Danach 4b: Umsetzung im neuen Stil.
 
 Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs zählen nicht, 60 FPS bei 100 Gegnern. Balancing-Änderungen erst nach OK des Spielers.
 
@@ -15,7 +15,8 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 
 | Datum | Stufe | Stand |
 |---|---|---|
-| 27.12.2026 | 1 | Analyse fertig (Simulator, eigene Runs, Code, UX); Top 15 vorgelegt, warte auf Auswahl |
+| 27.12.2026 | 1 | Analyse fertig (Simulator, eigene Runs, Code, UX); Top 15 vorgelegt |
+| 27.12.2026 | 4a | Auswahl erhalten; #14 Abgleich Simulator gegen Spiel fertig (Mehrfachtreffer-Modell muss kalibriert werden) |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -130,8 +131,46 @@ Auswirkung und Aufwand: hoch / mittel / niedrig bzw. klein / mittel / groß. Num
 
 Die Punkte 21 und 22 sind Inhalt von Stufe 2 und stehen deshalb nicht in den Top 15.
 
-**STOPP:** Top 15 dem Spieler gezeigt, Auswahl steht aus.
+**STOPP:** Top 15 dem Spieler gezeigt; Auswahl siehe Entscheidungen.
 
 ## Entscheidungen
 
-(noch keine)
+- **27.12.2026, Auswahl aus Stufe 1:** umsetzen 1–4, 6–10, 12–15. #5 (Lesbarkeit der Gegner) in Stufe 3. #11 (Nahkampf auf S3) erst nach eigenen Nahkampf-Runs des Spielers.
+- **Reihenfolge 4a:** zuerst #14 (Abgleich Simulator gegen Spiel), dann Technik/UX 15, 8, 9, 10, 13 (je ein Commit), dann Balancing 1, 2, 3, 4, 6, 7, 12 mit dem geprüften Simulator, alle Vorschläge gesammelt als Tabelle alt → neu, Umsetzung erst nach OK.
+- **Stufe 3 vor Stufe 2.** Grafik: eigene Motive, eigener Stil, cartoonig mit kräftigen handgezeichneten Konturen.
+
+## Stufe 4a
+
+### #14 Abgleich Simulator gegen Spiel (27.12.2026)
+
+Neu: `tools/sim_check.tscn` (Aufruf in ENTWICKLUNG.md, Werkzeuge) und Test `tests/unit/test_sim_check.gd` (Stichprobe von 3 Waffen). Das Werkzeug spielt dieselbe Situation im echten Spiel (headless, Spieltempo x4 mit 4-mal so vielen Physikschritten, damit jeder Schritt 1/60 s bleibt) und vergleicht mit dem Modell. Das Schadensmodell je Waffe steht jetzt in `CharacterSim.weapon_model`, das Simulator und Abgleich gemeinsam nutzen (Simulator-Ergebnisse unverändert, per Trace geprüft).
+
+**Ergebnisse:**
+- **Einzelziel-Schaden je Waffe:** alle 22 Waffen, Tier I und IV, Grundwerte und späte Werte (+40 Schadenswert, +60 % Schaden, +40 % Angriffstempo, +15 % Krit): 0 von 88 Messungen außerhalb ±20 %, größte Abweichung 16 %. Schadensformel, Skalierung, Abklingzeit und Krit im Simulator stimmen.
+- **Wellen (Gegnerzahl und HP):** Spannung 0 und 3, Wellen 1–19: fast überall innerhalb ±13 %. Ausnahme Welle 11 auf Spannung 3 mit +91 %: das ist die zufällige Hordewelle, die der Simulator in Runs über den Hordefaktor einrechnet, die Wellen-Tabelle (`balance_sim -- <Spannung>`) aber nicht.
+- **Mehrfachtreffer (Treffer je Angriff):** hier liegt der Simulator daneben. Er rechnet mit festen Faktoren (`BalanceModel.targets_per_attack`: Stoß 1, Schwung 1,5, Durchschlag/Abpraller/Kette/Explosion als Zuschläge). Gemessen gegen 7 Dummys:
+
+| Waffenart | Modell | Spiel, dichte Gruppe (44 px) | Spiel, lockere Gruppe (88 px) |
+|---|---|---|---|
+| Nahkampf-Stoß (Ast, Funkenfaust, Glasscherbe, Lötkolben, Funkensieb) | 1,0 | 6,6–6,9 | 0,9–1,15 |
+| Nahkampf-Schwung (Kabelpeitsche, Lampenhammer, Schraubenzieher, Dornenranke) | 1,5 | 6,6–7,8 | 2,9–3,1 |
+| Funkenpistole, Batterie-Schleuder (Durchschlag) | 1,5 | 2,0–2,1 | 1,9–2,0 |
+| Leuchtrakete (Explosion) | 2,5 | 4,2 | 2,1 |
+| Feuerzeugwerfer (Kegel) | 2,5 | 3,6 | 1,9 |
+| Prisma (Fächer) | 3,0 | 1,9 | 2,1 |
+| Taschenlampenstrahl | 2,5 | 2,0 | 1,9 |
+| Voodoo-Nadel | 2,0 | 2,1 | 1,0 |
+| Blitzwerfer (Kette) | 2,6 | 3,1 | 3,0 |
+| Einzelziel (Laserpointer, Glühwürmchen-Stab, Seelenlaterne, Heilstrahl) | 1,0 | 0,9–1,0 | 1,0 |
+
+  Der Nahkampf-Treffer ist ein Kreis (26 px Radius), der den ganzen Stoß bzw. Schwung entlangfährt und alles trifft, was er berührt. In dichten Gruppen trifft Nahkampf deshalb fast alle Gegner; das Modell unterschätzt ihn dort um ein Vielfaches. Schwungwaffen treffen auch locker doppelt so viele wie angenommen, Fächer- und Kegelwaffen dagegen weniger. Wie dicht echte Gruppen im Mittel sind, misst dieser Abgleich noch nicht; das wird vor dem Balancing kalibriert (Mehrfachtreffer abhängig von der Dichte statt fester Faktoren).
+
+**Der Simulator-Fehler aus der Analyse:** Beim Start von 12 Simulator-Prozessen gleichzeitig brach einer bei Kondensator mit `Nonexistent function 'attack_cooldown' in base 'GDScript'` ab. Das war kein Rechenfehler: Ein Prozess fand eine vorhandene Funktion von `CombatMath` nicht, offenbar weil sich die gleichzeitig startenden Prozesse beim Laden der Skripte in die Quere kamen. Der Einzellauf lief fehlerfrei und ergab dieselben Zahlen, nur die Zeile „Kondensator, gezielter Build“ hatte im parallelen Lauf gefehlt. Alle Simulator-Läufe früherer Pakete liefen einzeln; keine frühere Entscheidung beruht auf diesem Abbruch. Regel: Simulator-Läufe nicht massiv parallel starten.
+
+**Was eventuell auf dem ungenauen Mehrfachtreffer-Modell beruht** (Verzerrung Richtung Fernkampf, Nahkampf und Schwungwaffen unterschätzt, Fächer/Kegel überschätzt):
+- Phase 15, Startwaffen-Tausch (13 Charaktere) und der offene Punkt „Nahkampf auf Spannung 3“ (#11): Nahkampf-Starts galten auf S3 als Fallen. Das ist vermutlich ganz oder teilweise ein Modellfehler; die eigenen Nahkampf-Runs des Spielers sind damit doppelt wichtig.
+- Vampirbirne: ihre Startwaffen-Vergleiche (Glasscherbe, Funkenfaust gegen Kabelpeitsche) betreffen genau diese Waffenarten; ihr Einbruch in Welle 3 hängt aber am HP-Verlust und bleibt plausibel.
+- Phase 14c-5 und 8d: Feuerzeugwerfer-Abschwächung und Zündkerze, Flammenturm-Treffer (dort schon mit Gegnerdichte modelliert), Schwungrad im Nahkampf-Build.
+- Analyse #7 (Waffen-Ausreißer): Prisma und Taschenlampenstrahl sind eher schwächer, Kabelpeitsche, Lampenhammer, Dornenranke eher stärker als dort ausgewiesen. Die Liste wird nach der Kalibrierung neu erstellt.
+
+**Nebenbei gefunden:** `Projectile._split` (Splitter des Kristallstabs) bricht mit einem Skriptfehler ab, wenn die auslösende Waffe entfernt wurde, während das Projektil noch fliegt (z. B. Admin „Waffe entfernen“ mitten in der Welle). Fix kommt mit #15.

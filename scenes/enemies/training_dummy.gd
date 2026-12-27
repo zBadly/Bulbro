@@ -28,6 +28,11 @@ func _ready() -> void:
 	_dps_label.text = ""
 
 
+## Neuer Ruhepunkt, zu dem der Dummy nach Rückstoß zurückkehrt (Werkzeuge und Tests versetzen ihn).
+func set_anchor(at: Vector2) -> void:
+	_anchor = at
+
+
 func take_damage(info: DamageInfo) -> void:
 	total_damage += info.amount
 	_recent_hits.append(Vector2(_elapsed, info.amount))

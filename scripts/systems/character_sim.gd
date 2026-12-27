@@ -644,17 +644,12 @@ func _offense(player: Player, state: Dictionary, spawn_rate: float) -> Dictionar
 	var weapon_count: float = maxf(1.0, player.weapon_slots.get_weapons().size())
 	for weapon: Weapon in player.weapon_slots.get_weapons():
 		var t: WeaponTierStats = weapon.get_tier_stats()
-		var base: float = t.base_damage + weapon.data.damage_per_same_weapon * (player.weapon_slots.count_of(weapon.data.id) - 1)
-		var hit: float = CombatMath.weapon_damage(base, CombatMath.scaling_bonus(t.scalings, stats), stats.get_stat(Stats.DAMAGE_PCT), 1.0)
-		var crit: float = 0.0 if player.has_rule(Player.Rule.NO_CRIT) else CombatMath.crit_chance(t.crit_chance, stats.get_stat(Stats.CRIT_CHANCE))
-		var per_hit: float = hit * (1.0 + crit * (t.crit_multiplier - 1.0))
-		var rate: float = 1.0 / weapon.get_cooldown()
-		var targets: float = BalanceModel.targets_per_attack(weapon.data, t) + t.split_count * t.split_damage_pct / PERCENT * SPLIT_HIT_SHARE
-		var range_gain: float = weapon.get_range() / maxf(1.0, CombatMath.effective_range(t.range, 0.0, weapon.data.is_melee())) - 1.0
-		if weapon.data.is_melee():
-			per_hit *= 1.0 + clampf(range_gain * MELEE_RANGE_DPS_FACTOR, -RANGE_EFFECT_MAX, RANGE_EFFECT_MAX)
-		else:
-			range_relief += clampf(range_gain * RANGED_RANGE_HIT_RELIEF, -RANGE_EFFECT_MAX, RANGE_EFFECT_MAX) / weapon_count
+		var model: Dictionary = weapon_model(player, weapon)
+		var per_hit: float = model["per_hit"]
+		var rate: float = model["rate"]
+		var targets: float = model["targets"]
+		if not weapon.data.is_melee():
+			range_relief += clampf(float(model["range_gain"]) * RANGED_RANGE_HIT_RELIEF, -RANGE_EFFECT_MAX, RANGE_EFFECT_MAX) / weapon_count
 		if t.burn_damage > 0.0 and t.burn_ticks > 0:
 			burn_sources.append(Vector3(rate * targets * t.burn_chance, t.burn_damage * burn_mult, t.burn_ticks))
 		weapon_dps += per_hit * rate * targets
@@ -805,6 +800,22 @@ func _offense(player: Player, state: Dictionary, spawn_rate: float) -> Dictionar
 	return {"total": total, "single": single, "parts": parts, "hits": hits_per_second, "freeze": clampf(freeze_share, 0.0, 0.9),
 		"slow": clampf(slow_share, 0.0, 0.9), "stop": clampf(root_stop * ROOT_HIT_STOP_SHARE / alive, 0.0, 0.9), "heal": heal_rate,
 		"range_relief": range_relief}
+
+
+## Modell einer Waffe: erwarteter Schaden je Treffer (mit Krit und Nahkampf-Reichweite), Angriffe pro Sekunde und
+## Treffer je Angriff. Einzelziel-DPS = per_hit * rate. Abgleich mit dem echten Spiel: tools/sim_check.tscn.
+static func weapon_model(player: Player, weapon: Weapon) -> Dictionary:
+	var stats: StatSystem = player.stats
+	var t: WeaponTierStats = weapon.get_tier_stats()
+	var base: float = t.base_damage + weapon.data.damage_per_same_weapon * (player.weapon_slots.count_of(weapon.data.id) - 1)
+	var hit: float = CombatMath.weapon_damage(base, CombatMath.scaling_bonus(t.scalings, stats), stats.get_stat(Stats.DAMAGE_PCT), 1.0)
+	var crit: float = 0.0 if player.has_rule(Player.Rule.NO_CRIT) else CombatMath.crit_chance(t.crit_chance, stats.get_stat(Stats.CRIT_CHANCE))
+	var per_hit: float = hit * (1.0 + crit * (t.crit_multiplier - 1.0))
+	var range_gain: float = weapon.get_range() / maxf(1.0, CombatMath.effective_range(t.range, 0.0, weapon.data.is_melee())) - 1.0
+	if weapon.data.is_melee():
+		per_hit *= 1.0 + clampf(range_gain * MELEE_RANGE_DPS_FACTOR, -RANGE_EFFECT_MAX, RANGE_EFFECT_MAX)
+	return {"per_hit": per_hit, "rate": 1.0 / weapon.get_cooldown(), "range_gain": range_gain,
+		"targets": BalanceModel.targets_per_attack(weapon.data, t) + t.split_count * t.split_damage_pct / PERCENT * SPLIT_HIT_SHARE}
 
 
 func _add(parts: Dictionary[String, float], key: String, value: float) -> void:

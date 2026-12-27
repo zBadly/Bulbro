@@ -4,7 +4,7 @@ Ergänzt [GDD.md](GDD.md) und [ART_STYLE.md](ART_STYLE.md). Hier stehen der Stan
 
 ## Nächste Sitzung
 
-Stand 27.12.2026: **Phase 16 läuft**, Arbeitsdokument [PHASE_16.md](PHASE_16.md). Stufe 1 (Analyse) ist fertig, die Top 15 liegen dem Spieler vor; **warten auf seine Auswahl**, dann Stufe 2 (Recherche neue Charaktere und Gegner). Simulator-Rohdaten der Analyse stehen zusammengefasst in PHASE_16.md.
+Stand 27.12.2026: **Phase 16 läuft**, Arbeitsdokument [PHASE_16.md](PHASE_16.md). Stufe 1 (Analyse) fertig, Auswahl des Spielers in PHASE_16.md (Entscheidungen). Stufe 4a läuft: #14 (Abgleich Simulator gegen Spiel) fertig; als Nächstes #15, #8, #9, #10, #13 (je ein Commit), dann Mehrfachtreffer-Modell kalibrieren und Balancing-Vorschläge als Tabelle (OK abwarten). Danach Stufe 3 (Grafik) vor Stufe 2.
 
 Phase 15 (abgeschlossen), Spezifikation in [PHASE_15.md](PHASE_15.md):
 
@@ -638,6 +638,7 @@ Kerze-Freischaltung („Run nur mit Primitiv-Waffen gewinnen“) nach dem Tausch
 | `… -- 3 --towers [--runs 120]` | Turm-Items (1 und 3 Exemplare) für Taschenlampe, Drohnenleuchte und Standardbirne: Δ Siegquote, Δ Ø Welle, Wertung je 100 Funken, Turmanteil, Ausreißer; ändert nichts. Etwa 1,5 Minuten |
 | `… -- --start-weapons [--runs 150]` | Siegquote und Ø Welle je Charakter und Startwaffe auf Spannung 0 und 3, Abstand zur besten Startwaffe des Charakters, Fallen (mehr als 15 Punkte darunter) markiert; ändert nichts |
 | `… -- <Spannung> --trace <charakter-id>` | Einen Run Welle für Welle ausgeben (Kalibrierung) |
+| `godot --headless --path . res://tools/sim_check.tscn -- [weapons] [crowd] [waves] [spannung=0] [spacing=44]` | Abgleich Simulator gegen Spiel im echten Spiel (Spieltempo x4, Physik unverfälscht): Einzelziel-DPS aller Waffen am Dummy, Treffer je Angriff gegen eine Dummy-Gruppe, Gegnerzahl und HP je Welle. Ohne Angabe alles (etwa 15 Minuten); nicht parallel zu anderen Godot-Läufen starten |
 | `… -- <Spannung> --endless [--runs 40] [key=wert …]` | Endlos-Modus: Sieger spielen weiter bis zum Tod; je Charakter P10/Median/P90 der erreichten Endlos-Stufe, Anteil Tod in Bosswellen, häufigste Todesstufen. `key=wert` setzt `EndlessConfig`-Werte nur für diesen Lauf (z. B. `hp_growth=0.06`). Mit `--trace <id> --endless` auch Welle für Welle |
 | `python tools/make_portraits.py` | Charakter-Porträts aus den Spielsprites erzeugen |
 | `godot --headless --path . --export-release "Windows Desktop" build/windows/Bulbro.exe` | Windows-Build (benötigt installierte Export-Vorlagen) |
