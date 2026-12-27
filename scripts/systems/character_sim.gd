@@ -218,7 +218,7 @@ func simulate_run(character: CharacterData, difficulty: DifficultyData, rng: Ran
 	var luck: float = maxf(RUN_LUCK_MIN, 1.0 + rng.randfn(0.0, RUN_LUCK_SD))
 	var state: Dictionary = {"hp": player.get_max_hp(), "xp": 0.0, "level": 0, "kills": 0.0, "overheal_dps": 0.0,
 		"weapon_ids": [start], "shares": {}, "trace": options.get("trace", false), "focus": options.get("focus", {})}
-	var elite_wave: int = _elite_wave(difficulty, rng)
+	var specials: Dictionary[int, String] = _special_waves(difficulty, rng)
 	var result: Dictionary = {"won": false, "wave": BOSS_WAVE, "shares": {}, "endless": 0}
 	for wave: WaveData in waves:
 		if wave.wave_number > RUN_WAVES:
@@ -227,7 +227,13 @@ func simulate_run(character: CharacterData, difficulty: DifficultyData, rng: Ran
 		_apply_items(player, wave.wave_number, options, state)
 		_update_weapons(player, wave.wave_number, start, pool, rng, state)
 		_update_pets(wave.wave_number, options, state)
-		if not _play_wave(player, wave, difficulty, rng, state, wave.wave_number == elite_wave):
+		var special: String = specials.get(wave.wave_number, "")
+		var special_scale: Dictionary = {}
+		if special == WaveManager.SPECIAL_HORDE:
+			special_scale["horde"] = WaveManager.HORDE_FACTOR
+		elif special == WaveManager.SPECIAL_ELITE:
+			special_scale["elite_hp"] = WaveManager.REDUCED_HP_FACTOR if wave.wave_number in WaveManager.REDUCED_HP_WAVES else 1.0
+		if not _play_wave(player, wave, difficulty, rng, state, special == WaveManager.SPECIAL_ELITE, special_scale):
 			result["wave"] = wave.wave_number
 			_finish(player, state, result)
 			return result
@@ -417,11 +423,19 @@ func _level_for_xp(xp: float) -> int:
 	return level
 
 
-func _elite_wave(difficulty: DifficultyData, rng: RandomNumberGenerator) -> int:
-	if difficulty == null or difficulty.special_wave_pairs.is_empty() or elite == null:
-		return -1
-	var pair: Vector2i = difficulty.special_wave_pairs[0]
-	return pair.x if rng.randf() < 0.5 else pair.y
+## Sonderwellen wie im Spiel (WaveManager._roll_special_waves): je Wellenpaar eine zufällige Welle, Elite oder Horde
+## (Chance horde_chance), die letzte bei last_special_is_elite immer Elite.
+func _special_waves(difficulty: DifficultyData, rng: RandomNumberGenerator) -> Dictionary[int, String]:
+	var specials: Dictionary[int, String] = {}
+	if difficulty == null or elite == null:
+		return specials
+	var pairs: Array[Vector2i] = difficulty.special_wave_pairs
+	for i in pairs.size():
+		var wave_number: int = pairs[i].x if rng.randf() < 0.5 else pairs[i].y
+		var is_last: bool = i == pairs.size() - 1
+		var is_elite: bool = (is_last and difficulty.last_special_is_elite) or rng.randf() >= difficulty.horde_chance
+		specials[wave_number] = WaveManager.SPECIAL_ELITE if is_elite else WaveManager.SPECIAL_HORDE
+	return specials
 
 
 func _has_effect(player: Player, class_name_text: String) -> bool:
