@@ -25,6 +25,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 27.12.2026 | 4a | Simulator kalibriert (Treffer je Angriff aus echten Wellen); Auswertung neu: Ranking dreht sich, absolute Werte unsicher |
 | 27.12.2026 | 4a | Verteidigung mit zwei Bots gemessen, Historie abgeglichen, Balancing-Tabelle vorgelegt und freigegeben |
 | 27.12.2026 | 4a | Balancing umgesetzt; warte auf die 4 Runs des Spielers |
+| 28.12.2026 | 4a | Runs ausgewertet, Verteidigung „Mensch“ eingeordnet, Simulator-Sonderwellen korrigiert, Vorschläge #2 und offene Punkte vorgelegt |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -352,3 +353,79 @@ Vom Spieler freigegeben und umgesetzt (Commit „Balancing: kalibrierter Simulat
 | LED-Schütze, Laserpointer | 3 | 12 / 0 / 91 % |
 
 Nach den Runs: Verteidigung zwischen den Grenzen festlegen, dann Zielwerte #2 und die offenen Hebel (Funkenfaust Stufe 2, Zündkerze, Stroboskop, Flammenturm, Sieg-Items mit Durchschlag/Abprall im Simulator).
+
+### Runs des Spielers, Verteidigung „Mensch“, Vorschläge (28.12.2026)
+
+**Die 4 Runs** (Run-Historie, nur gelesen; Einschätzung des Spielers: Run 1 Shop-Pech, Run 3 und 4 unter Niveau gespielt):
+
+| Run | Ergebnis | Vorhersage vorher (Mitte / Quadrat / Ausweichen) | Modell „Mensch“: Siegquote, Anteil der Runs, die so früh oder früher enden |
+|---|---|---|---|
+| Standardbirne, Funkenpistole, S0 | Tod in Welle 6 (Level 7, Begleiter Leuchtkäfer und Mini-Birne gekauft) | 68 / 1 / 95 % | 69 %, 4 % |
+| Standardbirne, Funkenfaust, S0 | Tod im Boss, Welle 20 (Level 26, 5.167 Kills; Funkenfaust, Tesla-Spule, Kondensator) | 85 / 52 / 99 % | 52 %, 48 % |
+| Glühfaden-Boxer, Funkenfaust, S3 | Tod in Welle 7 | 85 / 25 / 100 % | 33 %, 30 % |
+| LED-Schütze, Laserpointer, S3 | Tod in Welle 11 (Level 13) | 12 / 0 / 91 % | 16 %, 66 % (Median des Modells Welle 9) |
+
+**Einordnung zwischen den Bots** (Raster: Verteidigungsstufe t von Quadrat t = 0 bis Ausweichen t = 1, Trefferrate geometrisch, Druck-Exponent linear, dazu der Nahkampf-Faktor; je Zelle 150 Runs; Run 1, 3 und 4 als verzerrt gewertet: ein normaler Run wäre bis zu 4 Wellen später gescheitert, Gewicht 0,5):
+- Ein einzelner Wert reicht nicht: Die Nahkampf-Runs passen nur zum Quadrat-Bot, der Fernkampf-Run nur zur Mitte. Erst ein höherer Nahkampf-Faktor erklärt alle vier. Plausibel: Die Bots laufen mit Nahkampfwaffen dieselben Wege wie mit Fernkampf, ein Mensch muss mit Nahkampf in die Gegner hinein.
+- Bester Wert **t = 0,4 (Trefferrate 0,111, Exponent 0,86), Nahkampf-Faktor 2,0**; plausibles Band t 0,3–0,5 und Nahkampf 1,5–2,5 (Likelihood mindestens halb so groß wie beim besten Wert). Bei 4 Runs ist das eine grobe Einordnung; der Nahkampf-Faktor ist die größte Unsicherheit.
+- Siegquote im Schnitt aller Charaktere mit diesem Modell (Stand vor den Vorschlägen): S0 / S3 / S5 = 59 / 20 / 7 % (Band 40–72 / 9–33 / 4–16 %).
+
+**Run 1 und der Shop** (echte Angebotslogik `Shop`, 20.000 Runs, Shops nach Welle 1–4, grobe Funken 35/45/55/60 je Welle):
+
+| Bis Welle 5 nie angeboten … | ohne Reroll | mit 1 Reroll je Shop |
+|---|---|---|
+| eine weitere Fernkampfwaffe | 1,6 % | 0,0 % |
+| eine bezahlbare Fernkampfwaffe | 2,5 % | 0,1 % |
+| eine bezahlbare Schusswaffe (Klasse der Funkenpistole) | 21 % | 4,5 % |
+| eine zweite Funkenpistole (zum Kombinieren) | 65 % | 42 % |
+| ein Item mit Tag Fernkampf/Reichweite/Schaden | 46 % | 20 % |
+| zum Vergleich Funkenfaust: eine zweite Funkenfaust | 34 % | 11 % |
+
+Keine zweite Fernkampfwaffe ist selten, kein passendes Angebot derselben Klasse kommt dagegen in etwa jedem fünften Run ohne Reroll vor. Run 1 liegt im Modell „Mensch“ unter den schlechtesten 4 % (Tod bis Welle 6); Pech und Käufe (zwei Begleiter statt Waffen) erklären das, ein grundsätzlicher Fehler der Funkenpistole folgt daraus nicht.
+
+**Simulator-Korrektur:** Die Sonderwellen werden jetzt wie im Spiel gewürfelt (`CharacterSim._special_waves`, wie `WaveManager._roll_special_waves`): alle Wellenpaare (S4/S5 drei statt einem), je Paar Elite oder Horde (`horde_chance`, Horde = doppelte Gegnerzahl), Elites nur in Welle 11/12 mit 75 % HP. Vorher rechnete der Simulator nur das erste Paar und immer als Elite, S3–S5 waren dadurch zu leicht (Modell „Mensch“: S3 19 → 17 %, S5 7,5 → 5 %).
+
+**Kurve und Hebel (#2)** (Modell „Mensch“, alle Charaktere, 60–100 Runs je Charakter; Tode je Welle in % aller Runs):
+- Grundlinie 55 / 17 / 5 %. S0: Tode verteilt, Boss 11,5 % aller Runs. S3/S5: zwei Wände, Welle 3–6 (S3 28 % aller Runs) und Sonderwelle 11/12 (S3 20 %).
+- Spawn-Intervalle wirken kaum (Wellen 2–6 x1,15 bzw. x1,25, Wellen 7–19 x1,1: +0–2 Punkte). In den mittleren Wellen liegt der Druck schon am Minimum; Tode entstehen durch Schaden je Treffer gegen HP und Heilung. Boss-HP −10 %: +2 Punkte auf S0.
+- Wirksam: Gegnerschaden (x0,8: 70 / 33 / 11 %, x0,75: 74 / 33 / 10 %), dazu für S3/S5 HP-Zuschlag je Stufe, Elite-HP und Hordechance.
+- Welle 3 ist zum Teil ein Modell-Artefakt: Der Simulator-Build bekommt die zweite Waffe erst in Welle 4, echte Spieler kaufen meist früher (Shop-Studie).
+
+**Offene Punkte, Befunde** (Modell „Mensch“ mit dem Paket für #2):
+- **Zündkerze** bleibt der Ausreißer (92 / 86 / 74 %). Effekte einzeln abgeschaltet (Brandschaden +50 %, Brandausbreitung, Brand bei Treffer 10 %, Explosion) ändern S3 kaum (87 → 79–86 %), ebenso −30 % Schaden pro Sekunde an Feuerzeugwerfer und Blitzwerfer (87 → 82 %). Die Standardbirne mit Feuerzeugwerfer erreicht ebenfalls 92 / 88 / 61 %. Ursache ist das Brand-Modell: bis zu 25 Gegner brennen gleichzeitig, unabhängig davon, wie schnell sie sterben; Brand ist der einzige nicht im Spiel kalibrierte Schadensteil (die Feldmessung hat ihn herausgerechnet). Erst Brand im echten Spiel messen, dann entscheiden. Das gilt auch für Flammenturm und Zündspule.
+- **Funkenfaust:** Faust-Charaktere liegen jetzt unter dem Schnitt (Boxer 61 / 33 / 22 % gegen 79 / 46 / 24 %). Die alten Werte 8/12/18/26 brächten nur +0–3 Punkte.
+- **Halogenstrahler:** Mit Leuchtrakete oder Taschenlampenstrahl im Schnitt, mit Lampenhammer 40 / 1 / 0 %. Der Lampenhammer-Start hängt am Nahkampf-Faktor (#11).
+- **Sieg-Items:** Durchschlag und Abpraller im echten Spiel gemessen (`sim_check -- field` mit `--set`, Funkenpistole und Laserpointer, Wellen 3/8/13/18). +1 Durchschlag: Treffer je Angriff +9 % (Funkenpistole) bzw. +33 % (Laserpointer); +1 Abpraller: +15 % bzw. +54 %. Mit −8 % (Glasfaser) bzw. −15 % (Prismenlinse) Schaden bleibt die Funkenpistole bei etwa ±0. Der Simulator rechnet Durchschlag und Abpraller aus Items weiter nicht; Werkstattkoffer und Zündspule wirken nur in Turm- bzw. Brand-Builds, die der Item-Vergleich nicht abdeckt.
+- **Neu aufgefallen:** Taschenlampe 54 / 18 / 5 %, Vampirbirne 57 / 20 / 6 %, Gewächshauslampe S5 8 %.
+
+**Vorschläge** (Wirkung im Modell „Mensch“, S0 / S3 / S5; Charakterwerte mit Startwaffe nach Zufall aus der Liste, 100 Runs):
+
+| Nr. | Bereich | Wert | alt | neu | Wirkung |
+|---|---|---|---|---|---|
+| – | Simulator | Verteidigung Standard | Mitte 0,120 / 1,50 / 1,30 | „Mensch“ 0,111 / 0,86 / 2,0 (Eintrag `human` in `sim_calibration.tres`) | Schnitt 74 / 29 / 12 → 59 / 20 / 7 % (Stand vor den Vorschlägen) |
+| 2 | Zielwerte | Siegquote | Vorschlag 80 / 50 / 30 % (Modell Mitte) | 80 / 45 / 25 % (Modell „Mensch“) | Paket: 79 / 46 / 24 % (Band 63–86 / 28–59 / 10–34 %) |
+| 2 | Zielwerte | Verlauf | – | Tode in Welle 1–5 höchstens 3 % (S0) bzw. 10 % (S3); Sonderwelle 11/12 höchstens 16 % der S3-Runs; Boss 30–50 % der Niederlagen auf S0 | Paket: 2,6 % / 8,7 %; 15,4 %; 40 % |
+| 2 | Gegner | Schaden (Kontakt und Projektil, Grundwert und Zuwachs je Welle, alle Gegner inkl. Elites und Bosse) | x1 | x0,75 | allein: 55 / 17 / 5 → 74 / 33 / 10 % |
+| 2 | Spannung 1–5 | HP-Zuschlag je Stufe | +8 % (S3 24, S5 40) | +6 % (S3 18, S5 30); Schaden-Zuschlag bleibt +8 % | im Paket S3 +4, S5 +2 |
+| 2 | Elites | HP pro Welle | 750 | 600 | im Paket mit Hordechance S3 +1, S5 +1 |
+| 2 | Spannung 1–5 | Hordechance der Sonderwellen | 40 % | 25 % (Endlos unverändert) | siehe Elites |
+| 2 | Wellen | Spawn-Intervalle, Boss-HP | – | unverändert | getestet, kaum Wirkung (+0–2) |
+| 11 | Funkenfaust | Stufe 2 | geplant etwa −20 % | entfällt; Stufe 1 bleibt bis zu weiteren Nahkampf-Runs | Boxer 61 / 33 / 22 % |
+| 6 | Zündkerze | – | – | vorerst keine Änderung; zuerst Brand im echten Spiel messen | 92 / 86 / 74 % |
+| 4 | Blitzlicht | – | – | keine Änderung | 70 / 41 / 18 % |
+| 4 | Stroboskop | Blitz alle / Einfrieren | 8 s / 1,0 s | 6 s / 1,5 s | 76 / 33 / 5 → 85 / 46 / 20 % |
+| 4 | Halogenstrahler | Schaden / Zusatzgegner / Ausweichen | +40 / +25 / −10 % | +50 / +10 / −5 % | 58 / 20 / 3 → 64 / 28 / 12 %; Lampenhammer-Start bleibt Falle (#11) |
+| 4 | LED-Schütze | – | – | keine Änderung | 89 / 49 / 19 % |
+| 4 | Lichterkette | Schaden je Waffe | −5 % | −4 % | 80 / 39 / 14 → 85 / 52 / 14 % (−3 %: 89 / 62 / 21 %, zu viel) |
+| 12 | Flammenturm | – | 1,8 | vorerst keine Änderung; mit der Brand-Messung | je 100 Funken +2,8 Punkte, im Rahmen der starken Items; bei der Taschenlampe +6 je 100 Funken |
+| 3 | Glasfaser | Schaden | −8 % | 0 | Spiel: +9 % (Pistole) bis +33 % (Laserpointer) Treffer |
+| 3 | Prismenlinse | Schaden | −15 % | −5 % | Spiel: Pistole etwa +10 %, Laserpointer etwa +46 % Schaden |
+| 3 | Werkstattkoffer | Angriffstempo | −8 % | 0 | Item-Vergleich −4 → 0 Punkte (ohne Türme) |
+| 3 | Zündspule | Angriffstempo | −5 % | 0 | −2 → 0 Punkte (ohne Brand-Build) |
+| 3 | Discosplitter | Lebensraub | −2 | 0 | +1 → +8 Punkte |
+| 3 | Geisterkerze | Chance / Rüstung | 25 % / −1 | 35 % / 0 | +1 → +6 Punkte |
+| 3 | Blitzableiter | Chance bei erlittenem Treffer | 50 % | 100 % | +0 → +2 Punkte; bleibt schwach, Auslöser-Umbau als nächster Schritt |
+
+Rohdaten und das Auswertungs-Skript liegen im Scratchpad der Sitzung; das Skript kann bei Bedarf als Werkzeug-Modus übernommen werden (Raster der Verteidigung, Kurve je Welle, Shop-Studie).
+
+**STOPP:** Tabelle dem Spieler gezeigt, Umsetzung erst nach OK.
