@@ -8,7 +8,7 @@ extends PanelContainer
 signal focused(card: OfferCard)
 
 const CARD_SIZE: Vector2 = Vector2(280, 500)
-const ICON_SIZE: Vector2 = Vector2(64, 64)
+const ICON_SIZE: Vector2 = Vector2(80, 80)
 const TITLE_SIZE: int = 26
 const TITLE_LINES: int = 2
 const TIER_SIZE: int = 18

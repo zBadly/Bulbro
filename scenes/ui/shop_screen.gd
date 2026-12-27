@@ -14,6 +14,8 @@ const SMALL_SIZE: int = 18
 const WEAPON_ICON: Vector2 = Vector2(48, 48)
 const ITEM_ICON: Vector2 = Vector2(48, 48)
 const MINI_BORDER: int = 3
+## Name unter besessenen Waffen: höchstens so breit, längere Namen werden gekürzt.
+const WEAPON_NAME_WIDTH: float = 112.0
 const SECTION_GAP: int = 14
 const SET_CHIP_GAP: int = 8
 const INVENTORY_GAP: int = 48
@@ -99,10 +101,11 @@ func _offer_card(index: int, offer: ShopOffer) -> OfferCard:
 		card.configure(offer.weapon.texture, tr(offer.weapon.name_key), offer.tier,
 			TextFormat.describe_weapon(offer.weapon, offer.tier))
 	elif offer.is_pet():
-		card.configure(offer.pet.texture, tr(offer.pet.name_key), offer.tier, offer.pet.get_description(offer.tier))
+		card.configure(offer.pet.texture, tr(offer.pet.name_key), offer.tier,
+			_with_lore(offer.pet.get_description(offer.tier), offer.pet.lore_text))
 	else:
 		card.configure(offer.item.icon, tr(offer.item.name_key), offer.tier,
-			offer.item.get_description())
+			_with_lore(offer.item.get_description(), offer.item.lore_text))
 		card.preview_modifiers = offer.get_modifiers()
 	card.focused.connect(func(c: OfferCard) -> void: _stat_panel.refresh(c.preview_modifiers))
 	if offer.sold:
@@ -114,6 +117,11 @@ func _offer_card(index: int, offer: ShopOffer) -> OfferCard:
 	_focus_targets["buy_%d" % index] = card.add_action(tr("BUY"), _on_buy.bind(index), not affordable or not fits)
 	_focus_targets["lock_%d" % index] = card.add_side_action(tr("UNLOCK") if offer.locked else tr("LOCK"), _on_lock.bind(index))
 	return card
+
+
+## Items und Begleiter haben kurze Texte: der Spruch füllt den Platz der Karte.
+func _with_lore(description: String, lore_key: String) -> String:
+	return description if lore_key == "" else description + "\n\n" + Lexicon.lore_bbcode(tr(lore_key))
 
 
 func _build_weapons(parent: VBoxContainer) -> void:
@@ -148,6 +156,13 @@ func _build_weapons(parent: VBoxContainer) -> void:
 		var tooltip: Callable = TooltipText.weapon.bind(weapon)
 		GameTooltip.attach(icon, tooltip, true, false)
 		box.add_child(icon)
+		var name_label: Label = UiStyle.make_label(SMALL_SIZE)
+		name_label.text = tr(weapon.data.name_key)
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_label.custom_minimum_size = Vector2(WEAPON_NAME_WIDTH, 0.0)
+		name_label.clip_text = true
+		name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		box.add_child(name_label)
 		var tier_label: Label = UiStyle.make_label(SMALL_SIZE, UiStyle.tier_color(weapon.tier))
 		tier_label.text = TextFormat.tier_name(weapon.tier)
 		tier_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -222,6 +237,11 @@ func _build_items(parent: VBoxContainer) -> void:
 	flow.add_theme_constant_override("h_separation", MINI_BORDER * 2)
 	flow.add_theme_constant_override("v_separation", MINI_BORDER * 2)
 	parent.add_child(flow)
+	if GameState.items.is_empty():
+		var none: Label = UiStyle.make_label(SMALL_SIZE, UiStyle.TIER_COLORS[0])
+		none.text = tr("SHOP_PETS_NONE")
+		flow.add_child(none)
+		return
 	for entry: Dictionary in BuildOverview.item_stacks():
 		var data: ItemData = entry["item"]
 		var count: int = entry["count"]

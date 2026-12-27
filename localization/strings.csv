@@ -156,7 +156,7 @@ WEAPON_BURN,Überspannung: %s Brandschaden x%d,Overvoltage: %s burn damage x%d
 WEAPON_CHAIN,Springt auf %d weitere Ziele,Chains to %d more targets
 WEAPON_EXPLOSION,Explosion %s px,Explosion %s px
 WEAPON_HOMING,Zielsuchend,Homing
-WEAPON_HEAL,%d %% Chance +1 HP pro Treffer,%d %% chance +1 HP per hit
+WEAPON_HEAL,%d %% Chance +1 HP pro Treffer (etwa %s HP pro Sekunde),%d %% chance +1 HP per hit (about %s HP per second)
 WEAPON_SPARK,%d %% Chance +1 Funke bei Kill,%d %% chance +1 spark on kill
 WEAPON_PROJECTILES,%d Projektile im Fächer,%d projectiles in a fan
 WEAPON_STRUCTURE,Baut pro Welle: %s,Builds each wave: %s

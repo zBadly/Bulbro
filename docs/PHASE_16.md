@@ -21,6 +21,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 27.12.2026 | 4a | #8 Boden außerhalb der Arena |
 | 27.12.2026 | 4a | #9 Level-up-Bildschirm |
 | 27.12.2026 | 4a | #10 Start von Welle 1 |
+| 27.12.2026 | 4a | #13 Shop |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -201,3 +202,11 @@ Neu: `tools/sim_check.tscn` (Aufruf in ENTWICKLUNG.md, Werkzeuge) und Test `test
 
 - Welle 1: erste Gruppe sofort (Start 0,5 → 0 s, mit 1 s Vorwarnung erscheint sie nach 1 s statt 1,5 s), Takt 2,2 → 1,7 s (Vorschlag der Wellen-Tabelle, ×0,77). Gegner in Welle 1: 23 → 30, HP gesamt 68 → 90. Die Wellen-Tabelle bewertet Welle 1 weiter als leicht (Einstieg); die übrigen Wellen folgen mit dem Balancing (#2).
 - Nach 4 s Spielzeit vorher drei Gegner insgesamt, jetzt zwei besiegt, zwei im Anmarsch, drei angekündigt.
+
+### #13 Shop (27.12.2026)
+
+- Item- und Begleiter-Karten zeigen unter der Wirkung ihren Spruch (füllt den Leerraum), Icons auf allen Angebotskarten 80 statt 64 px.
+- Besessene Waffen mit Namen unter dem Icon (gekürzt, wenn zu lang); leere Item-Liste mit „Noch keine“.
+- Korrektur zur Analyse: Funkensieb und Heilstrahl nannten ihren Nutzen schon („15 % Chance +1 Funke bei Kill“, „10 % Chance +1 HP pro Treffer“). Neu ist die Größenordnung beim Heilstrahl: „etwa 0.1 HP pro Sekunde“ (Chance durch Grund-Abklingzeit, ein Ziel).
+- Test `test_shop_ui.gd`.
+- Beim Screenshot schien die Wellenuhr des HUD hinter „Funken“ durch; das lag am Skript (Shop mitten in der angehaltenen Welle geöffnet). Im echten Ablauf ist die Uhr beim Shop leer.

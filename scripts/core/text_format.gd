@@ -162,7 +162,9 @@ static func weapon_special_lines(weapon: WeaponData, tier: int) -> PackedStringA
 	if tier_stats.homing_turn_deg > 0.0:
 		lines.append(t("WEAPON_HOMING"))
 	if tier_stats.heal_on_hit_chance > 0.0:
-		lines.append(t("WEAPON_HEAL") % roundi(tier_stats.heal_on_hit_chance * 100.0))
+		# Größenordnung: Treffer pro Sekunde (Grund-Abklingzeit, ein Ziel) mal Chance
+		lines.append(t("WEAPON_HEAL") % [roundi(tier_stats.heal_on_hit_chance * 100.0),
+			number(snappedf(tier_stats.heal_on_hit_chance / maxf(tier_stats.cooldown, 0.01), 0.01))])
 	if tier_stats.spark_on_kill_chance > 0.0:
 		lines.append(t("WEAPON_SPARK") % roundi(tier_stats.spark_on_kill_chance * 100.0))
 	if weapon.damage_per_same_weapon != 0.0:
