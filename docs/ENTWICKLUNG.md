@@ -4,7 +4,7 @@ Ergänzt [GDD.md](GDD.md) und [ART_STYLE.md](ART_STYLE.md). Hier stehen der Stan
 
 ## Nächste Sitzung
 
-Stand 27.12.2026: **Phase 16 läuft**, Arbeitsdokument [PHASE_16.md](PHASE_16.md). Stufe 1 (Analyse) fertig, Auswahl des Spielers in PHASE_16.md (Entscheidungen). Stufe 4a läuft: #14 (Abgleich Simulator gegen Spiel) , #15 (Tests, Fix Splitter) , #8 (Boden außerhalb der Arena) und #9 (Level-up) fertig; als Nächstes #10, #13 (je ein Commit), dann Mehrfachtreffer-Modell kalibrieren und Balancing-Vorschläge als Tabelle (OK abwarten). Danach Stufe 3 (Grafik) vor Stufe 2.
+Stand 27.12.2026: **Phase 16 läuft**, Arbeitsdokument [PHASE_16.md](PHASE_16.md). Stufe 1 (Analyse) fertig, Auswahl des Spielers in PHASE_16.md (Entscheidungen). Stufe 4a läuft: #14 (Abgleich Simulator gegen Spiel) , #15 (Tests, Fix Splitter) , #8 (Boden außerhalb der Arena) , #9 (Level-up) und #10 (Start Welle 1) fertig; als Nächstes #13 (je ein Commit), dann Mehrfachtreffer-Modell kalibrieren und Balancing-Vorschläge als Tabelle (OK abwarten). Danach Stufe 3 (Grafik) vor Stufe 2.
 
 Phase 15 (abgeschlossen), Spezifikation in [PHASE_15.md](PHASE_15.md):
 

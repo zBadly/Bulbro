@@ -20,6 +20,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 27.12.2026 | 4a | #15 Tests (Gegnerverhalten, Menüs, Arena-Lebenszyklus) und Fix Splitter |
 | 27.12.2026 | 4a | #8 Boden außerhalb der Arena |
 | 27.12.2026 | 4a | #9 Level-up-Bildschirm |
+| 27.12.2026 | 4a | #10 Start von Welle 1 |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -195,3 +196,8 @@ Neu: `tools/sim_check.tscn` (Aufruf in ENTWICKLUNG.md, Werkzeuge) und Test `test
 - Karten 380 statt 500 px hoch, mit Icon, Zuwachs und Vorschau „Aktuell: 3 » 5“ (neuer Wert grün bzw. rot).
 - 16 Stat-Icons (`art/ui/stats/`), erzeugt mit `python tools/make_stat_icons.py`, das sie auch in `data/upgrades/*.tres` einträgt. Sie werden in Stufe 3 im neuen Stil neu gezeichnet.
 - Test `test_level_up_ui.gd` (Icons aller Upgrades, Vorschau, Zähler über mehrere Wellenenden).
+
+### #10 Start von Welle 1 (27.12.2026)
+
+- Welle 1: erste Gruppe sofort (Start 0,5 → 0 s, mit 1 s Vorwarnung erscheint sie nach 1 s statt 1,5 s), Takt 2,2 → 1,7 s (Vorschlag der Wellen-Tabelle, ×0,77). Gegner in Welle 1: 23 → 30, HP gesamt 68 → 90. Die Wellen-Tabelle bewertet Welle 1 weiter als leicht (Einstieg); die übrigen Wellen folgen mit dem Balancing (#2).
+- Nach 4 s Spielzeit vorher drei Gegner insgesamt, jetzt zwei besiegt, zwei im Anmarsch, drei angekündigt.
