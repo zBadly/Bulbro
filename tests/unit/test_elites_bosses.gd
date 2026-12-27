@@ -61,7 +61,7 @@ func test_elite_hp_and_reduced_early_hp() -> void:
 	GameState.current_wave = 11
 	_manager.start_wave(11)
 	var golem: Enemy = _enemy("kolbengolem", Vector2(500, 300), WaveManager.REDUCED_HP_FACTOR)
-	assert_almost_eq(golem.max_hp, (1.0 + 750.0 * 10) * 0.75, 0.01)
+	assert_almost_eq(golem.max_hp, (1.0 + 600.0 * 10) * 0.75, 0.01)
 
 
 func test_phase_changes_at_hp_threshold() -> void:
@@ -188,7 +188,7 @@ func test_tension_five_spawns_both_bosses_reduced() -> void:
 	_manager.start_wave(20)
 	var bosses: Array = _manager.get("_bosses")
 	assert_eq(bosses.size(), 2)
-	assert_almost_eq((bosses[0] as Enemy).max_hp, 29000.0 * 1.4 * 0.75, 1.0)
+	assert_almost_eq((bosses[0] as Enemy).max_hp, 29000.0 * 1.3 * 0.75, 1.0)
 
 
 func test_elite_drops_legendary_crate_for_tier_four() -> void:

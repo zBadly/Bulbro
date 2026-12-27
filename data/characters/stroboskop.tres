@@ -15,11 +15,11 @@
 
 [sub_resource type="Resource" id="Resource_u5lbw"]
 script = ExtResource("2_l6bv2")
-duration = 1.0
+duration = 1.5
 
 [sub_resource type="Resource" id="Resource_blnhp"]
 script = ExtResource("3_53mwl")
-interval = 8.0
+interval = 6.0
 action = SubResource("Resource_u5lbw")
 
 [sub_resource type="Resource" id="Resource_35fia"]

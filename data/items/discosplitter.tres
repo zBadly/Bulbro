@@ -16,14 +16,9 @@ script = ExtResource("2_6lmli")
 stat = &"dodge"
 value = 6.0
 
-[sub_resource type="Resource" id="Resource_fe7tp"]
-script = ExtResource("2_6lmli")
-stat = &"lifesteal"
-value = -2.0
-
 [sub_resource type="Resource" id="Resource_dkicx"]
 script = ExtResource("3_v2mep")
-modifiers = Array[ExtResource("2_6lmli")]([SubResource("Resource_gxs8q"), SubResource("Resource_5kmt5"), SubResource("Resource_fe7tp")])
+modifiers = Array[ExtResource("2_6lmli")]([SubResource("Resource_gxs8q"), SubResource("Resource_5kmt5")])
 
 [resource]
 script = ExtResource("5_1hdl6")

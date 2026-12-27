@@ -19,7 +19,7 @@
 - Max. 100 Gegner gleichzeitig. Wird das überschritten, verschwindet ein zufälliger normaler Gegner ohne Drop.
 - Spawns in Gruppen. Vor jedem Spawn 1 s ein pulsierendes rotes X am Boden. Nie näher als 200 px am Spieler (Startwert).
 - Gegner-HP und -Schaden = Basiswert + Zuwachs pro Welle nach Welle 1 (linear). Tempo skaliert nicht.
-- Spannung (Schwierigkeit) 0-5: Spannung 2-3 = eine Elite-/Horde-Welle (Welle 11 oder 12); Spannung 4-5 = drei (11/12, 14/15, 17/18; die letzte ist immer Elite). Zufall: 40 % Horde, 60 % Elite. Höhere Spannung = mehr Gegnertypen und bis +40 % HP/Schaden.
+- Spannung (Schwierigkeit) 0-5: Spannung 2-3 = eine Elite-/Horde-Welle (Welle 11 oder 12); Spannung 4-5 = drei (11/12, 14/15, 17/18; die letzte ist immer Elite). Zufall: 25 % Horde (doppelte Gruppengröße), 75 % Elite. Höhere Spannung = mehr Gegnertypen, je Stufe +6 % Gegner-HP und +8 % Gegnerschaden (Spannung 5: +30 % / +40 %).
 - Wellendefinitionen (welche Gegner, Gruppengröße, Intervall) als WaveData-Resources.
 - Endlos-Modus nach dem Sieg: 60-s-Wellen, Gegner-HP, -Schaden, -Tempo und Spawn-Dichte wachsen pro Welle (Zinseszins), die Aufladung wird schwächer. Alle 10 Wellen (30, 40, …) erscheinen alle Bosse gleichzeitig, mit jedem Zyklus stärker; die Welle endet mit ihrem Tod. In Welle 25, 35, … wartet eine Elite- oder Hordewelle. Das Gegnerlimit bleibt bei 100. Werte in `EndlessConfig`.
 
@@ -157,21 +157,21 @@ Fast jedes Item hat einen Vorteil und einen Nachteil. Format: Name | Tier | Effe
 - Verlängerungskabel | II | +40 Reichweite, -3 Nah | 40
 - Vorschaltgerät | II | +8 Max HP, -4 % Ausweichen | 40
 - Hochspannungsschild | III | +4 Rüstung, +6 Max HP, -5 % Tempo | 75
-- Discosplitter | III | +20 Glück, +6 % Ausweichen, -2 % Lebensraub | 70
-- Glasfaser | III | +1 Durchschlag, -8 % Schaden | 70
-- Prismenlinse | III | +1 Abprall, -15 % Schaden | 65
-- Werkstattkoffer | III | +6 Technik, -8 % Angriffstempo | 70
+- Discosplitter | III | +20 Glück, +6 % Ausweichen | 70
+- Glasfaser | III | +1 Durchschlag | 70
+- Prismenlinse | III | +1 Abprall, -5 % Schaden | 65
+- Werkstattkoffer | III | +6 Technik | 70
 - Ladestation | III | erzeugt alle 15 s eine Batterie | 60
 - Überspannung | III | +25 % Schaden, -3 Rüstung | 80
 - Sonnenkollektor | III | +18 Aufladung, +15 Glück, -5 % Angriffstempo, -3 % Krit | 75
 - Kernreaktor | IV | +15 Max HP, +5 HP-Regen, -10 % Tempo | 120 | Limit 1
-- Blitzableiter | IV | bei erlittenem Treffer 50 % Chance: Blitz auf 3 Gegner für 10 (+100 % Strom) | 110 | Limit 1
+- Blitzableiter | IV | bei jedem erlittenen Treffer: Blitz auf 3 Gegner für 10 (+100 % Strom) | 110 | Limit 1
 - Laserzielfernrohr | IV | +15 % Krit, +50 Reichweite, -3 Max HP, -2 Rüstung | 110
 - Ewige Flamme | IV | +1 Durchschlag, +10 % Schaden | 130 | Limit 1
 - Supernova | IV | Gegner explodieren beim Tod mit 20 % Chance für 10 (+50 % Nah) | 120 | Limit 1
 Sieg-Items der Charaktere 13–22 (werden durch einen Sieg mit dem Charakter im Shop freigeschaltet):
-- Geisterkerze | III | 25 % Chance bei Gegnertod: Blitz auf 2 Gegner für 6 (+60 % Strom), -1 Rüstung | 70 (Sieg mit Irrlicht)
-- Zündspule | III | +2 Brandausbreitung, +25 % Brandschaden, -5 % Angriffstempo | 70 (Zündkerze)
+- Geisterkerze | III | 35 % Chance bei Gegnertod: Blitz auf 2 Gegner für 6 (+60 % Strom) | 70 (Sieg mit Irrlicht)
+- Zündspule | III | +2 Brandausbreitung, +25 % Brandschaden | 70 (Zündkerze)
 - Kristallprisma | III | jeder 8. Angriff jeder Waffe wirkt eine Frostnova (8 +50 % Strom, 40 % langsamer für 2 s) | 75 | Limit 1 (Kronleuchter)
 - UV-Röhre | III | Treffer verfluchen Gegner 3 s (2 Schaden/s, +10 % erlittener Schaden, 1 Stapel), -5 % Schaden | 75 | Limit 1 (Schwarzlicht)
 - Pflanzenlicht | III | +50 % Leuchtkristalle, +3 HP-Regen, -10 Reichweite | 65 (Gewächshauslampe)
@@ -198,8 +198,8 @@ Format: Name | Stats und Eigenschaften | Startwaffe(n) | Freischaltung.
 5. Lavalampe | +5 Strom, Strom-Modifikationen +33 %, Nah/Fern/Technik-Modifikationen -100 % | Wahl: Lötkolben, Blitzwerfer, Voodoo-Nadel, Kristallstab | Start
 6. Taschenlampe | +20 Technik, Technik-Modifikationen +25 % | Wahl: Schraubenzieher, Lötkolben | 3 Lampentürme gleichzeitig besitzen
 7. Discokugel | +125 Glück, Glück-Modifikationen +25 %, 75 % Chance beim Funken-Aufheben: 1 (+15 % Glück) Schaden an zufälligem Gegner, -25 % Angriffstempo, -50 % XP | Wahl: Funkenpistole, Prisma, Laserpointer | 300 Funken gesammelt (gesamt)
-8. Lichterkette | 12 Waffenslots, -5 % Schaden pro Waffe | Wahl: Funkenpistole, Glasscherbe, Laserpointer | 6 verschiedene Waffen gleichzeitig
-9. Halogenstrahler | +40 % Schaden, +25 % Gegner, -10 % Ausweichen | Wahl: Lampenhammer, Leuchtrakete, Taschenlampenstrahl | +50 % Schaden in einem Run
+8. Lichterkette | 12 Waffenslots, -4 % Schaden pro Waffe | Wahl: Funkenpistole, Glasscherbe, Laserpointer | 6 verschiedene Waffen gleichzeitig
+9. Halogenstrahler | +50 % Schaden, +10 % Gegner, -5 % Ausweichen | Wahl: Lampenhammer, Leuchtrakete, Taschenlampenstrahl | +50 % Schaden in einem Run
 10. Nachtlicht | +7 HP-Regen, HP-Regen-Modifikationen +50 % | Wahl: Heilstrahl, Dornenranke | 200 HP in einem Run geheilt
 11. Blitzlicht | +30 % Tempo, +1 Nah pro 2 % Tempo, -3 Rüstung, -100 Rüstung beim Stillstehen | Wahl: Funkenfaust, Glasscherbe, Lampenhammer | +50 % Tempo in einem Run
 12. Kerze | +8 Max HP, +5 HP-Regen, +2 Rüstung, Primitiv-Set-Bonus doppelt, kann keine Elementar-Waffen tragen | Wahl: Ast, Batterie-Schleuder, Dornenranke | Run nur mit Primitiv-Waffen gewinnen
@@ -210,7 +210,7 @@ Format: Name | Stats und Eigenschaften | Startwaffe(n) | Freischaltung.
 17. Gewächshauslampe (Druide) | Alle 12 s wächst eine Lichtranke, die Gegner 1,5 s festhält (max. 5); Leuchtkristalle doppelt so häufig; Batterien heilen doppelt (+3); -15 % Angriffstempo | Wahl: Dornenranke, Ast, Heilstrahl | 50 Leuchtkristalle zerstört (gesamt)
 18. Smartbulb (Händler) | +30 % Funken aus Kills, -15 % Shoppreise, +1 Gratis-Reroll pro Shop; -20 % XP | Wahl: Funkenpistole, Funkensieb, Laserpointer | 5.000 Funken gesammelt (gesamt)
 19. Drohnenleuchte (Drohnenpilot) | 3 kreisende Licht-Drohnen (6 +100 % Technik, alle 0,6 s), +1 Drohne auf Level 5, 10 und 15, +15 Technik; nur 5 Waffenslots | Wahl: Schraubenzieher, Funkenpistole | Run mit 5 stehenden Lampentürmen beenden (Sieg oder Niederlage)
-20. Stroboskop (Zeitmagier) | Alle 8 s friert ein Lichtblitz alle Gegner auf dem Bildschirm 1 s ein (Elites/Bosse 0,5 s); -30 Reichweite, -2 Rüstung | Wahl: Laserpointer, Prisma, Taschenlampenstrahl | Welle 15 erreichen, ohne ein Item mit Ausweichen zu nehmen
+20. Stroboskop (Zeitmagier) | Alle 6 s friert ein Lichtblitz alle Gegner auf dem Bildschirm 1,5 s ein (Elites/Bosse halb so lang); -30 Reichweite, -2 Rüstung | Wahl: Laserpointer, Prisma, Taschenlampenstrahl | Welle 15 erreichen, ohne ein Item mit Ausweichen zu nehmen
 21. Vampirbirne (Blutsauger) | +12 % Lebensraub, Lebensraub-Limit verdoppelt, Heilung über Max HP wird zu Schaden am nächsten Gegner; verliert 1 HP pro 4 s (nie unter 1), HP-Regen wirkungslos | Wahl: Glasscherbe, Kabelpeitsche, Funkenfaust | 200 HP durch Lebensraub in einem Run geheilt
 22. Spiegelkugel (Doppelgänger) | Ein Spiegelbild folgt mit Abstand und feuert Kopien aller Waffen mit 40 % Schaden (kein Lebensraub); -20 % Max HP | Wahl: Prisma, Glasscherbe, Laserpointer | Eine Welle mit 6 gleichen Waffen (beliebiges Tier) beenden
 Sieg mit einem Charakter schaltet ein neues Item für den Shop frei.
@@ -223,24 +223,24 @@ Achievements (Phase 15, Paket 9; AchievementData unter data/achievements, erweit
 Status-Effekte: Brand (Schaden pro Tick, breitet sich mit Brandausbreitung aus), Fluch (stapelbar, Schaden über Zeit und mehr erlittener Schaden), Verlangsamen/Einfrieren/Festhalten (eingefrorene Gegner laufen, schießen und treffen nicht; Elites/Bosse halten Status nur halb so lange; nach dem Festhalten kurze Schutzzeit), Verbündete (Schattengeister: unverwundbar, von Gegnern ignoriert, zählen nicht zum Gegnerlimit).
 
 ## 11. Gegner
-Format: Name | Verhalten | HP (+pro Welle) | Tempo | Schaden (+pro Welle) | Funken | ab Welle.
-- Schattenling | läuft auf Spieler zu, Kontaktschaden | 3 (+2) | 200-300 | 1 (+0,6) | 1 | 1
-- Mottenschwarm | schnell, kommt in Gruppen | 1 (+1) | 380 | 1 (+0,6) | 1 | 2
-- Rammkäfer | verfolgt, Sprint alle 2,5-3,5 s | 4 (+2,5) | 400 | 1 (+0,85) | 1 | 3
-- Funkendieb | flieht, Karton + 8 Funken | 5 (+30) | 300-400 | 1 (+0,85) | 8 | 3
-- Rußspucker | hält Abstand, schießt Projektile | 8 (+1) | 200 | 1 (+0,75) | 1 | 4
-- Flackerer | heilt Gegner in der Nähe | 10 (+8) | 400 | 1 (+0,85) | 2 | 7 (ab Spannung 1)
-- Schattenklotz | groß, Sprint, widersteht Rückstoß | 20 (+11) | 300 | 2 (+0,85) | 3 | 8
-- Hetzer | wird jede Sekunde schneller (150 -> 600) | 10 (+24) | 150-600 | 1 (+1,2) | 3 | 11
-- Helmmotte | robust, verfolgt | 8 (+4) | 225-275 | 1 (+1,0) | 1 | 13
-- Brutsack | langsam, setzt beim Tod 3 Rußschützen frei | 10 (+1) | 120 | 1 (+0,85) | 1 | 14
-- Rußschütze | kreist um Spieler, schießt nahe Projektile | 5 (+5) | 350 | 1 (+1,0) | 1 | 14
-- Verstärker | flieht, bufft andere Gegner (+150 % HP, +25 % Schaden, +50 % Tempo, rote Kontur) | 20 (+3) | 150 | 1 (+0,6) | 2 | 16
-Elites (Spannung 2+), HP-Basis 1 (+750 pro Welle), auf Welle 11/12 nur 75 % HP, droppen legendären Karton; je 2 Mutationsphasen (Wechsel bei 60 % HP oder nach 25 s):
+Format: Name | Verhalten | HP (+pro Welle) | Tempo | Schaden (+pro Welle) | Funken | ab Welle. Schaden seit Phase 16 x0,75 (vorher z. B. Schattenling 1 (+0,6)); Treffer werden gerundet, mindestens 1.
+- Schattenling | läuft auf Spieler zu, Kontaktschaden | 3 (+2) | 200-300 | 0,75 (+0,45) | 1 | 1
+- Mottenschwarm | schnell, kommt in Gruppen | 1 (+1) | 380 | 0,75 (+0,45) | 1 | 2
+- Rammkäfer | verfolgt, Sprint alle 2,5-3,5 s | 4 (+2,5) | 400 | 0,75 (+0,6375) | 1 | 3
+- Funkendieb | flieht, Karton + 8 Funken | 5 (+30) | 300-400 | 0,75 (+0,6375) | 8 | 3
+- Rußspucker | hält Abstand, schießt Projektile | 8 (+1) | 200 | 0,75 (+0,5625) | 1 | 4
+- Flackerer | heilt Gegner in der Nähe | 10 (+8) | 400 | 0,75 (+0,6375) | 2 | 7 (ab Spannung 1)
+- Schattenklotz | groß, Sprint, widersteht Rückstoß | 20 (+11) | 300 | 1,5 (+0,6375) | 3 | 8
+- Hetzer | wird jede Sekunde schneller (150 -> 600) | 10 (+24) | 150-600 | 0,75 (+0,9) | 3 | 11
+- Helmmotte | robust, verfolgt | 8 (+4) | 225-275 | 0,75 (+0,75) | 1 | 13
+- Brutsack | langsam, setzt beim Tod 3 Rußschützen frei | 10 (+1) | 120 | 0,75 (+0,6375) | 1 | 14
+- Rußschütze | kreist um Spieler, schießt nahe Projektile | 5 (+5) | 350 | 0,75 (+0,75) | 1 | 14
+- Verstärker | flieht, bufft andere Gegner (+150 % HP, +25 % Schaden, +50 % Tempo, rote Kontur) | 20 (+3) | 150 | 0,75 (+0,45) | 2 | 16
+Elites (Spannung 2+), HP-Basis 1 (+600 pro Welle), Schaden 2,25 (+0,75), auf Welle 11/12 nur 75 % HP, droppen legendären Karton; je 2 Mutationsphasen (Wechsel bei 60 % HP oder nach 25 s):
 - Kolbengolem: „Anlauf“: Sturmangriff alle 2 s mit Seitenprojektilen -> „Überdruck“: alle 1,3 s, kürzer, zusätzliche Projektile.
 - Rußmutter: „Klingentanz“: 4-fache Schnittwelle alle 1,4 s -> „Brut“: flieht, Doppelschnitte, spawnt Schattenlinge.
 - Schattenweber: „Gespinst“: Projektilkreise um sich -> „Spirale“: Spiralmuster auf den Spieler.
-Bosse (Welle 20, zufällig einer; bei Spannung 5 beide mit 75 % HP), ca. 29.000 HP, Kontaktschaden 30, Projektile 23:
+Bosse (Welle 20, zufällig einer; bei Spannung 5 beide mit 75 % HP), ca. 29.000 HP, Kontaktschaden 22,5, Projektile 17,25:
 - Der Dimmer: „Jagd“: verfolgt, dasht, kreisende Projektile -> ab 50 % HP „Sturm“: kein Dash, Projektilsalven in alle Richtungen.
 - Die Finsternis: „Schatten“: markiert Zonen um den Spieler, die nach 1 s Projektile erzeugen -> ab 75 % „Ausbreitung“: größere Zonen -> ab 40 % „Raserei“: +150 % Tempo, Projektilkreise.
 Phasenwechsel (Elites und Bosse): Banner „Phase 2: Raserei“, Aura in Phasenfarbe, Screenshake, 0,5 s unverwundbar („Immun“). HP-Leiste oben mit Markierungen an den Schwellen, Phasenname und bei Zeitwechsel Restzeit.

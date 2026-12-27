@@ -11,14 +11,9 @@ script = ExtResource("2_b8608")
 stat = &"engineering"
 value = 6.0
 
-[sub_resource type="Resource" id="Resource_4kkg2"]
-script = ExtResource("2_b8608")
-stat = &"attack_speed"
-value = -8.0
-
 [sub_resource type="Resource" id="Resource_0xoeg"]
 script = ExtResource("3_byd82")
-modifiers = Array[ExtResource("2_b8608")]([SubResource("Resource_eci1e"), SubResource("Resource_4kkg2")])
+modifiers = Array[ExtResource("2_b8608")]([SubResource("Resource_eci1e")])
 
 [resource]
 script = ExtResource("5_d5mdw")

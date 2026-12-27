@@ -213,11 +213,11 @@ SPANNUNG_3,Spannung 3,Tension 3
 SPANNUNG_4,Spannung 4,Tension 4
 SPANNUNG_5,Spannung 5,Tension 5
 SPANNUNG_0_DESC,Der normale Einstieg.,The standard experience.
-SPANNUNG_1_DESC,"Neue Gegnertypen, +8 % Gegner-HP und -Schaden.","New enemy types, +8 % enemy HP and damage."
-SPANNUNG_2_DESC,"Eine Elite- oder Hordewelle (Welle 11/12), +16 %.","One elite or horde wave (wave 11/12), +16 %."
-SPANNUNG_3_DESC,"Eine Elite- oder Hordewelle, +24 %.","One elite or horde wave, +24 %."
-SPANNUNG_4_DESC,"Drei Elite- oder Hordewellen, die letzte immer Elite, +32 %.","Three elite or horde waves, the last always elite, +32 %."
-SPANNUNG_5_DESC,"Wie Spannung 4, +40 % und beide Bosse gleichzeitig.","Like tension 4, +40 % and both bosses at once."
+SPANNUNG_1_DESC,"Neue Gegnertypen, +6 % Gegner-HP, +8 % Gegnerschaden.","New enemy types, +6 % enemy HP, +8 % enemy damage."
+SPANNUNG_2_DESC,"Eine Elite- oder Hordewelle (Welle 11/12), +12 % HP, +16 % Schaden.","One elite or horde wave (wave 11/12), +12 % HP, +16 % damage."
+SPANNUNG_3_DESC,"Eine Elite- oder Hordewelle, +18 % HP, +24 % Schaden.","One elite or horde wave, +18 % HP, +24 % damage."
+SPANNUNG_4_DESC,"Drei Elite- oder Hordewellen, die letzte immer Elite, +24 % HP, +32 % Schaden.","Three elite or horde waves, the last always elite, +24 % HP, +32 % damage."
+SPANNUNG_5_DESC,"Wie Spannung 4, +30 % HP, +40 % Schaden und beide Bosse gleichzeitig.","Like tension 4, +30 % HP, +40 % damage and both bosses at once."
 MENU_TITLE,BULBRO,BULBRO
 MENU_SUBTITLE,Ein Arena-Roguelite voller Licht,An arena roguelite full of light
 MENU_START,Start,Start
@@ -1124,11 +1124,11 @@ HINT_TASCHENLAMPE_SCHRAUBENZIEHER,"Baut jede Welle einen Lampenturm, der von +20
 HINT_TASCHENLAMPE_LOETKOLBEN,"Kein Strom-Bonus: Schaden nur aus Grundwert und Brand, baut keine Türme. Werkzeug-Set gibt etwas Technik.","No Elemental bonus: damage only from base value and burn, builds no towers. Tool set grants some Engineering."
 HINT_DISCOKUGEL_FUNKENPISTOLE,"Keine Glück-Synergie und -25 % Angriffstempo: sicherer Fernkampf, bis die Funken-Treffer tragen.",No Luck synergy and -25% attack speed: safe ranged weapon until the spark hits carry.
 HINT_DISCOKUGEL_PRISMA,Keine Glück-Synergie: 3 Projektile pro Schuss mildern die -25 % Angriffstempo.,No Luck synergy: 3 projectiles per shot soften the -25% attack speed.
-HINT_LICHTERKETTE_FUNKENPISTOLE,"Jede Waffe kostet 5 % Schaden. Pistolen bleiben auf Abstand, Schusswaffe-Set gibt Reichweite.","Every weapon costs 5% damage. Pistols keep their distance, Gun set grants range."
-HINT_LICHTERKETTE_GLASSCHERBE,"Jede Waffe kostet 5 % Schaden. 20 % Krit-Chance, Klinge-Set gibt Lebensraub.","Every weapon costs 5% damage. 20% crit chance, Blade set grants life steal."
-HINT_HALOGENSTRAHLER_LAMPENHAMMER,"+40 % Schaden auf einen harten, langsamen Treffer (1,7 s), Schwer-Set gibt noch mehr Schaden.","+40% damage on a hard, slow hit (1.7 s), Heavy set adds even more damage."
-HINT_HALOGENSTRAHLER_LEUCHTRAKETE,+40 % Schaden auf Explosionen: trifft mehrere der 25 % zusätzlichen Gegner.,+40% damage on explosions: hits several of the 25% extra enemies.
-HINT_HALOGENSTRAHLER_TASCHENLAMPENSTRAHL,"+40 % Schaden, durchdringt alle Gegner in der Linie. Strom startet aber bei 0.","+40% damage, pierces every enemy in line. Elemental starts at 0 though."
+HINT_LICHTERKETTE_FUNKENPISTOLE,"Jede Waffe kostet 4 % Schaden. Pistolen bleiben auf Abstand, Schusswaffe-Set gibt Reichweite.","Every weapon costs 4% damage. Pistols keep their distance, Gun set grants range."
+HINT_LICHTERKETTE_GLASSCHERBE,"Jede Waffe kostet 4 % Schaden. 20 % Krit-Chance, Klinge-Set gibt Lebensraub.","Every weapon costs 4% damage. 20% crit chance, Blade set grants life steal."
+HINT_HALOGENSTRAHLER_LAMPENHAMMER,"+50 % Schaden auf einen harten, langsamen Treffer (1,7 s), Schwer-Set gibt noch mehr Schaden.","+50% damage on a hard, slow hit (1.7 s), Heavy set adds even more damage."
+HINT_HALOGENSTRAHLER_LEUCHTRAKETE,+50 % Schaden auf Explosionen: trifft mehrere der 10 % zusätzlichen Gegner.,+50% damage on explosions: hits several of the 10% extra enemies.
+HINT_HALOGENSTRAHLER_TASCHENLAMPENSTRAHL,"+50 % Schaden, durchdringt alle Gegner in der Linie. Strom startet aber bei 0.","+50% damage, pierces every enemy in line. Elemental starts at 0 though."
 HINT_NACHTLICHT_HEILSTRAHL,"Heilt bei 10 % der Treffer, Medizinisch-Set gibt HP-Regeneration (+50 % durch den Charakter).","Heals on 10% of hits, Medical set grants HP regeneration (+50% from the character)."
 HINT_NACHTLICHT_DORNENRANKE,"Hält Gegner fest (25 %), Medizinisch-Set gibt HP-Regeneration (+50 %), Primitiv-Set Max HP.","Roots enemies (25%), Medical set grants HP regeneration (+50%), Primitive set Max HP."
 HINT_BLITZLICHT_FUNKENFAUST,"Profitiert von +1 Nah pro 2 % Tempo bei 100 % Nah-Skalierung, schnelle Schläge.","Benefits from +1 Melee per 2% speed at 100% Melee scaling, fast punches."
@@ -1160,7 +1160,7 @@ HINT_NEONROEHRE_TASCHENLAMPENSTRAHL,"Profitiert von +100 Reichweite für Präzis
 HINT_NEONROEHRE_KRISTALLSTAB,"Profitiert von +100 Reichweite für Präzise-Waffen und +25 % Angriffstempo, zerspringt in 3 Splitter. Strom startet bei 0.","Benefits from +100 range for Precise weapons and +25% attack speed, shatters into 3 shards. Elemental starts at 0."
 HINT_LAVALAMPE_VOODOO_NADEL,"Profitiert von +5 Strom und Strom-Modifikationen +33 % (70 % Skalierung): schnell (0,65 s), durchbohrt 2.","Benefits from +5 Elemental and Elemental modifications +33% (70% scaling): fast (0.65 s), pierces 2."
 HINT_DISCOKUGEL_LASERPOINTER,"Keine Glück-Synergie: sehr schnelle Schüsse mildern die -25 % Angriffstempo, Präzise-Set gibt Krit-Chance.","No Luck synergy: very fast shots soften the -25% attack speed, Precise set grants crit chance."
-HINT_LICHTERKETTE_LASERPOINTER,"Jede Waffe kostet 5 % Schaden. Sehr schnelle Schüsse auf Abstand, Präzise-Set gibt Krit-Chance.","Every weapon costs 5% damage. Very fast shots from a distance, Precise set grants crit chance."
+HINT_LICHTERKETTE_LASERPOINTER,"Jede Waffe kostet 4 % Schaden. Sehr schnelle Schüsse auf Abstand, Präzise-Set gibt Krit-Chance.","Every weapon costs 4% damage. Very fast shots from a distance, Precise set grants crit chance."
 HINT_BLITZLICHT_LAMPENHAMMER,"Profitiert von +1 Nah pro 2 % Tempo mit 200 % Nah-Skalierung, aber langsam (2,2 s). Stumpf-Set kostet Tempo und damit Nah.","Benefits from +1 Melee per 2% speed with 200% Melee scaling, but slow (2.2 s). Blunt set costs speed and thus Melee."
 HINT_KERZE_DORNENRANKE,"Primitiv-Set zählt doppelt (Max HP), dazu Medizinisch-Set (HP-Regeneration) und Festhalten (25 %).","Primitive set counts double (Max HP), plus Medical set (HP regeneration) and rooting (25%)."
 HINT_ZUENDKERZE_BLITZWERFER,"Kein eigener Brand, aber jeder Treffer, auch jeder Kettensprung, hat die 25 % Brandchance des Charakters.","No burn of its own, but every hit, including each chain jump, has the character's 25% burn chance."

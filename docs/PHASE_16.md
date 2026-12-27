@@ -429,3 +429,12 @@ Keine zweite Fernkampfwaffe ist selten, kein passendes Angebot derselben Klasse 
 Rohdaten und das Auswertungs-Skript liegen im Scratchpad der Sitzung; das Skript kann bei Bedarf als Werkzeug-Modus übernommen werden (Raster der Verteidigung, Kurve je Welle, Shop-Studie).
 
 **STOPP:** Tabelle dem Spieler gezeigt, Umsetzung erst nach OK.
+
+### Umsetzung der Vorschläge (28.12.2026)
+
+Vom Spieler freigegeben und umgesetzt (Commit „Balancing: Schwierigkeitskurve und Modell Mensch (Phase 16)“), alle Zeilen der Tabelle wie vorgeschlagen:
+- Simulator: Standard-Verteidigung `human` (0,111 / 0,86 / 2,0) in `sim_calibration.tres`, `CharacterSim.DEFAULT_DEFENSE_BOT`; `--bot square|evasive|mid` wählt die Grenzen bzw. die alten Werte.
+- Gegnerschaden x0,75 in allen 17 Gegnerdaten (Kontakt und Projektil, Grundwert und Zuwachs; Treffer werden weiter gerundet, mindestens 1). Spannung: HP-Zuschlag +6 % je Stufe, Hordechance 25 %. Elites 600 HP pro Welle.
+- Stroboskop 6 s / 1,5 s, Halogenstrahler +50 / +10 / −5 %, Lichterkette −4 % je Waffe. Glasfaser, Werkstattkoffer, Zündspule und Discosplitter ohne Nachteil, Geisterkerze 35 % ohne Rüstungsmalus, Prismenlinse −5 %, Blitzableiter 100 %.
+- Texte: Synergie-Hinweise Lichterkette und Halogenstrahler, Beschreibungen Spannung 1–5 (HP und Schaden getrennt), GDD Abschnitte 2, 9, 10, 11. Tests auf die neuen Werte angepasst.
+- Gegenprobe ohne Overrides (`balance_sim -- <S> --characters --runs 100`): Schnitt 79 / 46 / 24 % auf S0 / S3 / S5.

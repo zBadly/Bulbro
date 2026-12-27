@@ -43,7 +43,7 @@ func test_enemy_stats_grow_linearly_after_wave_one() -> void:
 	var shade: EnemyData = load("res://data/enemies/schattenling.tres")
 	assert_eq(shade.hp_for_wave(1), 3.0)
 	assert_eq(shade.hp_for_wave(5), 3.0 + 4 * 2.0)
-	assert_almost_eq(shade.damage_for_wave(11), 1.0 + 10 * 0.6, 0.001)
+	assert_almost_eq(shade.damage_for_wave(11), 0.75 + 10 * 0.45, 0.001)
 
 
 func test_wave_durations_follow_gdd() -> void:

@@ -13,7 +13,7 @@
 [sub_resource type="Resource" id="Resource_eqtwc"]
 script = ExtResource("2_4d2mi")
 stat = &"damage_pct"
-value_per_weapon = -5.0
+value_per_weapon = -4.0
 
 [resource]
 script = ExtResource("3_kmbda")

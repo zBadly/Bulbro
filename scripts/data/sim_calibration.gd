@@ -10,7 +10,8 @@ extends Resource
 ## Waffen-ID -> effektive Treffer je Angriff, ein Wert je Eintrag in `waves`.
 @export var targets: Dictionary[StringName, PackedFloat32Array] = {}
 ## Verteidigung je Mess-Bot (tools/sim_check.tscn -- defense --apply): [Trefferrate, Druck-Exponent, Nahkampf-Faktor].
-## "square" läuft stur im Quadrat (pessimistisch), "evasive" weicht Gruppen und Projektilen aus (realistischer).
+## "square" läuft stur im Quadrat (pessimistisch), "evasive" weicht Gruppen und Projektilen aus (optimistisch).
+## "human" ist aus den Runs des Spielers zwischen beiden eingeordnet (Phase 16, 28.12.2026) und der Standard des Simulators.
 @export var defense: Dictionary[StringName, PackedFloat32Array] = {}
 
 

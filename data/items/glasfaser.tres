@@ -11,14 +11,9 @@ script = ExtResource("2_j8kla")
 stat = &"piercing"
 value = 1.0
 
-[sub_resource type="Resource" id="Resource_e7xh1"]
-script = ExtResource("2_j8kla")
-stat = &"damage_pct"
-value = -8.0
-
 [sub_resource type="Resource" id="Resource_klda8"]
 script = ExtResource("3_s0jbl")
-modifiers = Array[ExtResource("2_j8kla")]([SubResource("Resource_ky44y"), SubResource("Resource_e7xh1")])
+modifiers = Array[ExtResource("2_j8kla")]([SubResource("Resource_ky44y")])
 
 [resource]
 script = ExtResource("5_uqx5l")

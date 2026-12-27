@@ -87,7 +87,7 @@ const START_WEAPON_RUNS: int = 150
 ## Falle: Siegquote liegt um mehr als so viele Prozentpunkte unter der besten Startwaffe desselben Charakters.
 const START_WEAPON_TRAP_POINTS: float = 15.0
 const TRY_FLAG: String = "--try"
-## Verteidigung aus der Messung eines Bots: "square" (pessimistisch) oder "evasive" (optimistisch); ohne Flag die alten Werte.
+## Verteidigung: "human" (Standard ohne Flag), "square" (pessimistisch), "evasive" (optimistisch), "mid" (alte Werte vor Phase 16).
 const BOT_FLAG: String = "--bot"
 ## Beliebige Paare "charakter:waffe" (Startwaffe muss nicht in der Liste stehen) auf PAIR_LEVELS prüfen; mit --set kombinierbar.
 ## Gemessene Treffer je Angriff für diesen Lauf ersetzen: "waffe=w1/w2/w3/w4" (Werte zu den Messwellen der Kalibrierung),

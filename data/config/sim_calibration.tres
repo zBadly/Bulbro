@@ -31,5 +31,6 @@ targets = Dictionary[StringName, PackedFloat32Array]({
 })
 defense = Dictionary[StringName, PackedFloat32Array]({
 &"evasive": PackedFloat32Array(0.027, 0.8, 0.6),
+&"human": PackedFloat32Array(0.111, 0.86, 2.0),
 &"square": PackedFloat32Array(0.285, 0.9, 0.9)
 })

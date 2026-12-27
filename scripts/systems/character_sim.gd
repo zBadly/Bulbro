@@ -139,9 +139,11 @@ const TOWERS: TowerConfig = preload("res://data/config/tower_config.tres")
 const CALIBRATION_PATH: String = "res://data/config/sim_calibration.tres"
 static var _calibration: SimCalibration
 static var _calibration_loaded: bool = false
-## Bot, dessen gemessene Verteidigung gilt: "square" (Quadrat-Bot, pessimistische Grenze), "evasive" (Ausweich-Bot,
-## optimistische Grenze), leer = bisherige Werte (liegen zwischen beiden). balance_sim --bot square|evasive.
-static var defense_bot: StringName = &""
+## Bot, dessen gemessene Verteidigung gilt: "human" (Standard, aus den Runs des Spielers zwischen den Bots eingeordnet),
+## "square" (Quadrat-Bot, pessimistische Grenze), "evasive" (Ausweich-Bot, optimistische Grenze); ein Name ohne Eintrag
+## (z. B. "mid") nimmt die alten Werte HIT_COEF, PRESSURE_EXPONENT, MELEE_HIT_FACTOR. balance_sim --bot <name>.
+const DEFAULT_DEFENSE_BOT: StringName = &"human"
+static var defense_bot: StringName = DEFAULT_DEFENSE_BOT
 
 var host: Node
 var waves: Array[WaveData] = []
@@ -852,7 +854,7 @@ static func calibration() -> SimCalibration:
 	return _calibration
 
 
-## Verteidigung: [Trefferrate, Druck-Exponent, Nahkampf-Faktor] des gewählten Bots, ohne Messung die alten Werte.
+## Verteidigung: [Trefferrate, Druck-Exponent, Nahkampf-Faktor] des gewählten Bots, ohne Eintrag die alten Werte.
 static func defense_params() -> PackedFloat32Array:
 	var table: SimCalibration = calibration()
 	if table != null and table.has_defense(defense_bot):
