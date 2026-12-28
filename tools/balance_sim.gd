@@ -18,7 +18,7 @@ extends Node
 ##   ... -- 3 --towers [--runs 120]                -> Turm-Items (1 und 3 Exemplare) für Taschenlampe, Drohnenleuchte und
 ##                                                    Standardbirne: Δ Siegquote, Δ Ø Welle, Turmanteil, Ausreißer (ändert nichts)
 ##   ... -- --start-weapons [--runs 150]          -> Siegquote je Charakter und Startwaffe auf Spannung 0 und 3, Fallen
-##                                                    (mehr als 15 Punkte unter der besten Startwaffe); ändert nichts
+##                                                    (mehr als 20 Punkte unter der besten Startwaffe); ändert nichts
 ##   ... -- 0 --try kerze max_hp:4 armor:2       -> Buff-Varianten (stat:delta[:f|p|g]) auf Spannung 0, 3 und 5 testen
 ##   ... -- --burn-variants [--runs 100] [--current] -> Brand-Mechanik (BurnRules-Varianten) gegen alle Brand-Quellen:
 ##                                                    Siegquote S0/S3/S5, Brand- und Explosionsanteil (ändert nichts)
@@ -87,7 +87,7 @@ const RUNS_FLAG: String = "--runs"
 const START_WEAPONS_FLAG: String = "--start-weapons"
 const START_WEAPON_RUNS: int = 150
 ## Falle: Siegquote liegt um mehr als so viele Prozentpunkte unter der besten Startwaffe desselben Charakters.
-const START_WEAPON_TRAP_POINTS: float = 15.0
+const START_WEAPON_TRAP_POINTS: float = 20.0
 const TRY_FLAG: String = "--try"
 ## Verteidigung: "human" (Standard ohne Flag), "square" (pessimistisch), "evasive" (optimistisch), "mid" (alte Werte vor Phase 16).
 const BOT_FLAG: String = "--bot"

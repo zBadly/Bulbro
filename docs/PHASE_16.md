@@ -534,3 +534,27 @@ Verworfen: Lebensraub 16 % + Rüstung +3 (Funkenfaust 99 / 84 / 58 %), nur Rüst
 
 Entscheidung des Spielers (28.12.): T1 und T2 umgesetzt (Lötkolben +100 % Technik in allen Tiers; Taschenlampe +30 Technik, +3 Rüstung; Tipp-Texte, GDD, Test). Flammenturm bleibt. V1 nicht: Der Schnitt täuscht (Funkenfaust 97 / 79 / 54 %, Kabelpeitsche 13 % auf S3). Die Vampirbirne kommt in die Startwaffen-Runde: erst Glasscherbe, Kabelpeitsche und alle Kombinationen mehr als 20 Punkte unter der besten des Charakters reparieren, dann neu rechnen. Ziel: alle drei Startwaffen der Vampirbirne in 80 / 45 / 25 %, keine über 90 / 60 / 35 %; falls die Funkenfaust weiter herausragt, eigene Lösung vorschlagen (z. B. Lebensraub-Limit, Startwaffen-Liste).
 
+### Startwaffen-Runde (28.12.2026, wartet auf OK)
+
+`balance_sim -- --start-weapons` (150 Runs, S0 / S3 / S5, Fallen-Grenze jetzt 20 Punkte wie vom Spieler vorgegeben). Vorher 14 Fallen: Standardbirne–Glasscherbe/Kabelpeitsche, Boxer–Lampenhammer, Lavalampe–Lötkolben/Kristallstab, Halogenstrahler–Lampenhammer, Blitzlicht–Lampenhammer, Kronleuchter–Kristallstab/Taschenlampenstrahl (S5), Smartbulb–Funkensieb, Drohnenleuchte–Schraubenzieher, Vampirbirne–Glasscherbe/Kabelpeitsche, Spiegelkugel–Glasscherbe. Gemeinsamer Nenner: Nahkampf-Starts (Treffer je Angriff gemessen: Lampenhammer 0,44, Glasscherbe 0,8–1,0) und der Blitzwerfer als Ausreißer nach oben.
+
+| Nr. | Waffe / Charakter | alt | neu (Tier-Faustregel) | Wirkung (S0 / S3 / S5, vorher -> nachher) |
+|---|---|---|---|---|
+| W1 | Glasscherbe Schaden | 6/9/13/19 | 9/14/20/29 | Standardbirne 71/13/5 -> 83/49/17, Spiegelkugel 70/23/8 -> 84/54/18, Neonröhre 71/21/8 -> 85/57/21, Blitzlicht 76/42/15 -> 85/60/24, Lichterkette 84/39/12 -> 91/63/31 |
+| W2 | Kabelpeitsche Schaden / Abklingzeit | 10/15/22/32, 1,10 s | 18/27/40/58, 0,94/0,86/0,80/0,73 s | Standardbirne 56/8/1 -> 83/47/17 |
+| W3 | Lampenhammer Schaden / Abklingzeit | 30/45/66/96, 1,70 s | 45/68/99/144, 1,19/1,09/1,01/0,93 s | Boxer 27/1/0 -> 94/50/15, Halogenstrahler 43/2/0 -> 95/59/25, Blitzlicht 57/7/0 -> 97/65/29 |
+| W4 | Funkensieb Schaden | 6/9/13/19 | 11/17/24/35 | Smartbulb 56/10/1 -> 80/53/21 |
+| W5 | Schraubenzieher Schaden / Abklingzeit | 12/18/26/38, 1,70 s | 17/26/37/54, 1,28/1,18/1,09/1,00 s | Drohnenleuchte 66/29/5 -> 75/45/10, Taschenlampe 76/47/9 -> 84/55/22 |
+| W6 | Kristallstab Schaden | 12/18/26/38 | 15/23/33/48 | Lavalampe 77/40/14 -> 86/50/18, Kronleuchter 80/59/21 -> 88/64/26, Neonröhre 75/35/13 -> 87/47/20 |
+| W7 | Blitzwerfer Abklingzeit (optional) | 0,70/0,64/0,60/0,55 s | 0,80/0,74/0,68/0,62 s | Lavalampe 92/78/47 -> 91/71/38, Kronleuchter 90/75/45 -> 87/73/37, Schwarzlicht 88/73/35 -> 86/63/33, Zündkerze 82/51/27 -> 79/45/20 |
+| L1 | Lavalampe Startwaffen | Lötkolben, Blitzwerfer, Voodoo-Nadel, Kristallstab | Feuerzeugwerfer statt Lötkolben | 57/22/5 -> 87/57/27 (Lötkolben 150 % Strom brächte nur 69/33/12 und hebt die Taschenlampe über 60 % S3) |
+| V1 | Vampirbirne | – | Präzise-Waffen +15 % -> +10 % Angriffstempo (Klassenbonus wie Neonröhre) | Glasscherbe 53/4/1 -> 89/47/14, Kabelpeitsche 35/1/0 -> 91/59/19, Funkenfaust 87/53/11 (unverändert) |
+
+Vampirbirne: S0 und S3 im Ziel, keine Startwaffe über 90 / 60 / 35 % (Kabelpeitsche S0 91 % knapp). Die Funkenfaust ragt nicht mehr heraus, eine Sonderlösung ist nicht nötig. S5 bleibt mit 11–19 % unter 25 %; +5 Max HP zusätzlich brächte 16–23 %, hebt aber die Kabelpeitsche auf 66 % S3. Varianten: Präzise +20 % Angriffstempo 92/62/25 bzw. 93/73/29 (zu viel), Rüstung +2 statt Klassenbonus hebt vor allem die Funkenfaust (91/63/25).
+
+Restliche Fallen mit allen Vorschlägen (W1–W7, L1, V1): Boxer–Lampenhammer (S3 50 statt 71 %, Funkenfaust ist mit +50 % Angriffstempo für Unbewaffnet sein Kern), Lavalampe–Kristallstab (S3 50 statt 71 %), Lichterkette–Funkenpistole (41 statt 63 %, weil die Glasscherbe bei ihr jetzt stark ist), Drohnenleuchte–Schraubenzieher (45 statt 76 %; die Funkenpistole ist bei ihr mit 95 / 76 / 47 % der Ausreißer).
+
+Charaktere (Zufalls-Startwaffe, 100 Runs; vorher = Stand vor T1/T2): Standardbirne 73/38/10 -> 86/56/20, Boxer 61/33/22 -> 96/62/34, Neonröhre 80/39/10 -> 85/49/22, Lavalampe 86/45/28 -> 89/60/38, Taschenlampe 46/9/0 -> 89/62/25, Halogenstrahler 64/28/11 -> 89/56/27, Blitzlicht 70/41/18 -> 85/63/31, Smartbulb 79/42/26 -> 93/64/33, Drohnenleuchte 78/58/28 -> 87/69/30, Vampirbirne 57/20/6 -> 87/55/18, Spiegelkugel 80/45/21 -> 90/53/27, Zündkerze 81/45/26 -> 81/43/24; ohne betroffene Startwaffe unverändert (LED-Schütze, Nachtlicht, Kerze, Irrlicht, Gewächshauslampe), der Shop-Effekt der Änderungen ist also klein. Der Schnitt steigt, weil die Fallen den Zufalls-Schnitt bisher nach unten gezogen haben.
+
+**STOPP:** Tabelle dem Spieler gezeigt, Umsetzung erst nach OK.
+
