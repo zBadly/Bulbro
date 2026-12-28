@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <!-- Doppelblitz (Schaden) -->
-  <defs>
-    <radialGradient id="glow"><stop offset="0" stop-color="#FF8C42" stop-opacity="0.6"/><stop offset="1" stop-color="#FF8C42" stop-opacity="0"/></radialGradient>
-  </defs>
-  <circle cx="32" cy="32" r="30" fill="url(#glow)"/>
-  <path d="M26,4 L12,34 L24,34 L18,60 L40,26 L28,26 L36,4 Z" fill="#FFD43B" stroke="#2A1E2E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M46,14 L38,32 L45,32 L41,48 L54,28 L47,28 L52,14 Z" fill="#E74C3C" stroke="#2A1E2E" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M28,8 L20,26" stroke="#FFF4B8" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 80 80">
+<!-- Erzeugt von tools/make_figures.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="ueberspannung-g1"><stop offset="0" stop-color="#FFB347" stop-opacity="0.45"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient><clipPath id="ueberspannung-c2"><path d="M36.2,10.6 L17.3,44.2 L29.9,44.2 L23.6,69.4 L46.7,33.7 L34.1,33.7 L40.4,10.6 Z"/></clipPath><clipPath id="ueberspannung-c3"><path d="M58.8,24.4 L46.2,46.8 L54.6,46.8 L50.4,63.6 L65.8,39.8 L57.4,39.8 L61.6,24.4 Z"/></clipPath></defs>
+<g id="ink"><path d="M36.09,10.86 L17.64,44.29 L29.8,43.94 L23.27,69.14 L46.41,33.51 L33.81,33.9 L40.55,10.42 Z" fill="#1F1529" stroke="#1F1529" stroke-width="4.2" stroke-linejoin="round" transform="translate(0.55 0.85)"/><path d="M36.2,10.6 L17.3,44.2 L29.9,44.2 L23.6,69.4 L46.7,33.7 L34.1,33.7 L40.4,10.6 Z" fill="#1F1529" stroke="#1F1529" stroke-width="3.02" stroke-linejoin="round"/><path d="M58.49,24.57 L46.05,46.67 L54.63,46.55 L50.69,63.48 L65.54,39.67 L57.24,40.1 L61.37,24.68 Z" fill="#1F1529" stroke="#1F1529" stroke-width="4.2" stroke-linejoin="round" transform="translate(0.55 0.85)"/><path d="M58.8,24.4 L46.2,46.8 L54.6,46.8 L50.4,63.6 L65.8,39.8 L57.4,39.8 L61.6,24.4 Z" fill="#1F1529" stroke="#1F1529" stroke-width="3.02" stroke-linejoin="round"/></g>
+<g id="icon"><ellipse cx="40" cy="40" rx="34" ry="34" fill="url(#ueberspannung-g1)"/><path d="M36.2,10.6 L17.3,44.2 L29.9,44.2 L23.6,69.4 L46.7,33.7 L34.1,33.7 L40.4,10.6 Z" fill="#E0A800"/><g clip-path="url(#ueberspannung-c2)"><path d="M36.2,10.6 L17.3,44.2 L29.9,44.2 L23.6,69.4 L46.7,33.7 L34.1,33.7 L40.4,10.6 Z" fill="#FFD43B" transform="translate(-1.26 -1.89)"/></g><path d="M36.2,10.6 L17.3,44.2 L29.9,44.2 L23.6,69.4 L46.7,33.7 L34.1,33.7 L40.4,10.6 Z" fill="none" stroke="#1F1529" stroke-width="0.9" stroke-linejoin="round"/><path d="M58.8,24.4 L46.2,46.8 L54.6,46.8 L50.4,63.6 L65.8,39.8 L57.4,39.8 L61.6,24.4 Z" fill="#A8322A"/><g clip-path="url(#ueberspannung-c3)"><path d="M58.8,24.4 L46.2,46.8 L54.6,46.8 L50.4,63.6 L65.8,39.8 L57.4,39.8 L61.6,24.4 Z" fill="#E74C3C" transform="translate(-0.84 -1.26)"/></g><path d="M58.8,24.4 L46.2,46.8 L54.6,46.8 L50.4,63.6 L65.8,39.8 L57.4,39.8 L61.6,24.4 Z" fill="none" stroke="#1F1529" stroke-width="0.9" stroke-linejoin="round"/></g>
 </svg>

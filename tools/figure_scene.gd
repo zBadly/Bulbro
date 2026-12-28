@@ -4,6 +4,7 @@ extends Node
 ## godot --path . res://tools/figure_scene.tscn -- --mute --save=user://shot_figures.json out=<ordner> tag=<name>
 ##   wave=8 enemies=schattenling:6,motte:8 character=standardbirne extra_wait=5 radius=430
 ##   weapons=funkenpistole,kabelpeitsche (Standard: WEAPONS)
+##   Shop-Bild statt Gegnern: items=kleiner_akku,lupe (Besitz) offers=tesla_spule,supernova (Angebote) -> <tag>_shop.png
 ## Ein Lauf zählt als Admin-Run (keine Freischaltungen/Statistiken).
 
 const MAIN_SCENE: String = "res://scenes/world/main.tscn"
@@ -14,7 +15,7 @@ const SHOT_TIMES: Array[float] = [0.5, 1.3]
 
 
 func _ready() -> void:
-	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5", "radius": str(RING_RADIUS), "weapons": ",".join(WEAPONS)}
+	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5", "radius": str(RING_RADIUS), "weapons": ",".join(WEAPONS), "items": "", "offers": ""}
 	for arg: String in OS.get_cmdline_user_args():
 		if "=" in arg and not arg.begins_with("--"):
 			args[arg.get_slice("=", 0)] = arg.get_slice("=", 1)
@@ -36,6 +37,9 @@ func _ready() -> void:
 	var manager: Node = arena.get("wave_manager")
 	var center: Vector2 = (player as Node2D).global_position
 	manager.call("admin_jump_to_wave", int(args["wave"]))
+	if args["items"] != "" or args["offers"] != "":
+		await _shop_shot(arena, player, args)
+		return
 	await _seconds(float(args["extra_wait"]))
 	var spawns: Array[String] = []
 	for entry: String in String(args["enemies"]).split(",", false):
@@ -54,6 +58,25 @@ func _ready() -> void:
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s/%s_%d.png" % [args["out"], args["tag"], shot])
 			shot += 1
+	get_tree().quit()
+
+
+func _shop_shot(arena: Node, player: Node, args: Dictionary) -> void:
+	for id: String in String(args["items"]).split(",", false):
+		GameState.add_item(load("res://data/items/%s.tres" % id))
+	player.call("rebuild")
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().paused = true
+	GameState.set_phase(GameState.Phase.SHOP)
+	await _seconds(0.3)
+	var ctx: ShopContext = ShopContext.from_run(player)
+	var offers: PackedStringArray = String(args["offers"]).split(",", false)
+	for index in offers.size():
+		GameState.shop.place_offer(index, load("res://data/items/%s.tres" % offers[index]), null, 0, ctx)
+	arena.get_node("ShopScreen").call("refresh")
+	await _seconds(1.0)
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/%s_shop.png" % [args["out"], args["tag"]])
 	get_tree().quit()
 
 

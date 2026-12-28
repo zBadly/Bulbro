@@ -122,6 +122,16 @@ func test_redrawn_weapons_keep_their_format() -> void:
 		assert_string_contains(svg, "make_figures.py", "%s: aus dem Baukasten erzeugt" % weapon.id)
 
 
+func test_redrawn_item_icons_keep_their_format() -> void:
+	for file: String in DirAccess.get_files_at("res://data/items"):
+		if not file.ends_with(".tres"):
+			continue
+		var item: ItemData = load("res://data/items/" + file) as ItemData
+		assert_eq(item.icon.get_size(), Vector2(64, 64), "%s: Icon bleibt 64 x 64" % item.id)
+		var svg: String = FileAccess.get_file_as_string(item.icon.resource_path)
+		assert_string_contains(svg, "make_figures.py", "%s: aus dem Baukasten erzeugt" % item.id)
+
+
 func test_player_is_drawn_above_enemies_and_below_projectiles() -> void:
 	var enemy: Node2D = ENEMY_SCENE.instantiate()
 	var projectile: Node2D = load("res://scenes/projectiles/enemy_projectile.tscn").instantiate()

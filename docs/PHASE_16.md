@@ -33,6 +33,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 28.12.2026 | 4c | Gruppe 3 (Elites Rußmutter, Schattenweber und Boss Die Finsternis) im Spiel aktiv; alle Gegner neu |
 | 28.12.2026 | 4c | Gruppe 4 (21 Charaktere + Kronleuchter-Kristalle, Porträts) im Spiel aktiv; Kontur-Fehler im Baukasten behoben |
 | 28.12.2026 | 4c | Gruppe 5a (alle 22 Waffen) im Spiel aktiv |
+| 28.12.2026 | 4c | Gruppe 5b (alle 58 Item-Icons) im Spiel aktiv |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -781,3 +782,9 @@ Gruppe 5 ist aufgeteilt: 5a Waffen, 5b Items, 5c Begleiter und Türme, 5d UI (St
 Neu je Waffe u. a.: Ast mit Seitentrieb und Blättern, Schleuder mit Lederschlaufe und Batterie, Blitzwerfer mit Kupferspulen und Blitzkugel, Dornenranke mit Dornen und Leuchtknospe, Feuerzeug mit Reibrad und Flamme, Boxhandschuh mit Manschette, Funkenpistole mit Finne und Holzgriff, Sieb mit glimmenden Löchern, Glasscherbe mit Facetten und Wicklung, Glühwürmchen-Stab mit Glühwürmchen, Heilstrahler mit grünem Kreuz, Kabelpeitsche mit Stecker, Kristallstab mit Fassung, Lampenhammer mit Gewindekopf und Glaskolben, Laserpointer mit Clip und Punkt, Leuchtpistole mit Rakete, Lötkolben mit Kabel und glühender Spitze, Prisma mit Regenbogen, Schraubenzieher mit Rillengriff, Seelenlaterne mit Seelenflamme, Taschenlampe mit Reflektor, Voodoo-Nadel mit rotem Faden.
 
 `tools/figure_scene.gd` hat dafür das Argument `weapons=` bekommen. Bilder: `docs/art_study/gruppe5a_vorher_nachher_1..3.png`, `gruppe5a_silhouetten.png`, `gruppe5a_szene_vorher.png` / `_nachher.png` (Welle 8, sechs Waffen) und je `_zoom.png` (Ausschnitt 2x).
+
+### Gruppe 5b: Items (28.12.2026)
+
+Alle 58 Item-Icons neu in `tools/figures_items.py` (Ordner `art/items`). 80er-Raster mit `scale` 0.8 = 64 x 64 wie bisher, Konturstärke wie bei den Waffen; Resources unverändert. Jedes Icon behält Motiv und Hauptfarbe, bekommt Schattierung, Glanz und Details (z. B. Gewinderillen an Fassungen, Mauerwerk an den Turm-Items, Würfel in Schrägansicht, Glühwürmchen im Glas, Atom mit drei Bahnen, Schwungrad mit Speichen, Sparschwein mit Münze). Gemeinsame Bausteine: Batterie, Blitz, Herz, Schild, Turmschaft, Fassung, Münze, Flamme. Silhouetten: Hochspannungsschild, Panzerglas und Recyclingschild teilen die Schildform und unterscheiden sich über Farbe und Symbol; das reicht für reine Interface-Icons.
+
+`tools/figure_scene.gd` kann jetzt auch ein Shop-Bild machen (`items=` Besitz, `offers=` Angebote). Bilder: `docs/art_study/gruppe5b_vorher_nachher_1..2.png` (je Zelle alt oben, neu unten), `gruppe5b_silhouetten.png`, `gruppe5b_shop_vorher.png` / `_nachher.png`.
