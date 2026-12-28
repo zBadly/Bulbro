@@ -688,4 +688,14 @@ Spielgröße: alle Figuren in 1x geprüft (Übersicht Spalten 1–2 und Spielsze
 
 **Übernommen aus dem ersten Versuch (freigegeben):** `darkness_color` 0,64 → 0,80 (`arena_config.tres`), Gegnerprojektil 28 → 38 px (`art/fx/enemy_projectile.svg`, Hitbox unverändert 9 px).
 
+### Nachbesserungen am Prototyp (28.12.2026, wartet auf OK)
+
+Rückmeldung des Spielers: Stil passt grundsätzlich (Dimmer, Kolbengolem, Rammkäfer, Motte, Bulbro sehr gut); vor der Serie drei Nachbesserungen.
+
+1. **Silhouette in Spielgröße:** Schattenling neu als schmaler, nach oben spitz zulaufender Schattentropfen mit großen Sichelhörnern (Umriss wie ein Dreizack); Rußspucker neu als breiter, kantiger Ofen mit Deckplatte, vier Klauenfüßen, hohem Schornstein (seitlich versetzt, glühende Öffnung) und Rauchwolke, Maul als glühende Ofentür mit Gitterstäben. **Regel für alle weiteren Gegner:** Jeder Typ muss allein am Umriss (als schwarze Silhouette) erkennbar sein; Prüfung mit dem Silhouetten-Test-Bild aller Gegner in Spielgröße (`docs/art_study/silhouetten_neu.png`, oben 1x, unten 2x; zum Vergleich `silhouetten_alt.png`).
+2. **Kontrast zum Boden:** Randlicht-Saum in hellem Violett (`#CDB8F7`) an der Oberseite jeder Form mit Kontur (Form minus nach unten rechts verschobene Form; Metall, Knochen und Glas ausgenommen), Glanzlichter heller (Deckkraft 0,55 → 0,82). Arena unverändert.
+3. **Flackerer:** 40 % größer gezeichnet als früher (`HEALER_SCALE`, andere normale Gegner 15 %, Hitbox unverändert), Dochtflamme etwa doppelt so groß mit hellerem Kern und stärkerem Glühen, Pflaster-Kreuz und Heilfunke größer mit Glühen. Rollen-Akzente großflächiger: Rußspucker mit großer glühender Ofentür, Glutrissen, glühendem Schornstein und orangen Nieten.
+
+Bilder neu: `figuren_vorher_nachher.png`, `silhouetten_neu.png`, `welle8_vorher.png` / `welle8_nachher.png`, `boss_vorher.png` / `boss_nachher.png`.
+
 **STOPP:** Prototyp dem Spieler gezeigt. Nach OK: restliche Figuren (Gegner, Elites, Bosse, Charaktere, Porträts), dann Waffen, Items und UI in Gruppen; dabei Figuren aus `art/proto` an ihre Plätze übernehmen und `tools/art_style.py` entfernen.

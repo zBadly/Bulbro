@@ -108,6 +108,7 @@ Alle Gegner bleiben im Violett/Indigo-Grundton, damit sie sich klar vom warmen S
 
 | Kanal | Regel |
 |---|---|
+| Umriss = Typ | Jeder Gegnertyp muss allein als schwarze Silhouette in Spielgröße erkennbar sein (Silhouetten-Test, siehe PHASE_16.md). |
 | Akzentfarbe = Verhalten | Ein leuchtendes Detail pro Gegner verrät, was er tut (Tabelle unten). |
 | Silhouette = Bewegung | Nahkämpfer rund und tropfenförmig, Sprinter mit Hörnern/Panzer, Flieger mit Flügeln, Schützen mit Rohr/Öffnung, Unterstützer mit Antenne/Heiligenschein. |
 | Größe = Bedrohung | Schwache Massengegner 40–48 px, Standard 56 px, robuste 64 px, Elites 120+ px. |

@@ -19,6 +19,8 @@ OUTER_WIDTH = 4.2
 INNER_WIDTH = 1.3
 INK_SHIFT = (0.55, 0.85)
 INK_JITTER = 0.35
+GLOSS_OPACITY = 0.82
+RIM_OPACITY = 0.9
 
 
 def f(value):
@@ -149,7 +151,7 @@ class Part:
         return self.figure.clip(d)
 
     def shape(self, points, base, shadow=None, light=None, gloss=None, shift=(1.6, 2.0), ink=True,
-              edge=INNER_WIDTH, kind="smooth", details=None, opacity=None):
+              edge=INNER_WIDTH, kind="smooth", details=None, opacity=None, rim=None):
         """Form mit Grundfarbe; shadow = Farbe der Schattenseite (unten rechts), light = [(punkte, farbe)] Glanz."""
         shape = Shape(points, True, kind)
         d = shape.d()
@@ -157,7 +159,8 @@ class Part:
             self.inks.append(shape)
         extra = ' opacity="%s"' % f(opacity) if opacity is not None else ""
         clip = None
-        if shadow or light or gloss or details:
+        rim_color = self.figure.rim if (rim is None and ink and base.upper() not in self.figure.no_rim) else (rim or None)
+        if shadow or light or gloss or details or rim_color:
             clip = self._clip(d)
         if shadow:
             self.items.append('<path d="%s" fill="%s"%s/>' % (d, shadow, extra))
@@ -171,7 +174,14 @@ class Part:
             self.items.append('<g clip-path="url(#%s)">%s</g>' % (clip, svg))
         if gloss:
             for pts in gloss:
-                self.items.append('<path d="%s" fill="#FFFFFF" opacity="0.55" clip-path="url(#%s)"/>' % (smooth(pts), clip))
+                self.items.append('<path d="%s" fill="#FFFFFF" opacity="%s" clip-path="url(#%s)"/>' % (smooth(pts), f(GLOSS_OPACITY), clip))
+        if rim_color:
+            # Randlicht-Saum oben links: Form minus die nach unten rechts verschobene Form (evenodd), auf die Form geschnitten.
+            ox, oy = self.figure.rim_offset
+            moved = shape.d([(x + ox, y + oy) for x, y in points])
+            frame = "M-50,%d H%d V%d H-50 Z " % (-self.figure.top - 50, self.figure.width + 50, self.figure.height + 50)
+            self.items.append('<path d="%s%s" fill="%s" fill-rule="evenodd" opacity="%s" clip-path="url(#%s)"/>'
+                              % (frame, moved, rim_color, f(RIM_OPACITY), clip))
         if edge:
             self.items.append('<path d="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linejoin="round"/>'
                               % (d, INK, f(edge)))
@@ -185,10 +195,10 @@ class Part:
         extra = ' opacity="%s"' % f(opacity) if opacity is not None else ""
         self.items.append('<path d="%s" fill="%s"%s/>' % (polygon(pts), color, extra))
 
-    def limb(self, points, widths, base, shadow=None, light=None, steps=8, edge=INNER_WIDTH, ink=True):
+    def limb(self, points, widths, base, shadow=None, light=None, steps=8, edge=INNER_WIDTH, ink=True, rim=None):
         """Arm, Bein, Tentakel oder Horn als Pinselform mit Schattierung."""
         return self.shape(brush_points(points, widths, steps), base, shadow=shadow, light=light, kind="polygon",
-                          shift=(1.0, 1.3), edge=edge, ink=ink)
+                          shift=(1.0, 1.3), edge=edge, ink=ink, rim=rim)
 
     def raw(self, svg):
         self.items.append(svg)
@@ -279,10 +289,17 @@ class Part:
 
 
 class Figure:
-    def __init__(self, name, width, height, seed=1, scale=1.0):
+    def __init__(self, name, width, height, seed=1, scale=1.0, top=0, rim=None, rim_offset=(1.1, 2.4), no_rim=()):
         """scale vergrößert nur die Ausgabe (Texturgröße im Spiel), Koordinaten bleiben gleich."""
         self.name = name
         self.scale = scale
+        # top: zusätzlicher Platz über der Figur (negative viewBox-Oberkante), z. B. für Flammen oder Rauch.
+        self.top = top
+        # rim: Farbe des Randlicht-Saums an der Oberseite aller Formen mit Kontur (Kontrast zum dunklen Boden).
+        self.rim = rim
+        self.rim_offset = rim_offset
+        # Grundfarben ohne Randlicht (z. B. Metall, Knochen, Glas).
+        self.no_rim = set(c.upper() for c in no_rim)
         self.width = width
         self.height = height
         self.rng = random.Random(seed)
@@ -340,9 +357,10 @@ class Figure:
         text = "".join(body)
         defs = [d for d in self.defs if 'id="%s"' % d.split('id="', 1)[1].split('"', 1)[0] and
                 "#%s)" % d.split('id="', 1)[1].split('"', 1)[0] in text]
-        return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">\n'
+        return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 %d %d %d">\n'
                 '<!-- Erzeugt von tools/make_figures.py, nicht von Hand bearbeiten -->\n<defs>%s</defs>\n%s\n</svg>\n'
-                % (round(self.width * self.scale), round(self.height * self.scale), self.width, self.height,
+                % (round(self.width * self.scale), round((self.height + self.top) * self.scale), -self.top, self.width,
+                   self.height + self.top,
                    "".join(defs), "\n".join(body)))
 
     def write(self, path, parts_dir=None):
