@@ -8,7 +8,8 @@
 script = ExtResource("3_duqvs")
 base_damage = 9.0
 scalings = Dictionary[StringName, float]({
-&"elemental_dmg": 1.0
+&"elemental_dmg": 1.0,
+&"engineering": 1.0
 })
 cooldown = 1.2
 range = 160.0
@@ -22,7 +23,8 @@ burn_ticks = 3
 script = ExtResource("3_duqvs")
 base_damage = 14.0
 scalings = Dictionary[StringName, float]({
-&"elemental_dmg": 1.0
+&"elemental_dmg": 1.0,
+&"engineering": 1.0
 })
 cooldown = 1.1
 range = 160.0
@@ -36,7 +38,8 @@ burn_ticks = 3
 script = ExtResource("3_duqvs")
 base_damage = 20.0
 scalings = Dictionary[StringName, float]({
-&"elemental_dmg": 1.0
+&"elemental_dmg": 1.0,
+&"engineering": 1.0
 })
 cooldown = 1.02
 range = 160.0
@@ -50,7 +53,8 @@ burn_ticks = 3
 script = ExtResource("3_duqvs")
 base_damage = 29.0
 scalings = Dictionary[StringName, float]({
-&"elemental_dmg": 1.0
+&"elemental_dmg": 1.0,
+&"engineering": 1.0
 })
 cooldown = 0.9400000000000001
 range = 160.0

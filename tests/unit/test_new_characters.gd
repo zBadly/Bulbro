@@ -267,3 +267,13 @@ func test_run_save_keeps_new_counters() -> void:
 	assert_eq(restored.crystals_destroyed, 7)
 	assert_true(restored.dodge_item_taken)
 	assert_eq(restored.max_same_weapons, 4)
+
+
+func test_taschenlampe_and_soldering_iron_phase_16() -> void:
+	var lamp: Player = _player("taschenlampe")
+	assert_eq(lamp.stats.get_stat(Stats.ARMOR), 3.0, "Phase 16: +3 Rüstung")
+	assert_eq(lamp.stats.get_stat(Stats.ENGINEERING), 30.0, "Phase 16: +30 Technik (der Zuschlag +25 % gilt für spätere Modifikationen)")
+	var iron: WeaponData = load("res://data/weapons/loetkolben.tres")
+	for tier: WeaponTierStats in iron.tiers:
+		assert_eq(float(tier.scalings.get(&"engineering", 0.0)), 1.0, "Lötkolben skaliert mit Technik")
+		assert_eq(float(tier.scalings.get(&"elemental_dmg", 0.0)), 1.0, "und weiter mit Strom")

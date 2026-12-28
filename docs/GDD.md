@@ -108,7 +108,7 @@ Waffenliste (Tier-I-Werte, alle Startwerte):
 | Kabelpeitsche | Nah, Schwung | Präzise | 10 (100 % Nah) | 1,10 s | 200 | trifft im Bogen | 25 |
 | Lampenhammer | Nah, Schwung | Stumpf, Schwer | 30 (200 % Nah) | 2,20 s | 175 | Rückstoß 30 | 40 |
 | Schraubenzieher | Nah, Schwung | Werkzeug | 12 (100 % Nah) | 1,70 s | 175 | baut einen Lampenturm | 25 |
-| Lötkolben | Nah, Stoß | Elementar, Werkzeug | 10 (100 % Strom) | 1,20 s | 160 | Überspannung (Brand) | 30 |
+| Lötkolben | Nah, Stoß | Elementar, Werkzeug | 9 (100 % Strom, 100 % Technik) | 1,20 s | 160 | Überspannung (Brand) | 30 |
 | Funkensieb | Nah, Stoß | Support | 6 (50 % Nah) | 1,00 s | 150 | 15 % Chance +1 Funke bei Kill | 20 |
 | Funkenpistole | Fern | Schusswaffe | 12 (100 % Fern) | 1,20 s | 400 | Durchschlag 1 | 25 |
 | Laserpointer | Fern | Schusswaffe, Präzise | 4 (50 % Fern) | 0,35 s | 450 | leichte Streuung | 30 |
@@ -196,7 +196,7 @@ Format: Name | Stats und Eigenschaften | Startwaffe(n) | Freischaltung.
 3. Neonröhre | +100 Reichweite mit Präzise-Waffen, +25 % Angriffstempo, -30 % Ausweichen, -10 Technik, -10 Fern | Wahl: Glasscherbe, Taschenlampenstrahl, Kristallstab | Start
 4. LED-Schütze | +50 Reichweite, Fern-Modifikationen +50 %, keine Nahkampfwaffen, Max-HP-Modifikationen -25 % | Wahl: Funkenpistole, Laserpointer, Batterie-Schleuder, Prisma | Start
 5. Lavalampe | +5 Strom, Strom-Modifikationen +33 %, Nah/Fern/Technik-Modifikationen -100 % | Wahl: Lötkolben, Blitzwerfer, Voodoo-Nadel, Kristallstab | Start
-6. Taschenlampe | +20 Technik, Technik-Modifikationen +25 % | Wahl: Schraubenzieher, Lötkolben | 3 Lampentürme gleichzeitig besitzen
+6. Taschenlampe | +30 Technik, +3 Rüstung, Technik-Modifikationen +25 % | Wahl: Schraubenzieher, Lötkolben | 3 Lampentürme gleichzeitig besitzen
 7. Discokugel | +125 Glück, Glück-Modifikationen +25 %, 75 % Chance beim Funken-Aufheben: 1 (+15 % Glück) Schaden an zufälligem Gegner, -25 % Angriffstempo, -50 % XP | Wahl: Funkenpistole, Prisma, Laserpointer | 300 Funken gesammelt (gesamt)
 8. Lichterkette | 12 Waffenslots, -4 % Schaden pro Waffe | Wahl: Funkenpistole, Glasscherbe, Laserpointer | 6 verschiedene Waffen gleichzeitig
 9. Halogenstrahler | +50 % Schaden, +10 % Gegner, -5 % Ausweichen | Wahl: Lampenhammer, Leuchtrakete, Taschenlampenstrahl | +50 % Schaden in einem Run

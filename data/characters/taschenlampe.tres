@@ -13,11 +13,16 @@
 [sub_resource type="Resource" id="Resource_l12wp"]
 script = ExtResource("2_sqdft")
 stat = &"engineering"
-value = 20.0
+value = 30.0
+
+[sub_resource type="Resource" id="Resource_armor3"]
+script = ExtResource("2_sqdft")
+stat = &"armor"
+value = 3.0
 
 [sub_resource type="Resource" id="Resource_i03ib"]
 script = ExtResource("3_dftfm")
-modifiers = Array[ExtResource("2_sqdft")]([SubResource("Resource_l12wp")])
+modifiers = Array[ExtResource("2_sqdft")]([SubResource("Resource_l12wp"), SubResource("Resource_armor3")])
 
 [sub_resource type="Resource" id="Resource_1mt7o"]
 script = ExtResource("2_sqdft")

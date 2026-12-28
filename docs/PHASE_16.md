@@ -532,5 +532,5 @@ Vampirbirne: Sie stirbt meist in Welle 3, weil ihre Nahkampf-Starts in den Welle
 
 Verworfen: Lebensraub 16 % + Rüstung +3 (Funkenfaust 99 / 84 / 58 %), nur Rüstung +3/+4 (Kabelpeitsche 7–9 % auf S3), HP-Verlust alle 6/8 s (+5 / +7 Punkte S3).
 
-**STOPP:** Vorschläge dem Spieler gezeigt, Umsetzung erst nach OK.
+Entscheidung des Spielers (28.12.): T1 und T2 umgesetzt (Lötkolben +100 % Technik in allen Tiers; Taschenlampe +30 Technik, +3 Rüstung; Tipp-Texte, GDD, Test). Flammenturm bleibt. V1 nicht: Der Schnitt täuscht (Funkenfaust 97 / 79 / 54 %, Kabelpeitsche 13 % auf S3). Die Vampirbirne kommt in die Startwaffen-Runde: erst Glasscherbe, Kabelpeitsche und alle Kombinationen mehr als 20 Punkte unter der besten des Charakters reparieren, dann neu rechnen. Ziel: alle drei Startwaffen der Vampirbirne in 80 / 45 / 25 %, keine über 90 / 60 / 35 %; falls die Funkenfaust weiter herausragt, eigene Lösung vorschlagen (z. B. Lebensraub-Limit, Startwaffen-Liste).
 
