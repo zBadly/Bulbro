@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/data/effects/overheal_damage_effect.gd" id="5_m6ons"]
 [ext_resource type="Script" path="res://scripts/data/effects/hp_drain_effect.gd" id="6_nqkk3"]
 [ext_resource type="Script" path="res://scripts/data/effects/player_rule_effect.gd" id="7_d4s8e"]
+[ext_resource type="Script" path="res://scripts/data/effects/class_bonus_effect.gd" id="14_clsb"]
 [ext_resource type="Script" path="res://scripts/data/character_data.gd" id="8_03pbt"]
 [ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="9_qy6x3"]
 [ext_resource type="Resource" path="res://data/weapons/glasscherbe.tres" id="10_0mbp1"]
@@ -23,6 +24,12 @@ value = 12.0
 [sub_resource type="Resource" id="Resource_pia5b"]
 script = ExtResource("3_2s4s0")
 modifiers = Array[ExtResource("2_i2rh7")]([SubResource("Resource_wmhv6")])
+
+[sub_resource type="Resource" id="Resource_precas"]
+script = ExtResource("14_clsb")
+weapon_class = &"precise"
+stat = &"attack_speed"
+value = 10.0
 
 [sub_resource type="Resource" id="Resource_7dqnh"]
 script = ExtResource("4_wjyen")
@@ -45,7 +52,7 @@ id = &"vampirbirne"
 name_key = "CHAR_VAMPIRBIRNE"
 texture = ExtResource("11_76rpx")
 portrait = ExtResource("p_portrait")
-effects = Array[ExtResource("1_5kurn")]([SubResource("Resource_pia5b"), SubResource("Resource_7dqnh"), SubResource("Resource_1snqy"), SubResource("Resource_xbjms"), SubResource("Resource_syvjv")])
+effects = Array[ExtResource("1_5kurn")]([SubResource("Resource_pia5b"), SubResource("Resource_precas"), SubResource("Resource_7dqnh"), SubResource("Resource_1snqy"), SubResource("Resource_xbjms"), SubResource("Resource_syvjv")])
 starting_weapons = Array[ExtResource("9_qy6x3")]([ExtResource("10_0mbp1"), ExtResource("12_wjyen"), ExtResource("13_m6ons")])
 start_weapon_hints = Dictionary[StringName, String]({
 &"funkenfaust": "HINT_VAMPIRBIRNE_FUNKENFAUST",

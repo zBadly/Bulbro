@@ -428,7 +428,7 @@ Keine zweite Fernkampfwaffe ist selten, kein passendes Angebot derselben Klasse 
 
 Rohdaten und das Auswertungs-Skript liegen im Scratchpad der Sitzung; das Skript kann bei Bedarf als Werkzeug-Modus übernommen werden (Raster der Verteidigung, Kurve je Welle, Shop-Studie).
 
-**STOPP:** Tabelle dem Spieler gezeigt, Umsetzung erst nach OK.
+Entscheidung des Spielers (28.12.): W1, W4, W6, W7 (Blitzwerfer 0,80 s), L1 und V1 umgesetzt (Daten, Hinweis-Texte, GDD, Tests). W2, W3, W5 in kleineren Schritten: keine Kombination über 90 / 60 / 35 %, lieber leicht unter dem Ziel (Nahkampf-Faktor 2,0 unbestätigt). Dazu Korrektur für Drohnenleuchte/Funkenpistole (95 / 76 / 47 %) vorschlagen, dann Schnitt aller Charaktere; liegt er deutlich über 80 / 45 / 25 %, globalen Hebel vorschlagen statt Waffen wieder abzuschwächen.
 
 ### Umsetzung der Vorschläge (28.12.2026)
 

@@ -1139,7 +1139,7 @@ HINT_IRRLICHT_SEELENLATERNE,"+1 Seele pro Kill füllt das Seelenglas schneller, 
 HINT_IRRLICHT_GLUEHWUERMCHEN_STAB,"Zielsuchend wie die Laterne, aber ohne Extra-Seelen. Ätherisch-Set gibt Ausweichen.","Homing like the Lantern, but without extra souls. Ethereal set grants dodge."
 HINT_ZUENDKERZE_FEUERZEUGWERFER,"Jeder Flammenstoß trifft alle Gegner im Kegel, jeder Treffer hat die 25 % Brandchance des Charakters, dazu der eigene Brand der Waffe.","Every burst hits all enemies in the cone, each hit has the character's 25% burn chance, plus the weapon's own burn."
 HINT_KRONLEUCHTER_KRISTALLSTAB,"Jeder 4. Angriff zaubert, die Splitter treffen zusätzlich Gruppen.","Every 4th attack casts a spell, the shards also hit groups."
-HINT_KRONLEUCHTER_BLITZWERFER,"Schnellste der drei (0,7 s): zaubert am häufigsten.",Fastest of the three (0.7 s): casts most often.
+HINT_KRONLEUCHTER_BLITZWERFER,"Schnellste der drei (0,8 s): zaubert am häufigsten.",Fastest of the three (0.8 s): casts most often.
 HINT_KRONLEUCHTER_TASCHENLAMPENSTRAHL,"Durchdringt alle Gegner in der Linie, jeder 4. Angriff zaubert.","Pierces every enemy in line, every 4th attack casts a spell."
 HINT_SCHWARZLICHT_VOODOO_NADEL,"Schnell (0,65 s) und durchbohrt 2: verflucht viele Gegner und stapelt den Fluch schnell.",Fast (0.65 s) and pierces 2: curses many enemies and stacks the curse quickly.
 HINT_GEWAECHSHAUSLAMPE_DORNENRANKE,"Festhalten (25 %) ergänzt die Lichtranken, Primitiv-Set gibt Max HP.","Rooting (25%) complements the light vines, Primitive set grants Max HP."
@@ -1149,8 +1149,8 @@ HINT_DROHNENLEUCHTE_FUNKENPISTOLE,Keine Technik-Synergie: Fernkampf auf Abstand 
 HINT_STROBOSKOP_LASERPOINTER,"Schnelle Schüsse nutzen die Einfrierzeit, 450 Grundreichweite fängt -30 Reichweite ab.","Fast shots use the freeze time, 450 base range absorbs -30 range."
 HINT_STROBOSKOP_PRISMA,"3 Projektile treffen eingefrorene Gruppen, -30 Reichweite gilt auch hier.","3 projectiles hit frozen groups, -30 range applies here too."
 HINT_STROBOSKOP_TASCHENLAMPENSTRAHL,Durchdringt eingefrorene Reihen. Strom startet aber bei 0.,Pierces frozen rows. Elemental starts at 0 though.
-HINT_VAMPIRBIRNE_GLASSCHERBE,"Schnelle Treffer lösen den Lebensraub oft aus, Klinge-Set gibt noch mehr Lebensraub.","Fast hits trigger life steal often, Blade set adds even more life steal."
-HINT_VAMPIRBIRNE_KABELPEITSCHE,Lebensraub mit 200 Reichweite: heilt aus etwas größerem Abstand.,Life steal with 200 range: heals from a bit further away.
+HINT_VAMPIRBIRNE_GLASSCHERBE,"Präzise: +10 % Angriffstempo. Schnelle Treffer lösen den Lebensraub oft aus, Klinge-Set gibt noch mehr Lebensraub.","Precise: +10% attack speed. Fast hits trigger life steal often, Blade set adds even more life steal."
+HINT_VAMPIRBIRNE_KABELPEITSCHE,"Präzise: +10 % Angriffstempo. Lebensraub mit 200 Reichweite: heilt aus etwas größerem Abstand.","Precise: +10% attack speed. Life steal with 200 range: heals from a bit further away."
 HINT_VAMPIRBIRNE_FUNKENFAUST,"Schnelle Schläge (0,78 s) lösen den Lebensraub oft aus, Unbewaffnet-Set gibt Ausweichen.","Fast punches (0.78 s) trigger life steal often, Unarmed set grants dodge."
 HINT_SPIEGELKUGEL_PRISMA,Das Spiegelbild kopiert alle 3 Projektile mit 40 % Schaden.,The reflection copies all 3 projectiles at 40% damage.
 SELECT_WEAPON_FOR,Startwaffe für %s,Starting weapon for %s
@@ -1164,7 +1164,7 @@ HINT_LICHTERKETTE_LASERPOINTER,"Jede Waffe kostet 4 % Schaden. Sehr schnelle Sch
 HINT_BLITZLICHT_LAMPENHAMMER,"Profitiert von +1 Nah pro 2 % Tempo mit 200 % Nah-Skalierung, aber langsam (2,2 s). Stumpf-Set kostet Tempo und damit Nah.","Benefits from +1 Melee per 2% speed with 200% Melee scaling, but slow (2.2 s). Blunt set costs speed and thus Melee."
 HINT_KERZE_DORNENRANKE,"Primitiv-Set zählt doppelt (Max HP), dazu Medizinisch-Set (HP-Regeneration) und Festhalten (25 %).","Primitive set counts double (Max HP), plus Medical set (HP regeneration) and rooting (25%)."
 HINT_ZUENDKERZE_BLITZWERFER,"Kein eigener Brand, aber jeder Treffer, auch jeder Kettensprung, hat die 25 % Brandchance des Charakters.","No burn of its own, but every hit, including each chain jump, has the character's 25% burn chance."
-HINT_SCHWARZLICHT_BLITZWERFER,"Schnell (0,7 s), der Blitz springt auf 2 weitere Gegner und verflucht auch sie.","Fast (0.7 s), the lightning jumps to 2 more enemies and curses them too."
+HINT_SCHWARZLICHT_BLITZWERFER,"Schnell (0,8 s), der Blitz springt auf 2 weitere Gegner und verflucht auch sie.","Fast (0.8 s), the lightning jumps to 2 more enemies and curses them too."
 HINT_SPIEGELKUGEL_LASERPOINTER,Das Spiegelbild kopiert jeden der schnellen Schüsse mit 40 % Schaden.,The reflection copies every one of the fast shots at 40% damage.
 ACH_ERSTER_FUNKE,Erster Funke,First Spark
 ACH_ERSTER_FUNKE_DESC,Beende einen Run.,Finish a run.
@@ -1342,7 +1342,7 @@ META_HISTORY_SOURCES,Stärkste Quellen,Top sources
 LEVEL_UP_TITLE_BATCH,Level %d erreicht! (%d/%d),Level %d reached! (%d/%d)
 LEVEL_UP_CURRENT,Aktuell:,Current:
 META_START_WEAPON,Startwaffe,Starting weapon
-HINT_LAVALAMPE_LOETKOLBEN,Profitiert von +5 Strom und Strom-Modifikationen +33 %: Brand bei jedem Treffer.,Benefits from +5 Elemental and Elemental modifications +33%: burns on every hit.
+HINT_LAVALAMPE_FEUERZEUGWERFER,"Profitiert von +5 Strom und Strom-Modifikationen +33 %: Flammenkegel trifft alle Gegner davor und setzt Brand.","Benefits from +5 Elemental and Elemental modifications +33%: flame cone hits every enemy in front and burns."
 HINT_SMARTBULB_FUNKENSIEB,"Händler-Synergie: 15 % Chance auf einen zusätzlichen Funken pro Kill, dazu +30 % Funken durch Kills.","Merchant synergy: 15% chance for an extra spark per kill, plus +30% sparks from kills."
 HINT_SMARTBULB_FUNKENPISTOLE,"Keine Händler-Synergie: sicherer Fernkampf mit Durchschlag, wächst mit Fern-Items aus dem günstigeren Shop.","No merchant synergy: safe ranged weapon with piercing, grows with ranged items from the cheaper shop."
 HINT_SMARTBULB_LASERPOINTER,"Keine Händler-Synergie: schnelle kleine Treffer, wächst mit Fern-Items aus dem günstigeren Shop.","No merchant synergy: fast small hits, grows with ranged items from the cheaper shop."

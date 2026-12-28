@@ -103,17 +103,17 @@ Waffenliste (Tier-I-Werte, alle Startwerte):
 | Waffe | Art | Klassen | Schaden (Skalierung) | Abklingzeit | Reichweite | Besonderes | Preis |
 |---|---|---|---|---|---|---|---|
 | Funkenfaust | Nah, Stoß | Unbewaffnet | 8 (100 % Nah) | 0,78 s | 150 | Rückstoß 15 | 15 |
-| Glasscherbe | Nah, Stoß | Klinge, Präzise | 6 (80 % Nah) | 0,80 s | 150 | Krit x2,5, Basis-Krit 20 % | 20 |
+| Glasscherbe | Nah, Stoß | Klinge, Präzise | 9 (80 % Nah) | 0,80 s | 150 | Krit x2,5, Basis-Krit 20 % | 20 |
 | Ast | Nah, Stoß | Primitiv | 10 (100 % Nah) | 1,20 s | 175 | +1 Schaden pro weiterem Ast | 15 |
 | Kabelpeitsche | Nah, Schwung | Präzise | 10 (100 % Nah) | 1,10 s | 200 | trifft im Bogen | 25 |
 | Lampenhammer | Nah, Schwung | Stumpf, Schwer | 30 (200 % Nah) | 2,20 s | 175 | Rückstoß 30 | 40 |
 | Schraubenzieher | Nah, Schwung | Werkzeug | 12 (100 % Nah) | 1,70 s | 175 | baut einen Lampenturm | 25 |
 | Lötkolben | Nah, Stoß | Elementar, Werkzeug | 9 (100 % Strom, 100 % Technik) | 1,20 s | 160 | Überspannung (Brand) | 30 |
-| Funkensieb | Nah, Stoß | Support | 6 (50 % Nah) | 1,00 s | 150 | 15 % Chance +1 Funke bei Kill | 20 |
+| Funkensieb | Nah, Stoß | Support | 11 (50 % Nah) | 1,00 s | 150 | 15 % Chance +1 Funke bei Kill | 20 |
 | Funkenpistole | Fern | Schusswaffe | 12 (100 % Fern) | 1,20 s | 400 | Durchschlag 1 | 25 |
 | Laserpointer | Fern | Schusswaffe, Präzise | 4 (50 % Fern) | 0,35 s | 450 | leichte Streuung | 30 |
 | Batterie-Schleuder | Fern | Primitiv | 10 (100 % Fern) | 1,10 s | 350 | prallt 1x ab | 15 |
-| Blitzwerfer | Fern | Elementar | 6 (100 % Strom) | 0,70 s | 300 | springt auf 2 weitere Ziele | 30 |
+| Blitzwerfer | Fern | Elementar | 6 (100 % Strom) | 0,80 s | 300 | springt auf 2 weitere Ziele | 30 |
 | Leuchtrakete | Fern | Explosiv, Schusswaffe | 20 (100 % Fern) | 1,60 s | 450 | Explosion 75 px | 40 |
 | Prisma | Fern | Schusswaffe | 6 x3 (80 % Fern) | 1,00 s | 350 | 3 Strahlen im Fächer | 35 |
 | Taschenlampenstrahl | Fern | Elementar, Präzise | 8 (100 % Strom) | 1,00 s | 500 | unbegrenzter Durchschlag | 45 |
@@ -121,7 +121,7 @@ Waffenliste (Tier-I-Werte, alle Startwerte):
 | Glühwürmchen-Stab | Fern | Ätherisch | 12 (100 % Strom) | 1,20 s | 350 | zielsuchend | 30 |
 | Seelenlaterne | Fern | Elementar, Ätherisch | 11 (100 % Strom) | 1,10 s | 350 | zielsuchende Seelenkugel; Kills geben +1 Seele (Seelenglas) | 30 |
 | Feuerzeugwerfer | Fern | Elementar | 2 (40 % Strom) | 0,50 s | 200 | Flammenkegel (sichtbare Flammenzunge über Reichweite und Streuung), unbegrenzter Durchschlag, 30 % Brandchance pro Treffer (Brand 2 +50 % Strom je Tick) | 35 |
-| Kristallstab | Fern | Elementar, Präzise | 10 (100 % Strom) | 1,00 s | 400 | zersplittert beim Treffer in 3 Splitter (je 30 % Schaden) | 30 |
+| Kristallstab | Fern | Elementar, Präzise | 15 (100 % Strom) | 1,00 s | 400 | zersplittert beim Treffer in 3 Splitter (je 30 % Schaden) | 30 |
 | Voodoo-Nadel | Fern | Ätherisch | 5 (70 % Strom) | 0,65 s | 380 | Durchschlag 2 | 25 |
 | Dornenranke | Nah, Schwung | Primitiv, Medizinisch | 12 (100 % Nah + 50 % Strom) | 1,30 s | 200 | 25 % Chance, Gegner 0,5 s festzuhalten | 25 |
 
@@ -195,7 +195,7 @@ Format: Name | Stats und Eigenschaften | Startwaffe(n) | Freischaltung.
 2. Glühfaden-Boxer | +50 % Angriffstempo mit Unbewaffnet, +15 % Ausweichen, -50 Reichweite, -50 Fern | Wahl: Funkenfaust, Lampenhammer | Start
 3. Neonröhre | +100 Reichweite mit Präzise-Waffen, +25 % Angriffstempo, -30 % Ausweichen, -10 Technik, -10 Fern | Wahl: Glasscherbe, Taschenlampenstrahl, Kristallstab | Start
 4. LED-Schütze | +50 Reichweite, Fern-Modifikationen +50 %, keine Nahkampfwaffen, Max-HP-Modifikationen -25 % | Wahl: Funkenpistole, Laserpointer, Batterie-Schleuder, Prisma | Start
-5. Lavalampe | +5 Strom, Strom-Modifikationen +33 %, Nah/Fern/Technik-Modifikationen -100 % | Wahl: Lötkolben, Blitzwerfer, Voodoo-Nadel, Kristallstab | Start
+5. Lavalampe | +5 Strom, Strom-Modifikationen +33 %, Nah/Fern/Technik-Modifikationen -100 % | Wahl: Feuerzeugwerfer, Blitzwerfer, Voodoo-Nadel, Kristallstab | Start
 6. Taschenlampe | +30 Technik, +3 Rüstung, Technik-Modifikationen +25 % | Wahl: Schraubenzieher, Lötkolben | 3 Lampentürme gleichzeitig besitzen
 7. Discokugel | +125 Glück, Glück-Modifikationen +25 %, 75 % Chance beim Funken-Aufheben: 1 (+15 % Glück) Schaden an zufälligem Gegner, -25 % Angriffstempo, -50 % XP | Wahl: Funkenpistole, Prisma, Laserpointer | 300 Funken gesammelt (gesamt)
 8. Lichterkette | 12 Waffenslots, -4 % Schaden pro Waffe | Wahl: Funkenpistole, Glasscherbe, Laserpointer | 6 verschiedene Waffen gleichzeitig
@@ -211,7 +211,7 @@ Format: Name | Stats und Eigenschaften | Startwaffe(n) | Freischaltung.
 18. Smartbulb (Händler) | +30 % Funken aus Kills, -15 % Shoppreise, +1 Gratis-Reroll pro Shop; -20 % XP | Wahl: Funkenpistole, Funkensieb, Laserpointer | 5.000 Funken gesammelt (gesamt)
 19. Drohnenleuchte (Drohnenpilot) | 3 kreisende Licht-Drohnen (6 +100 % Technik, alle 0,6 s), +1 Drohne auf Level 5, 10 und 15, +15 Technik; nur 5 Waffenslots | Wahl: Schraubenzieher, Funkenpistole | Run mit 5 stehenden Lampentürmen beenden (Sieg oder Niederlage)
 20. Stroboskop (Zeitmagier) | Alle 6 s friert ein Lichtblitz alle Gegner auf dem Bildschirm 1,5 s ein (Elites/Bosse halb so lang); -30 Reichweite, -2 Rüstung | Wahl: Laserpointer, Prisma, Taschenlampenstrahl | Welle 15 erreichen, ohne ein Item mit Ausweichen zu nehmen
-21. Vampirbirne (Blutsauger) | +12 % Lebensraub, Lebensraub-Limit verdoppelt, Heilung über Max HP wird zu Schaden am nächsten Gegner; verliert 1 HP pro 4 s (nie unter 1), HP-Regen wirkungslos | Wahl: Glasscherbe, Kabelpeitsche, Funkenfaust | 200 HP durch Lebensraub in einem Run geheilt
+21. Vampirbirne (Blutsauger) | +12 % Lebensraub, Präzise-Waffen +10 % Angriffstempo, Lebensraub-Limit verdoppelt, Heilung über Max HP wird zu Schaden am nächsten Gegner; verliert 1 HP pro 4 s (nie unter 1), HP-Regen wirkungslos | Wahl: Glasscherbe, Kabelpeitsche, Funkenfaust | 200 HP durch Lebensraub in einem Run geheilt
 22. Spiegelkugel (Doppelgänger) | Ein Spiegelbild folgt mit Abstand und feuert Kopien aller Waffen mit 40 % Schaden (kein Lebensraub); -20 % Max HP | Wahl: Prisma, Glasscherbe, Laserpointer | Eine Welle mit 6 gleichen Waffen (beliebiges Tier) beenden
 Sieg mit einem Charakter schaltet ein neues Item für den Shop frei.
 Startwaffen-Auswahl (Phase 15, Paket 9): Karten mit Werten, Klassen und Synergie-Hinweis zum Charakter (`CharacterData.start_weapon_hints`), Tooltip mit den Werten inkl. Charakter-Boni; die letzte Wahl je Charakter wird gespeichert und vorausgewählt, "Nochmal" nimmt Charakter und Startwaffe des letzten Run-Starts. Waffen haben keine Freischaltungen, alle Startwaffen sind wählbar.

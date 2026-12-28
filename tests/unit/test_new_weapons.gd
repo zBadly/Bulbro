@@ -76,7 +76,7 @@ func test_start_values_match_plan() -> void:
 	assert_almost_eq(lighter.burn_chance, 0.3, 0.001)
 	assert_almost_eq(lighter.burn_scalings.get(Stats.ELEMENTAL_DMG, 0.0), 0.5, 0.001)
 	var staff: WeaponTierStats = _weapon("kristallstab").tiers[0]
-	assert_eq([staff.base_damage, staff.cooldown, staff.range, staff.price, staff.split_count], [12.0, 1.0, 400.0, 30, 3])
+	assert_eq([staff.base_damage, staff.cooldown, staff.range, staff.price, staff.split_count], [15.0, 1.0, 400.0, 30, 3])
 	var needle: WeaponTierStats = _weapon("voodoo_nadel").tiers[0]
 	assert_eq([needle.base_damage, needle.cooldown, needle.range, needle.price, needle.piercing], [4.0, 0.65, 380.0, 25, 2])
 	var vine: WeaponData = _weapon("dornenranke")

@@ -277,3 +277,9 @@ func test_taschenlampe_and_soldering_iron_phase_16() -> void:
 	for tier: WeaponTierStats in iron.tiers:
 		assert_eq(float(tier.scalings.get(&"engineering", 0.0)), 1.0, "Lötkolben skaliert mit Technik")
 		assert_eq(float(tier.scalings.get(&"elemental_dmg", 0.0)), 1.0, "und weiter mit Strom")
+
+
+func test_vampirbirne_precise_attack_speed_phase_16() -> void:
+	var vampire: Player = _player("vampirbirne")
+	assert_eq(vampire.class_bonus(Stats.ATTACK_SPEED, [&"precise"] as Array[StringName]), 10.0, "Präzise-Waffen +10 % Angriffstempo")
+	assert_eq(vampire.class_bonus(Stats.ATTACK_SPEED, [&"unarmed"] as Array[StringName]), 0.0, "Funkenfaust ohne Bonus")
