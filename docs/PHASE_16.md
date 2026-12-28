@@ -439,9 +439,9 @@ Vom Spieler freigegeben und umgesetzt (Commit „Balancing: Schwierigkeitskurve 
 - Texte: Synergie-Hinweise Lichterkette und Halogenstrahler, Beschreibungen Spannung 1–5 (HP und Schaden getrennt), GDD Abschnitte 2, 9, 10, 11. Tests auf die neuen Werte angepasst.
 - Gegenprobe ohne Overrides (`balance_sim -- <S> --characters --runs 100`): Schnitt 79 / 46 / 24 % auf S0 / S3 / S5.
 
-### Brand-Messung (begonnen 28.12.2026, unterbrochen)
+### Brand-Messung (28.12.2026)
 
-Neu: `tools/sim_check.tscn -- burn [spannung=N] [--apply]` misst mit echtem Charakter und Simulator-Build in den Wellen 3/8/13/18 den Schaden je Quelle (Direkttreffer der Waffe, Brand, Bei Kill, Turm) und vergleicht mit den Modell-Anteilen von `CharacterSim._offense`. Fälle: Standardbirne/Feuerzeugwerfer, Zündkerze/Feuerzeugwerfer, Zündkerze/Blitzwerfer, Standardbirne/Funkenpistole + 3 Flammentürme, Taschenlampe/Taschenlampenstrahl + 3 Flammentürme. Dafür neues Signal `Events.enemy_burn_damaged` (Brand-Ticks zusätzlich zu `enemy_damaged`). `SimCalibration` hat die Felder `burn` und `burning_kill` (Faktor je Welle, `factor_for`); der Simulator nutzt sie **noch nicht**.
+Neu: `tools/sim_check.tscn -- burn [spannung=N] [--apply]` misst mit echtem Charakter und Simulator-Build in den Wellen 3/8/13/18 den Schaden je Quelle (Direkttreffer der Waffe, Brand, Bei Kill, Turm) und vergleicht mit den Modell-Anteilen von `CharacterSim._offense`. Fälle: Standardbirne/Feuerzeugwerfer, Zündkerze/Feuerzeugwerfer, Zündkerze/Blitzwerfer, Standardbirne/Funkenpistole + 3 Flammentürme, Taschenlampe/Taschenlampenstrahl + 3 Flammentürme. Dafür neues Signal `Events.enemy_burn_damaged` (Brand-Ticks zusätzlich zu `enemy_damaged`). `SimCalibration` hat die Felder `burn` und `burning_kill` (Faktor je Welle, `factor_for`, linear zwischen den Messwellen). `CharacterSim._offense` skaliert damit den Brand-Anteil und den Anteil brennender Gegner (Explosion bei Kill und andere Effekte nur auf brennende Gegner); der Bosskampf (Einzelziel) bleibt ungekürzt. `--apply` multipliziert die gespeicherten Faktoren mit der neuen Messung, eine zweite Messung verfeinert also.
 
 Erster Lauf (Spannung 0, Türme noch nicht gebaut, absolute DPS):
 - Brand im Spiel 1–8 % des Schadens, im Modell 13–38 %. Direkte Treffer töten meist vor dem ersten Tick. Zündkerze/Blitzwerfer: Brand praktisch 0.
@@ -449,4 +449,30 @@ Erster Lauf (Spannung 0, Türme noch nicht gebaut, absolute DPS):
 - In lockeren Wellen macht ein Build nur so viel Schaden, wie Gegner-HP da ist (Modell-Waffenschaden bis 2x über dem Spiel). Deshalb rechnen die Faktoren jetzt über den Anteil am Gesamtschaden (`_share_factor`).
 - Fix danach: Turm-Items müssen auch in `GameState.items` (`GameState.add_item`), sonst baut der `TowerBuilder` nichts.
 
-Nächste Schritte: `burn` auf Spannung 0 und 3 laufen lassen (je etwa 10 Minuten, nacheinander), Faktoren prüfen (gleich über Fälle und Wellen?), mit `--apply` speichern, in `CharacterSim._offense` Brand-Anteil und `only_burning`-Effekte mit `factor_for` skalieren, Test ergänzen. Dann Zündkerze, Flammenturm, Zündspule neu bewerten (STOPP), Vorschläge Taschenlampe/Vampirbirne (STOPP), danach UI-Paket.
+Läufe auf Spannung 0 und 3 (Faktor = Anteil im Spiel / Anteil im Modell, Median über die Fälle):
+
+| Welle | 3 | 8 | 13 | 18 |
+|---|---|---|---|---|
+| Brand, Spannung 0 | 0,07 | 0,02 | 0,16 | 0,12 |
+| Brand, Spannung 3 | 0,11 | 0,09 | 0,15 | 0,18 |
+| Explosion bei Kill, Spannung 0 | 0,37 | 0,13 | 0,17 | 0,16 |
+| Explosion bei Kill, Spannung 3 | 0,93 | 0,30 | 0,27 | 0,17 |
+| **eingetragen** (Median über beide Spannungen) Brand | 0,10 | 0,09 | 0,16 | 0,15 |
+| **eingetragen** Explosion bei Kill | 0,58 | 0,23 | 0,17 | 0,17 |
+
+- Ursache ist kein Fehler: Der erste Brand-Tick kommt erst nach `burn_interval` = 1 s, die meisten Gegner sterben vorher an den Direkttreffern. Das Modell nahm 25 gleichzeitig brennende Gegner an. Brand wird bei Zündkerze/Blitzwerfer gesetzt (Herkunft `character/zuendkerze` vorhanden), tickt aber fast nie.
+- Spannung 0 streut stärker (Gegner sterben schneller), deshalb der gemeinsame Median. Die Explosion bei Kill hat nur 4 Fälle (Zündkerze) und ist unsicherer.
+- Flammenturm-Direktschaden: Modell zu hoch, Faktor 0,33–1,2, in späten Wellen meist 0,4–0,7. Dafür gibt es noch keinen eigenen Faktor; bei der Bewertung des Flammenturms beachten.
+
+Kontrollmessung mit den eingetragenen Faktoren (Restfaktor = Spiel / Modell, Median über die Fälle):
+
+| Welle | 3 | 8 | 13 | 18 |
+|---|---|---|---|---|
+| Brand, Spannung 0 / 3 | 0,3 / 1,1 | 1,1 / 1,3 | 0,75 / 0,8 | 0,7 / 0,7 |
+| Explosion bei Kill, Spannung 0 / 3 | 0,3 / 0,8 | 0,3 / 0,5 | 0,5 / 0,8 | 0,8 / 0,8 |
+
+- Im Mittel passt das Modell ab Welle 8 (Brand 0,7–1,3). Eine zweite Verfeinerung lohnt nicht, sie liegt im Rauschen; die Faktoren bleiben wie eingetragen.
+- Je Build bleibt eine große Streuung, die ein Faktor je Welle nicht abbilden kann: Wie viel Brand tickt, hängt davon ab, wie schnell der Build tötet. Turm-Builds (Flammenturm brennt, tötet aber langsam): Modell ×1,3–2,2 zu niedrig. Zündkerze/Feuerzeugwerfer: 0,4–1,2 (Explosion 0,6–1,7), also passend. Zündkerze/Blitzwerfer: 0,03–0,2 (Explosion fast 0), Modell zu hoch.
+- Für die Mechanik-Varianten heißt das: Ergebnisse für Turm- und Blitz-Builds mit dieser Unsicherheit lesen und die vielversprechendste Variante im echten Spiel nachmessen.
+
+Nächster Schritt: Brand-Mechanik prüfen (ENTWICKLUNG.md „Nächste Sitzung“, Schritt 1).

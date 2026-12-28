@@ -45,3 +45,34 @@ func test_calibration_file_covers_all_weapons() -> void:
 		return
 	for res: Resource in DataRegistry.get_all("weapons"):
 		assert_true(table.has_weapon((res as WeaponData).id), "kalibriert: " + String((res as WeaponData).id))
+
+
+func test_factor_for_interpolates_and_defaults_to_one() -> void:
+	var table: SimCalibration = _table()
+	assert_almost_eq(table.factor_for(PackedFloat32Array(), 8), 1.0, 0.001, "ohne Messung 1")
+	assert_almost_eq(table.factor_for(PackedFloat32Array([0.2, 0.6]), 8), 0.4, 0.001, "Mitte")
+	assert_almost_eq(table.factor_for(PackedFloat32Array([0.2, 0.6]), 1), 0.2, 0.001)
+	assert_almost_eq(table.factor_for(PackedFloat32Array([0.2, 0.6]), 30), 0.6, 0.001)
+	assert_almost_eq(table.factor_for(PackedFloat32Array([0.2]), 8), 1.0, 0.001, "falsche Länge: 1")
+
+
+## Brand-Kalibrierung (sim_check -- burn): der Brand-Anteil der Offensive skaliert mit dem Faktor der Welle.
+func test_burn_part_scales_with_calibration() -> void:
+	var table: SimCalibration = CharacterSim.calibration()
+	if table == null:
+		pass_test("keine Kalibrierung vorhanden")
+		return
+	GameState.start_run(82)
+	var player: Player = PLAYER_SCENE.instantiate()
+	add_child_autofree(player)
+	player.weapon_slots.add_weapon(preload("res://data/weapons/feuerzeugwerfer.tres"), 2)
+	var sim: CharacterSim = CharacterSim.new(self)
+	var old: PackedFloat32Array = table.burn
+	table.burn = PackedFloat32Array([1.0, 1.0, 1.0, 1.0])
+	var state: Dictionary = {"wave": 8, "density": 1.0, "kills": 0.0}
+	var full: float = float(sim.call("_offense", player, state, 3.0)["parts"].get("Brand", 0.0))
+	table.burn = PackedFloat32Array([0.5, 0.5, 0.5, 0.5])
+	var half: float = float(sim.call("_offense", player, state, 3.0)["parts"].get("Brand", 0.0))
+	table.burn = old
+	assert_gt(full, 0.0, "Feuerzeugwerfer erzeugt Brand")
+	assert_almost_eq(half, full * 0.5, 0.01)

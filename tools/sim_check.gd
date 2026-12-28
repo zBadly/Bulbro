@@ -326,11 +326,16 @@ func _check_burn(difficulty: DifficultyData, apply: bool) -> void:
 			print("  Herkunft im Spiel: %s" % str(result["origins"]))
 	print("")
 	var table: SimCalibration = CharacterSim.calibration()
+	if table != null:
+		table.waves = FIELD_WAVES.duplicate()
 	var burn_values: PackedFloat32Array = []
 	var kill_values: PackedFloat32Array = []
+	# Gemessen wird gegen das aktuelle Modell (mit vorhandener Kalibrierung): neue Faktoren = alte x Messung
 	for wave: int in FIELD_WAVES:
-		burn_values.append(snappedf(_median(factors.get(wave, [1.0])), 0.01))
-		kill_values.append(snappedf(_median(kill_factors.get(wave, [1.0])), 0.01))
+		var old_burn: float = table.factor_for(table.burn, wave) if table != null else 1.0
+		var old_kill: float = table.factor_for(table.burning_kill, wave) if table != null else 1.0
+		burn_values.append(snappedf(old_burn * _median(factors.get(wave, [1.0])), 0.01))
+		kill_values.append(snappedf(old_kill * _median(kill_factors.get(wave, [1.0])), 0.01))
 	print("Brand-Faktor je Welle (Median): %s, Explosion bei Kill: %s" % [str(burn_values), str(kill_values)])
 	if apply and table != null:
 		table.burn = burn_values

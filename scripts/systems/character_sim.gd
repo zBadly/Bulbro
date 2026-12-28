@@ -768,7 +768,13 @@ func _offense(player: Player, state: Dictionary, spawn_rate: float) -> Dictionar
 		var ticks: float = ticks_sum / maxf(applications, 0.001)
 		var spread: float = 1.0 + BURN_SPREAD_FACTOR * maxf(0.0, stats.get_stat(Stats.BURN_SPREAD))
 		burning_share = minf(1.0, applications * ticks * COMBAT.burn_interval * spread / alive)
-		_add(parts, "Brand", alive * burning_share * tick / COMBAT.burn_interval)
+		# Gemessen (sim_check -- burn): in echten Wellen töten Direkttreffer viele Gegner vor dem ersten Tick.
+		# Der Bosskampf (single) bleibt ungekürzt: am großen Ziel tickt Brand voll.
+		var wave_number: int = int(state.get("wave", 0))
+		var table: SimCalibration = calibration()
+		var burn_factor: float = table.factor_for(table.burn, wave_number) if table != null else 1.0
+		_add(parts, "Brand", alive * burning_share * tick / COMBAT.burn_interval * burn_factor)
+		burning_share *= table.factor_for(table.burning_kill, wave_number) if table != null else 1.0
 		single += tick / COMBAT.burn_interval * minf(1.0, attacks_per_second * ticks * COMBAT.burn_interval)
 	for entry: TriggerEntry in player.triggers:
 		var effect: ItemEffect = entry.effect

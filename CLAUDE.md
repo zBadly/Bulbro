@@ -18,6 +18,7 @@ Zum Einstieg in eine neue Sitzung zuerst den Abschnitt „Nächste Sitzung“ ga
 - Nach jeder Phase: Headless-Check ohne Fehler, GUT-Tests grün, `git commit` mit aussagekräftiger Nachricht.
 - Nach jedem Commit eines Pakets bzw. einer Phase automatisch pushen (`git push`, Remote `origin` = github.com/zBadly/Bulbro).
 - Spieltexte auf Deutsch, immer über die Übersetzungstabelle (`tr()`), nie hart codiert.
+- Mit dem Spieler immer auf Deutsch kommunizieren: Antworten, Zwischenstände, Rückfragen und Zusammenfassungen.
 
 ## Code-Stil
 
