@@ -56,9 +56,14 @@ stat = &"ranged_dmg"
 kind = 2
 value = -50.0
 
+[sub_resource type="Resource" id="Resource_dmg35"]
+script = ExtResource("5_6lndk")
+stat = &"damage_pct"
+value = -35.0
+
 [sub_resource type="Resource" id="Resource_wih35"]
 script = ExtResource("6_oqy8e")
-modifiers = Array[ExtResource("5_6lndk")]([SubResource("Resource_sxwk8")])
+modifiers = Array[ExtResource("5_6lndk")]([SubResource("Resource_sxwk8"), SubResource("Resource_dmg35")])
 
 [resource]
 script = ExtResource("7_wl084")

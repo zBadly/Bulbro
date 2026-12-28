@@ -1137,7 +1137,7 @@ HINT_KERZE_AST,"Primitiv-Set zählt doppelt (Max HP), stärker mit jedem weitere
 HINT_KERZE_BATTERIE_SCHLEUDER,Primitiv-Set zählt doppelt (Max HP): Fernkampf mit Abpraller als Ergänzung zu Ästen.,Primitive set counts double (Max HP): ranged weapon with a bounce to go with Branches.
 HINT_IRRLICHT_SEELENLATERNE,"+1 Seele pro Kill füllt das Seelenglas schneller, zielsuchend.","+1 soul per kill fills the soul jar faster, homing."
 HINT_IRRLICHT_GLUEHWUERMCHEN_STAB,"Zielsuchend wie die Laterne, aber ohne Extra-Seelen. Ätherisch-Set gibt Ausweichen.","Homing like the Lantern, but without extra souls. Ethereal set grants dodge."
-HINT_ZUENDKERZE_FEUERZEUGWERFER,"Viele schnelle Treffer lösen die 25 % Brandchance pro Treffer sehr oft aus, durchdringt alles.","Many fast hits trigger the 25% burn chance per hit very often, pierces everything."
+HINT_ZUENDKERZE_FEUERZEUGWERFER,"Jeder Flammenstoß trifft alle Gegner im Kegel, jeder Treffer hat die 25 % Brandchance des Charakters, dazu der eigene Brand der Waffe.","Every burst hits all enemies in the cone, each hit has the character's 25% burn chance, plus the weapon's own burn."
 HINT_KRONLEUCHTER_KRISTALLSTAB,"Jeder 4. Angriff zaubert, die Splitter treffen zusätzlich Gruppen.","Every 4th attack casts a spell, the shards also hit groups."
 HINT_KRONLEUCHTER_BLITZWERFER,"Schnellste der drei (0,7 s): zaubert am häufigsten.",Fastest of the three (0.7 s): casts most often.
 HINT_KRONLEUCHTER_TASCHENLAMPENSTRAHL,"Durchdringt alle Gegner in der Linie, jeder 4. Angriff zaubert.","Pierces every enemy in line, every 4th attack casts a spell."

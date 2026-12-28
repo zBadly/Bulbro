@@ -67,6 +67,7 @@ func test_character_specials_are_applied() -> void:
 	assert_eq(vampire.stats.get_stat(Stats.LIFESTEAL), 12.0)
 	var spark_plug: Player = _player("zuendkerze")
 	assert_eq(spark_plug.stats.get_stat(Stats.BURN_SPREAD), 2.0)
+	assert_eq(spark_plug.stats.get_stat(Stats.DAMAGE_PCT), -35.0, "Phase 16: Schaden -35 %, Waffen-Brand ausgenommen")
 	assert_false(spark_plug.can_use_weapon(load("res://data/weapons/heilstrahl.tres")), "keine Medizinisch-Waffen")
 	var smart: Player = _player("smartbulb")
 	assert_eq(smart.stats.get_stat(Stats.KILL_SPARK_PCT), 30.0)

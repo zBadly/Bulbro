@@ -3,6 +3,9 @@ extends RefCounted
 ## Alles, was ein Spieler-Projektil beim Abschuss braucht.
 
 var texture: Texture2D
+## Bildgröße beim Abschuss und am Ende der Reichweite (nur Optik, Trefferfläche bleibt).
+var sprite_scale_start: float = 1.0
+var sprite_scale_end: float = 1.0
 var speed: float = 0.0
 var max_range: float = 0.0
 var info: DamageInfo

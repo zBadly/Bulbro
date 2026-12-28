@@ -11,7 +11,7 @@ base_damage = 2.0
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 0.4
 })
-cooldown = 0.29
+cooldown = 0.58
 range = 200.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -21,9 +21,9 @@ price = 35
 burn_damage = 2.0
 burn_ticks = 3
 burn_scalings = Dictionary[StringName, float]({
-&"elemental_dmg": 0.3
+&"elemental_dmg": 0.5
 })
-burn_chance = 0.2
+burn_chance = 0.3
 
 [sub_resource type="Resource" id="Resource_i6mrq"]
 script = ExtResource("4_2c2fl")
@@ -31,7 +31,7 @@ base_damage = 3.0
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 0.4
 })
-cooldown = 0.27
+cooldown = 0.53
 range = 200.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -41,9 +41,9 @@ price = 70
 burn_damage = 3.0
 burn_ticks = 3
 burn_scalings = Dictionary[StringName, float]({
-&"elemental_dmg": 0.3
+&"elemental_dmg": 0.5
 })
-burn_chance = 0.2
+burn_chance = 0.3
 
 [sub_resource type="Resource" id="Resource_uxd7a"]
 script = ExtResource("4_2c2fl")
@@ -51,7 +51,7 @@ base_damage = 4.0
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 0.4
 })
-cooldown = 0.25
+cooldown = 0.49
 range = 200.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -61,9 +61,9 @@ price = 126
 burn_damage = 4.0
 burn_ticks = 3
 burn_scalings = Dictionary[StringName, float]({
-&"elemental_dmg": 0.3
+&"elemental_dmg": 0.5
 })
-burn_chance = 0.2
+burn_chance = 0.3
 
 [sub_resource type="Resource" id="Resource_tilyv"]
 script = ExtResource("4_2c2fl")
@@ -71,7 +71,7 @@ base_damage = 6.0
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 0.4
 })
-cooldown = 0.23
+cooldown = 0.45
 range = 200.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -81,9 +81,9 @@ price = 228
 burn_damage = 6.0
 burn_ticks = 3
 burn_scalings = Dictionary[StringName, float]({
-&"elemental_dmg": 0.3
+&"elemental_dmg": 0.5
 })
-burn_chance = 0.2
+burn_chance = 0.3
 
 [resource]
 script = ExtResource("2_enjyj")
@@ -96,3 +96,4 @@ texture = ExtResource("3_xvfyu")
 tiers = Array[ExtResource("4_2c2fl")]([SubResource("Resource_txnf4"), SubResource("Resource_i6mrq"), SubResource("Resource_uxd7a"), SubResource("Resource_tilyv")])
 projectile_texture = ExtResource("1_fr2yb")
 projectile_speed = 700.0
+flame_tongue = true

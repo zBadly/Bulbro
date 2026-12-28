@@ -70,9 +70,11 @@ func test_start_values_match_plan() -> void:
 	assert_eq([lantern.base_damage, lantern.cooldown, lantern.range, lantern.price], [11.0, 0.85, 350.0, 30])
 	assert_gt(lantern.homing_turn_deg, 0.0, "zielsuchend")
 	var lighter: WeaponTierStats = _weapon("feuerzeugwerfer").tiers[0]
-	assert_eq([lighter.base_damage, lighter.cooldown, lighter.range, lighter.price], [2.0, 0.29, 200.0, 35])
+	# Phase 16: Abklingzeit x2, Brandchance 30 %, Brand +50 % Strom je Tick
+	assert_eq([lighter.base_damage, lighter.cooldown, lighter.range, lighter.price], [2.0, 0.58, 200.0, 35])
 	assert_gte(lighter.piercing, TextFormat.PIERCE_ALL, "unbegrenzter Durchschlag")
-	assert_almost_eq(lighter.burn_chance, 0.2, 0.001)
+	assert_almost_eq(lighter.burn_chance, 0.3, 0.001)
+	assert_almost_eq(lighter.burn_scalings.get(Stats.ELEMENTAL_DMG, 0.0), 0.5, 0.001)
 	var staff: WeaponTierStats = _weapon("kristallstab").tiers[0]
 	assert_eq([staff.base_damage, staff.cooldown, staff.range, staff.price, staff.split_count], [12.0, 1.0, 400.0, 30, 3])
 	var needle: WeaponTierStats = _weapon("voodoo_nadel").tiers[0]
@@ -118,7 +120,7 @@ func test_lighter_burns_about_twenty_percent_of_hits() -> void:
 		if enemy.is_burning():
 			burned += 1
 	var share: float = float(burned) / BURN_SAMPLES
-	assert_between(share, 0.13, 0.27, "Brandchance pro Treffer ~20 %% (gemessen %.2f)" % share)
+	assert_between(share, 0.22, 0.38, "Brandchance pro Treffer ~30 %% (gemessen %.2f)" % share)
 
 
 func test_crystal_staff_splits_into_three_shards() -> void:

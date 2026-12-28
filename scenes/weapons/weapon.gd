@@ -5,6 +5,7 @@ extends Node2D
 
 const COMBAT: CombatConfig = preload("res://data/config/combat_config.tres")
 const HUD: HudConfig = preload("res://data/config/hud_config.tres")
+const FLAME: FlameTongueConfig = preload("res://data/config/flame_tongue_config.tres")
 const OUTLINE_SHADER: Shader = preload("res://art/shaders/outline.gdshader")
 const OUTLINE_COLOR_PARAM: StringName = &"outline_color"
 const OUTLINE_WIDTH_PARAM: StringName = &"outline_width"
@@ -30,6 +31,8 @@ var _aim_angle: float = 0.0
 var _attacking: bool = false
 var _attack_info: DamageInfo
 var _hit_ids: Dictionary[int, bool] = {}
+## Optische Flammenzunge (nur bei WeaponData.flame_tongue)
+var _flame: FlameTongue
 
 @onready var _sprite: Sprite2D = $Sprite
 @onready var _hitbox: Area2D = $Hitbox
@@ -55,6 +58,13 @@ func _apply_data() -> void:
 	_sprite.texture = data.texture
 	_sprite.rotation = deg_to_rad(data.sprite_rotation_deg)
 	_sprite.material = tier_outline_material(tier)
+	if data.flame_tongue and _flame == null:
+		_flame = FlameTongue.new()
+		_flame.z_index = -1
+		add_child(_flame)
+	elif not data.flame_tongue and _flame != null:
+		_flame.queue_free()
+		_flame = null
 
 
 ## Kontur in der Tier-Farbe, damit das Tier auch im Getümmel erkennbar ist.
@@ -96,6 +106,8 @@ func is_attacking() -> bool:
 
 func _physics_process(delta: float) -> void:
 	if player == null or data == null or player.is_dead:
+		if _flame != null:
+			_flame.set_active(false)
 		return
 	_cooldown_left -= delta
 	if _attacking:
@@ -111,9 +123,11 @@ func _physics_process(delta: float) -> void:
 			return
 	elif _target == null:
 		_aim(rest_position.angle())
+		_update_flame(false)
 		return
 	else:
 		_aim((_target.get_hit_position() - global_position).angle())
+	_update_flame(_target != null)
 	if _cooldown_left <= 0.0:
 		_cooldown_left = get_cooldown()
 		if not is_clone:
@@ -161,6 +175,14 @@ func _find_target() -> Damageable:
 			best = enemy
 			best_dist = dist
 	return best
+
+
+## Flammenzunge: sichtbar, solange ein Ziel in Reichweite ist; Form folgt Reichweite und Streuung.
+func _update_flame(active: bool) -> void:
+	if _flame == null:
+		return
+	_flame.set_shape(COMBAT.muzzle_offset, get_range(), deg_to_rad(get_tier_stats().spread_deg))
+	_flame.set_active(active)
 
 
 func _aim(angle: float) -> void:
@@ -215,6 +237,9 @@ func _fire() -> void:
 			angle += player.rng.randf_range(-spread * 0.5, spread * 0.5)
 		var spec: ProjectileSpec = ProjectileSpec.new()
 		spec.texture = data.projectile_texture
+		if data.flame_tongue:
+			spec.sprite_scale_start = FLAME.projectile_scale_start
+			spec.sprite_scale_end = FLAME.projectile_scale_end
 		spec.speed = data.projectile_speed
 		spec.max_range = get_range()
 		spec.info = _roll_damage()

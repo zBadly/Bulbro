@@ -501,3 +501,12 @@ Neuer Vorschlag 3 und 4 (Simulator, 150 Runs, wartet auf OK):
 - 3 neu: Feuerzeugwerfer Abklingzeit 0,29/0,27/0,25/0,23 -> 0,58/0,54/0,50/0,46 s, Brandchance 20 -> 30 %, Brand +0,3 -> +0,5 Strom.
 - 4 neu: Zündkerze Schaden -35 % (kleinster Malus im Ziel; -30 %: 80 / 52 / 25, -35 %: 78 / 47 / 23 im Schnitt der Paare).
 - Alle Brand-Quellen mit dem Vorschlag (vorher -> nachher, S0 / S3 / S5, Brand / Explosion S3): Zündkerze 93 / 79 / 57, 15 / 12 % -> 81 / 42 / 21, 20 / 13 %; Zündkerze+Feuerzeugwerfer 94 / 83 / 63 -> 74 / 43 / 20 (Brand 27 %, Explosion 17 %); Zündkerze+Blitzwerfer 91 / 75 / 46 -> 82 / 51 / 26; Standardbirne+Feuerzeugwerfer 93 / 85 / 57 -> 85 / 45 / 18 (Brand 5 -> 8 %); Zündspule mit Zündkerze 94 / 83 / 65 -> 75 / 49 / 25, mit Standardbirne 94 / 87 / 59 -> 89 / 53 / 24; Lötkolben, Flammenturm, Kronleuchter kaum verändert (nur über den Feuerzeugwerfer im Waffenpool).
+
+Entscheidung des Spielers (28.12.): 3 und 4 umgesetzt (Feuerzeugwerfer Abklingzeit x2 = 0,58 / 0,53 / 0,49 / 0,45 s, Brand-Chance 30 %, Brand +0,5 x Strom; Zündkerze Schaden -35 % als eigener Modifikator, gilt nicht für den Brand der Waffen). Nachmessung im Spiel (Spannung 3): Zündkerze/Feuerzeugwerfer Welle 13 Brand 29 %, Explosion 17 %; Welle 18 Brand 23 %, Explosion 17 %; Modellfaktor etwa 0,8–1,2. Standardbirne/Feuerzeugwerfer Brand 12–13 %. Blitzwerfer: Modell überschätzt den Brand (etwa 0,3).
+
+### Flammenzunge des Feuerzeugwerfers (28.12.2026)
+
+Nur Optik, keine Wertänderung. `WeaponData.flame_tongue` schaltet für die Waffe eine `FlameTongue` (`scenes/weapons/flame_tongue.gd`, Werte in `data/config/flame_tongue_config.tres`) ein: zwei Kegel (außen und Kern) in Richtung des aktuellen Ziels, Länge = tatsächliche Reichweite (`get_range()`, mit Stats), Breite = Streuung (30°), additiv und unbeleuchtet (die Arena ist abgedunkelt). Sichtbar, solange ein Ziel in Reichweite ist, Einblenden 0,08 s, Ausblenden 0,15 s, leichtes Flackern. „Effekte reduzieren“: Deckkraft x0,45, kein Flackern. Die Flammen-Projektile wachsen beim Flug von x1,25 auf x1,8 (nur Grafik, Trefferzone unverändert).
+
+- Frames mit Ziel in Reichweite ohne sichtbare Flamme (Welle 3): 1 Waffe 52 % -> 0 %, 3 Waffen 9 % -> 0 %, 3 Waffen mit „Effekte reduzieren“ 0 %.
+- Performance: 6 Feuerzeugwerfer plus Spiegelbild (12 Zungen), 100 Gegner, je 3 Läufe abwechselnd: mit Zunge etwa 119 FPS, ohne etwa 131 FPS (Streuung ±30 %, alle Läufe über 100 FPS).

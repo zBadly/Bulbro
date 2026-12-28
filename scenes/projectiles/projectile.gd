@@ -29,6 +29,7 @@ func launch(start: Vector2, angle: float, spec: ProjectileSpec) -> void:
 	global_position = start
 	_set_direction(Vector2.from_angle(angle))
 	_sprite.texture = spec.texture
+	_sprite.scale = Vector2.ONE * spec.sprite_scale_start
 	_travel_left = spec.max_range
 	_piercing_left = spec.piercing
 	_bounces_left = spec.bounces
@@ -46,6 +47,9 @@ func _physics_process(delta: float) -> void:
 	var step: float = _spec.speed * delta
 	global_position += _direction * step
 	_travel_left -= step
+	if _spec.sprite_scale_end != _spec.sprite_scale_start:
+		var progress: float = 1.0 - clampf(_travel_left / maxf(_spec.max_range, 0.001), 0.0, 1.0)
+		_sprite.scale = Vector2.ONE * lerpf(_spec.sprite_scale_start, _spec.sprite_scale_end, progress)
 	if _travel_left <= 0.0:
 		_finish()
 

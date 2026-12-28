@@ -161,3 +161,21 @@ func test_weapon_burn_scales_with_stats() -> void:
 	assert_gt(tier.burn_tick(_player.stats), tier.burn_damage, "Feuerzeugwerfer-Brand wächst mit Strom")
 	var lines: String = " ".join(TextFormat.weapon_special_lines(load("res://data/weapons/feuerzeugwerfer.tres"), 1))
 	assert_string_contains(lines, "30 %", "Tooltip nennt die Brand-Skalierung")
+
+
+## Flammenzunge (rein optisch): nur beim Feuerzeugwerfer, Form = Reichweite und Streuung, Treffer unverändert.
+func test_flame_tongue_matches_range_and_spread() -> void:
+	var lighter: WeaponData = load("res://data/weapons/feuerzeugwerfer.tres")
+	assert_true(lighter.flame_tongue)
+	assert_false((load("res://data/weapons/funkenpistole.tres") as WeaponData).flame_tongue)
+	var weapon: Weapon = _player.weapon_slots.add_weapon(lighter, 1)
+	var flame: FlameTongue = weapon.get("_flame")
+	assert_not_null(flame, "Feuerzeugwerfer hat eine Flammenzunge")
+	weapon.call("_update_flame", true)
+	assert_almost_eq(float(flame.get("_length")) + float(flame.get("_start")), weapon.get_range(), 0.01, "so lang wie die Reichweite")
+	assert_almost_eq(float(flame.get("_spread")), deg_to_rad(weapon.get_tier_stats().spread_deg), 0.001, "so breit wie die Streuung")
+	flame.call("_process", 1.0)
+	assert_true(flame.is_shown(), "eingeblendet mit Ziel")
+	weapon.call("_update_flame", false)
+	flame.call("_process", 1.0)
+	assert_false(flame.is_shown(), "ausgeblendet ohne Ziel")
