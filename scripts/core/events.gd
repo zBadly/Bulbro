@@ -32,6 +32,9 @@ signal enemy_killed(data: EnemyData, position: Vector2, info: DamageInfo)
 ## Ein Gegner hat Schaden genommen (`amount` ohne Overkill); `origin` siehe DamageSource.
 @warning_ignore("unused_signal")
 signal enemy_damaged(origin: StringName, amount: int)
+## Zusätzlich zu enemy_damaged, wenn der Schaden ein Brand-Tick war (Messung im Simulator-Abgleich, Statistik).
+@warning_ignore("unused_signal")
+signal enemy_burn_damaged(origin: StringName, amount: int)
 @warning_ignore("unused_signal")
 signal sparks_changed(sparks: int, bag: int)
 @warning_ignore("unused_signal")

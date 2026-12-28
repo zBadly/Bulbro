@@ -438,3 +438,15 @@ Vom Spieler freigegeben und umgesetzt (Commit „Balancing: Schwierigkeitskurve 
 - Stroboskop 6 s / 1,5 s, Halogenstrahler +50 / +10 / −5 %, Lichterkette −4 % je Waffe. Glasfaser, Werkstattkoffer, Zündspule und Discosplitter ohne Nachteil, Geisterkerze 35 % ohne Rüstungsmalus, Prismenlinse −5 %, Blitzableiter 100 %.
 - Texte: Synergie-Hinweise Lichterkette und Halogenstrahler, Beschreibungen Spannung 1–5 (HP und Schaden getrennt), GDD Abschnitte 2, 9, 10, 11. Tests auf die neuen Werte angepasst.
 - Gegenprobe ohne Overrides (`balance_sim -- <S> --characters --runs 100`): Schnitt 79 / 46 / 24 % auf S0 / S3 / S5.
+
+### Brand-Messung (begonnen 28.12.2026, unterbrochen)
+
+Neu: `tools/sim_check.tscn -- burn [spannung=N] [--apply]` misst mit echtem Charakter und Simulator-Build in den Wellen 3/8/13/18 den Schaden je Quelle (Direkttreffer der Waffe, Brand, Bei Kill, Turm) und vergleicht mit den Modell-Anteilen von `CharacterSim._offense`. Fälle: Standardbirne/Feuerzeugwerfer, Zündkerze/Feuerzeugwerfer, Zündkerze/Blitzwerfer, Standardbirne/Funkenpistole + 3 Flammentürme, Taschenlampe/Taschenlampenstrahl + 3 Flammentürme. Dafür neues Signal `Events.enemy_burn_damaged` (Brand-Ticks zusätzlich zu `enemy_damaged`). `SimCalibration` hat die Felder `burn` und `burning_kill` (Faktor je Welle, `factor_for`); der Simulator nutzt sie **noch nicht**.
+
+Erster Lauf (Spannung 0, Türme noch nicht gebaut, absolute DPS):
+- Brand im Spiel 1–8 % des Schadens, im Modell 13–38 %. Direkte Treffer töten meist vor dem ersten Tick. Zündkerze/Blitzwerfer: Brand praktisch 0.
+- Explosion der Zündkerze (Bei Kill) im Spiel 7–8 % des Schadens, im Modell 20–24 %.
+- In lockeren Wellen macht ein Build nur so viel Schaden, wie Gegner-HP da ist (Modell-Waffenschaden bis 2x über dem Spiel). Deshalb rechnen die Faktoren jetzt über den Anteil am Gesamtschaden (`_share_factor`).
+- Fix danach: Turm-Items müssen auch in `GameState.items` (`GameState.add_item`), sonst baut der `TowerBuilder` nichts.
+
+Nächste Schritte: `burn` auf Spannung 0 und 3 laufen lassen (je etwa 10 Minuten, nacheinander), Faktoren prüfen (gleich über Fälle und Wellen?), mit `--apply` speichern, in `CharacterSim._offense` Brand-Anteil und `only_burning`-Effekte mit `factor_for` skalieren, Test ergänzen. Dann Zündkerze, Flammenturm, Zündspule neu bewerten (STOPP), Vorschläge Taschenlampe/Vampirbirne (STOPP), danach UI-Paket.

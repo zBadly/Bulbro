@@ -13,6 +13,10 @@ extends Resource
 ## "square" läuft stur im Quadrat (pessimistisch), "evasive" weicht Gruppen und Projektilen aus (optimistisch).
 ## "human" ist aus den Runs des Spielers zwischen beiden eingeordnet (Phase 16, 28.12.2026) und der Standard des Simulators.
 @export var defense: Dictionary[StringName, PackedFloat32Array] = {}
+## Brand (tools/sim_check.tscn -- burn --apply): echter Brandschaden / Modell-Brandschaden je Welle in `waves`.
+@export var burn: PackedFloat32Array = []
+## Effekte bei Tod eines brennenden Gegners (Zündkerze-Explosion): echt / Modell je Welle in `waves`.
+@export var burning_kill: PackedFloat32Array = []
 
 
 func has_defense(bot: StringName) -> bool:
@@ -26,6 +30,19 @@ func has_weapon(weapon_id: StringName) -> bool:
 ## Linear zwischen den gemessenen Wellen, außerhalb der erste bzw. letzte Wert.
 func targets_for(weapon_id: StringName, wave: int) -> float:
 	var values: PackedFloat32Array = targets[weapon_id]
+	if wave <= waves[0]:
+		return values[0]
+	for i: int in range(1, waves.size()):
+		if wave <= waves[i]:
+			var share: float = float(wave - waves[i - 1]) / float(waves[i] - waves[i - 1])
+			return lerpf(values[i - 1], values[i], share)
+	return values[values.size() - 1]
+
+
+## Faktor je Welle aus einer Liste parallel zu `waves`, linear dazwischen; ohne Messung 1.
+func factor_for(values: PackedFloat32Array, wave: int) -> float:
+	if values.size() != waves.size() or waves.is_empty() or wave <= 0:
+		return 1.0
 	if wave <= waves[0]:
 		return values[0]
 	for i: int in range(1, waves.size()):

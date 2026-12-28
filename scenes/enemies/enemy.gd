@@ -188,6 +188,8 @@ func take_damage(info: DamageInfo) -> void:
 	# Gezählt wird nur der Schaden, den der Gegner wirklich verliert (kein Overkill).
 	var dealt: int = mini(amount, ceili(hp))
 	_last_hit = info
+	if info.is_burn:
+		Events.enemy_burn_damaged.emit(info.origin, dealt)
 	if info.bonus_origin.is_empty():
 		Events.enemy_damaged.emit(info.origin, dealt)
 	else:

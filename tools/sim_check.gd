@@ -70,6 +70,12 @@ func _ready() -> void:
 		print("SIM CHECK DONE")
 		get_tree().quit()
 		return
+	if "burn" in args:
+		await get_tree().process_frame
+		await _check_burn(load(DIFFICULTY_PATH % level), "--apply" in args)
+		print("SIM CHECK DONE")
+		get_tree().quit()
+		return
 	if "field" in args:
 		await get_tree().process_frame
 		await _check_field(load(DIFFICULTY_PATH % level))
@@ -275,6 +281,157 @@ func _circle(seconds: float) -> void:
 			direction = (direction + 1) % DIRECTIONS.size()
 			Input.action_press(DIRECTIONS[direction])
 	Input.action_release(DIRECTIONS[direction])
+
+
+# --- Brand ---
+
+## Brand-Messung: echter Charakter mit Simulator-Build in echten Wellen; Schaden je Quelle gegen die Modell-Anteile.
+## [Charakter, Startwaffe, Flammentürme]
+const BURN_CASES: Array[Array] = [
+	["standardbirne", "feuerzeugwerfer", 0], ["zuendkerze", "feuerzeugwerfer", 0], ["zuendkerze", "blitzwerfer", 0],
+	["standardbirne", "funkenpistole", 3], ["taschenlampe", "taschenlampenstrahl", 3]]
+const BURN_TOWER_ITEM: String = "res://data/items/flammenturm.tres"
+const BURN_PARTS: Array[String] = ["Waffen", "Brand", "Bei Kill", "Turm-Items"]
+
+var _burn_by_part: Dictionary[String, float] = {}
+var _burn_origins: Dictionary[StringName, float] = {}
+
+
+func _check_burn(difficulty: DifficultyData, apply: bool) -> void:
+	print("\nBrand: Schaden pro Sekunde je Quelle in echten Wellen (Simulator-Build, %s, Spieler im Quadrat)" % tr(difficulty.name_key))
+	print("| Charakter | Startwaffe | Türme | Welle | Waffen Modell / Spiel | Brand Modell / Spiel | Bei Kill Modell / Spiel | Turm Modell / Spiel | Faktor Brand / Kill / Turm |")
+	print("|---|---|---|---|---|---|---|---|---|")
+	var factors: Dictionary[int, Array] = {}
+	var kill_factors: Dictionary[int, Array] = {}
+	for case: Array in BURN_CASES:
+		for wave: int in FIELD_WAVES:
+			var result: Dictionary = await _measure_burn(load("res://data/characters/%s.tres" % case[0]),
+				load("res://data/weapons/%s.tres" % case[1]), int(case[2]), wave, difficulty)
+			var model: Dictionary = result["model"]
+			var real: Dictionary = result["real"]
+			var factor: float = _share_factor(model, real, "Brand")
+			if float(model.get("Brand", 0.0)) > 0.5:
+				var list: Array = factors.get(wave, [])
+				list.append(factor)
+				factors[wave] = list
+			if float(model.get("Bei Kill", 0.0)) > 0.5:
+				var kill_list: Array = kill_factors.get(wave, [])
+				kill_list.append(_share_factor(model, real, "Bei Kill"))
+				kill_factors[wave] = kill_list
+			var cells: PackedStringArray = []
+			for part: String in BURN_PARTS:
+				cells.append("%.0f / %.0f" % [float(model.get(part, 0.0)), float(real.get(part, 0.0))])
+			print("| %s | %s | %d | %d | %s | %.2f / %.2f / %.2f |" % [case[0], case[1], case[2], wave, " | ".join(cells), factor,
+				_share_factor(model, real, "Bei Kill"), _share_factor(model, real, "Turm-Items")])
+			print("  Herkunft im Spiel: %s" % str(result["origins"]))
+	print("")
+	var table: SimCalibration = CharacterSim.calibration()
+	var burn_values: PackedFloat32Array = []
+	var kill_values: PackedFloat32Array = []
+	for wave: int in FIELD_WAVES:
+		burn_values.append(snappedf(_median(factors.get(wave, [1.0])), 0.01))
+		kill_values.append(snappedf(_median(kill_factors.get(wave, [1.0])), 0.01))
+	print("Brand-Faktor je Welle (Median): %s, Explosion bei Kill: %s" % [str(burn_values), str(kill_values)])
+	if apply and table != null:
+		table.burn = burn_values
+		table.burning_kill = kill_values
+		print("Kalibrierung gespeichert: %s (%s)" % [CharacterSim.CALIBRATION_PATH, error_string(ResourceSaver.save(table, CharacterSim.CALIBRATION_PATH))])
+
+
+## Faktor auf einen Modell-Anteil, mit dem sein Anteil am Gesamtschaden dem echten Anteil entspricht.
+## Über Anteile statt absolute DPS, weil ein Build in lockeren Wellen nur so viel Schaden machen kann, wie Gegner-HP da ist.
+func _share_factor(model: Dictionary, real: Dictionary, part: String) -> float:
+	var model_total: float = 0.0
+	for key: String in model:
+		model_total += float(model[key])
+	var real_total: float = 0.0
+	for key: String in real:
+		real_total += float(real[key])
+	var model_part: float = float(model.get(part, 0.0))
+	if model_part <= 0.0 or real_total <= 0.0:
+		return 1.0
+	var share: float = clampf(float(real.get(part, 0.0)) / real_total, 0.0, 0.95)
+	return share * (model_total - model_part) / (1.0 - share) / model_part
+
+
+func _median(values: Array) -> float:
+	var sorted: Array = values.duplicate()
+	sorted.sort()
+	if sorted.is_empty():
+		return 1.0
+	if sorted.size() % 2 == 1:
+		return float(sorted[sorted.size() / 2])
+	return (float(sorted[sorted.size() / 2 - 1]) + float(sorted[sorted.size() / 2])) / 2.0
+
+
+func _measure_burn(character: CharacterData, weapon_data: WeaponData, towers: int, wave: int, difficulty: DifficultyData) -> Dictionary:
+	if is_instance_valid(arena):
+		arena.get_parent().queue_free()
+		await _frames(3)
+	GameState.set_run_setup(character, null, difficulty)
+	var main: Node = load(MAIN_SCENE).instantiate()
+	get_tree().root.add_child(main)
+	arena = main.get_node("Arena")
+	player = arena.get("player")
+	await _frames(5)
+	GameState.admin.used = true
+	GameState.admin.infinite_hp = true
+	var sim: CharacterSim = CharacterSim.new(self)
+	var state: Dictionary = {"xp": 0.0, "level": 0, "weapon_ids": [weapon_data], "focus": {}, "kills": 0.0}
+	for number: int in range(2, wave + 1):
+		sim.call("_grow", player, number, weapon_data, 1.0, state)
+	var empty: Array[WeaponData] = []
+	sim.call("_update_weapons", player, wave, weapon_data, empty, GameState.rng, state)
+	var tower_item: ItemData = load(BURN_TOWER_ITEM)
+	var tower_list: Array = []
+	for i in towers:
+		GameState.add_item(tower_item)
+		player.apply_item(tower_item)
+		for effect: ItemEffect in tower_item.effects:
+			if effect is TowerItemEffect:
+				tower_list.append((effect as TowerItemEffect).structure)
+	state["towers"] = tower_list
+	# Modell: dieselben Anteile wie CharacterSim._wave_core für diese Welle
+	var wave_data: WaveData = DataRegistry.get_all("waves").filter(func(w: Resource) -> bool: return (w as WaveData).wave_number == wave)[0]
+	var load_info: Dictionary = BalanceModel.wave_load(wave_data, difficulty)
+	var density: float = maxf(0.0, 1.0 + player.stats.get_stat(Stats.ENEMIES_PCT) / CombatMath.PERCENT)
+	state["wave"] = wave
+	state["density"] = density
+	state["kills"] = float(load_info["count"]) * density * 0.5
+	var offense: Dictionary = sim.call("_offense", player, state, float(load_info["count"]) * density / wave_data.duration)
+	var model: Dictionary = offense["parts"]
+	SimCheck.set_speed(SPEED)
+	arena.wave_manager.admin_jump_to_wave(wave)
+	await _frames(2)
+	if towers > 0:
+		arena.towers.build_wave()
+	_burn_by_part.clear()
+	_burn_origins.clear()
+	var weapon_origin: StringName = DamageSource.weapon(weapon_data.id)
+	var on_damage: Callable = func(from: StringName, amount: int) -> void:
+		_burn_origins[from] = _burn_origins.get(from, 0.0) + amount
+		var part: String = "Waffen" if from == weapon_origin else ("Turm-Items" if String(from).begins_with(DamageSource.STRUCTURE) else "Bei Kill")
+		_burn_by_part[part] = _burn_by_part.get(part, 0.0) + amount
+	var on_burn: Callable = func(from: StringName, amount: int) -> void:
+		# Brand-Ticks zählen zum Brand statt zu ihrer Quelle (Waffe, Charakter-Effekt oder Turm)
+		var part: String = "Waffen" if from == weapon_origin else ("Turm-Items" if String(from).begins_with(DamageSource.STRUCTURE) else "Bei Kill")
+		_burn_by_part[part] = _burn_by_part.get(part, 0.0) - amount
+		_burn_by_part["Brand"] = _burn_by_part.get("Brand", 0.0) + amount
+	var measure: float = minf(FIELD_MEASURE, wave_data.duration - FIELD_WARMUP - 1.0)
+	await _circle(FIELD_WARMUP)
+	Events.enemy_damaged.connect(on_damage)
+	Events.enemy_burn_damaged.connect(on_burn)
+	await _circle(measure)
+	Events.enemy_burn_damaged.disconnect(on_burn)
+	Events.enemy_damaged.disconnect(on_damage)
+	SimCheck.set_speed(1.0)
+	var real: Dictionary = {}
+	for part: String in _burn_by_part:
+		real[part] = _burn_by_part[part] / measure
+	var origins: Dictionary = {}
+	for from: StringName in _burn_origins:
+		origins[String(from)] = roundi(_burn_origins[from] / measure)
+	return {"model": model, "real": real, "origins": origins}
 
 
 # --- Verteidigung ---
