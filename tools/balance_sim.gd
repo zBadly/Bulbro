@@ -20,7 +20,7 @@ extends Node
 ##   ... -- --start-weapons [--runs 150]          -> Siegquote je Charakter und Startwaffe auf Spannung 0 und 3, Fallen
 ##                                                    (mehr als 15 Punkte unter der besten Startwaffe); ändert nichts
 ##   ... -- 0 --try kerze max_hp:4 armor:2       -> Buff-Varianten (stat:delta[:f|p|g]) auf Spannung 0 und 3 testen
-##   ... -- --burn-variants [--runs 100]          -> Brand-Mechanik (BurnRules-Varianten) gegen alle Brand-Quellen:
+##   ... -- --burn-variants [--runs 100] [--current] -> Brand-Mechanik (BurnRules-Varianten) gegen alle Brand-Quellen:
 ##                                                    Siegquote S0/S3/S5, Brand- und Explosionsanteil (ändert nichts)
 ##   ... -- 0 --trace <charakter-id>               -> ein Run Welle für Welle (Schaden, Treffer, Heilung, HP)
 ##   ... -- 0 --endless [--runs 100] [hp_growth=0.12 ...] -> erreichte Endlos-Welle je Charakter (Median = Ø Build,
@@ -102,10 +102,12 @@ const ENDLESS_FLAG: String = "--endless"
 ## Brand-Mechanik (Phase 16): Varianten aus BurnRules gegen alle Brand-Quellen, Siegquote und Brand-Anteil je Spannung.
 const BURN_VARIANTS_FLAG: String = "--burn-variants"
 const BURN_RUNS: int = 100
+## Nur die Mechanik aus combat_config.tres (keine Varianten), z. B. für Vorschläge mit --set
+const BURN_CURRENT_FLAG: String = "--current"
 const BURN_LEVELS: Array[int] = [0, 3, 5]
 ## Name -> CombatConfig-Werte (leer = heutige Mechanik)
 const BURN_VARIANTS: Dictionary[String, Dictionary] = {
-	"heute": {},
+	"Daten": {},
 	"a Tick sofort": {"burn_first_tick_immediate": true},
 	"b 0,5 s": {"burn_tick_split": 2},
 	"c Springen": {"burn_jump_on_death": true},
@@ -174,7 +176,7 @@ func _ready() -> void:
 		rng.seed = SEED
 		print(sim.simulate_run(character, difficulty, rng, {"trace": true, "endless": ENDLESS_FLAG in args}))
 	elif BURN_VARIANTS_FLAG in args:
-		await _burn_variants(runs if runs_index >= 0 else BURN_RUNS)
+		await _burn_variants(runs if runs_index >= 0 else BURN_RUNS, BURN_CURRENT_FLAG in args)
 	elif PAIRS_FLAG in args:
 		await _pairs(args.slice(args.find(PAIRS_FLAG) + 1), runs if runs_index >= 0 else PAIR_RUNS)
 	elif ENDLESS_FLAG in args:
@@ -451,7 +453,7 @@ func _pairs(specs: PackedStringArray, runs: int) -> void:
 
 
 ## Je Fall und Variante: Siegquote je Spannung, Anteil Brand und Explosion bei Kill am Schaden (Spannung 3).
-func _burn_variants(runs: int) -> void:
+func _burn_variants(runs: int, current_only: bool = false) -> void:
 	var started: int = Time.get_ticks_msec()
 	var sim: CharacterSim = CharacterSim.new(self)
 	print("BULBRO Brand-Mechanik – %d Runs je Fall, Spannung %s; Anteile am Schaden auf Spannung 3" % [
@@ -469,6 +471,8 @@ func _burn_variants(runs: int) -> void:
 				bought.append([load(case[3][0]), wave])
 			options["items"] = bought
 		for name: String in BURN_VARIANTS:
+			if current_only and not BURN_VARIANTS[name].is_empty():
+				continue
 			BurnRules.use_variant(BURN_VARIANTS[name])
 			var wins: PackedStringArray = []
 			var shares: Dictionary = {}
