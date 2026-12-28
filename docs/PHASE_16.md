@@ -26,7 +26,8 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 27.12.2026 | 4a | Verteidigung mit zwei Bots gemessen, Historie abgeglichen, Balancing-Tabelle vorgelegt und freigegeben |
 | 27.12.2026 | 4a | Balancing umgesetzt; warte auf die 4 Runs des Spielers |
 | 28.12.2026 | 4a | Runs ausgewertet, Verteidigung „Mensch“ eingeordnet, Simulator-Sonderwellen korrigiert, Vorschläge #2 und offene Punkte vorgelegt |
-| 28.12.2026 | 3 | Stilstudie (4 Varianten), Werkzeugwahl (Python-Stilfilter), Prototyp Vorher/Nachher; wartet auf OK |
+| 28.12.2026 | 3 | Stilstudie (4 Varianten), Werkzeugwahl (Python-Stilfilter), Prototyp Vorher/Nachher; vom Spieler verworfen |
+| 28.12.2026 | 3 | Neuer Ansatz: Figuren-Generator, 8 Prototyp-Figuren, Szenen Welle 8 und Boss; hellere Randdunkelheit und größere Gegnerprojektile übernommen; wartet auf OK |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -617,7 +618,9 @@ b) Shop: Kopfzeile im Stat-Panel mit Porträt und Name des eigenen Charakters; T
 Tests: `tests/unit/test_ui_icons.gd` (Bildquelle, Silhouette, jede Resource hat ein Bild, Statistik-Tabellen, Run-Historie, Tooltip-Inhalt inkl. Seelenglas, Kopfzeile fokussierbar).
 
 
-## Stufe 3: Grafik (28.12.2026, wartet auf OK)
+## Stufe 3: Grafik (28.12.2026)
+
+### Erster Versuch: Stilfilter (verworfen)
 
 ### Stilstudie
 
@@ -653,4 +656,36 @@ Vier Varianten, automatisch aus den vorhandenen Dateien erzeugt (Board `docs/art
 2. Gruppen: Spieler/Charaktere/Porträts → Gegner/Elites/Bosse → Waffen/Projektile/Effekte → Items/Pickups/Begleiter/Türme → UI- und Stat-Icons (`tools/make_stat_icons.py` im neuen Stil) → Boden. Je Gruppe Screenshot-Abgleich und Nachzeichnen der Motive, bei denen der Filter nicht trägt (z. B. Kolbengolem, sehr dünne Waffen).
 3. `darkness_color` 0,80 und Projektilgröße in die Daten (`arena_config.tres`, Gegner-`.tres`), ART_STYLE.md um Linienhierarchie und Rand-Regel ergänzen.
 
-**STOPP:** Stilstudie, Werkzeugwahl und Prototyp dem Spieler gezeigt; Umsetzung (4c) erst nach OK und Wahl der Variante.
+Entscheidung des Spielers: zu nah am alten Look, Gegner kaum verändert, fast alle Gegner sind ein Kreis mit Augen. Behalten werden nur die hellere Randdunkelheit und die größeren Gegnerprojektile; die Figuren werden neu gestaltet.
+
+### Zweiter Ansatz: Figuren neu gestalten (wartet auf OK)
+
+**Werkzeug:** Python-Generator `tools/make_figures.py` mit Baukasten `tools/figure_kit.py` (nur Standardbibliothek), Ausgabe SVG. Begründung: SVGs bleiben in jeder Größe scharf (Spiel 1x, Lexikon, Porträts, Shop), passen in die bestehende Pipeline (Godot importiert SVG, `make_portraits.py` arbeitet darauf), sind per Skript reproduzierbar und brauchen keine Installation. Blender mit Toon-Shading verworfen: 3D-Look passt nicht zum flachen Cartoon-Stil, in 48–64 px werden gerenderte Details matschig, und jede Figur bräuchte ein 3D-Modell. Inkscape nicht nötig (keine Pfad-Booleans, Schattierung über clipPath).
+
+Der Baukasten liefert:
+- unregelmäßige Silhouetten (`blob` mit gezielten Ausbeulungen) und spitz zulaufende Pinselformen (`limb`/`stroke`) für Hörner, Tentakel, Beine, Fühler, Risse und Brauen,
+- Kontur in zwei Stufen: Tusche-Silhouette aller Außenformen (4,2 px, leicht verzittert und nach unten rechts versetzt, dadurch außen dick und auf der Schattenseite dicker), Innenlinien 1,1–1,4 px,
+- Schattierung je Form: Grundfarbe, Schattenseite (Halbmond unten rechts), Glanzlicht oben links, dazu ein weicher Bodenschatten (Ellipse mit Verlauf),
+- Bausteine für Augen (Iris, Schlitzpupille, schiefe/böse Lider mit Braue, Augenringe, Glühen) und Mäuler (Zähne oben/unten, Fangzähne, Zunge),
+- jedes Teil als eigene Gruppe (`body`, `eyes`, `mouth`, `arms`, `tentacles`, `wings` ...); mit `--parts` zusätzlich je Teil eine deckungsgleiche SVG (`art/proto/figures/parts/`), damit juice.gd später einzelne Teile animieren kann (Blinzeln, Wackeln).
+
+**Prototyp (8 Figuren, `art/proto/figures/`, im Spiel noch nicht aktiv):**
+
+| Figur | Silhouette und Details | Rollenfarbe in der Figur |
+|---|---|---|
+| Bulbro (Standardbirne) | Glaskolben mit sichtbarem Glühfaden und Haltedrähten, Glasreflexe (Streifen, Fenster, Punkt), Gewindesockel mit Rillen und Kontaktspitze, rotes Halstuch | warmes Gelb, Glühen |
+| Schattenling | tropfender Kobold-Blob, zwei schiefe Hörner (eins geknickt), Krallenärmchen, Ruß-Flecken, Riss, irres Glubschauge + böses Auge, Zahngrinsen mit Zunge | Nahkampf: keine |
+| Rammkäfer | breiter Panzer mit Mittelnaht, Nieten und Kratzern, sechs Beine, Kneifzangen, kleiner Kopf mit bösen roten Augen | türkises, angeknackstes Horn und Panzerstreifen |
+| Rußspucker | dickbäuchiger Ofen mit Schornstein und Rauchwölkchen, aufgenietete Blechplatte, Ruß, müde-böse Augen mit Augenringen | glühendes Rundmaul, Glutrisse, orange Iris |
+| Flackerer | schmaler schwebender Geist mit vier Tentakeln, Verbände mit Stichen, drei Augen | grüne Dochtflamme, grünes Pflaster-Kreuz, Heilfunke in der Hand |
+| Motte | vier Flügel mit Augenflecken, Adern und Rissen, Pelzbrust, gestreifter Hinterleib, Federfühler, Facettenaugen, Fangzähnchen | Lavendel |
+| Kolbengolem (Elite) | buckliger Steinkörper, Kolbenarme mit Bändern und Steinfäusten, Schulterpanzer mit Nieten, Glassplitter auf der anderen Schulter, Kabel, Bauchplatte, Helm mit Zacke, Hauer | goldene Glutrisse und Augen ohne Pupille |
+| Der Dimmer (Boss) | geriffelter Drehregler-Rand, Skala mit hellerwerdenden Strichen, Zeigerhorn, zwei Hörner, fünf Augen, Zahnmaul mit Zunge, fünf Saugnapf-Tentakel, zwei Klauenarme, Risse | gelbes Zeigerhorn und Augen, violette Risse |
+
+Spielgröße: alle Figuren in 1x geprüft (Übersicht Spalten 1–2 und Spielszene). Normale Gegner werden 15 % größer gezeichnet (`ENEMY_SCALE`), die Hitboxen (`collision_radius`) bleiben unverändert; Elite und Boss behalten ihre Größe.
+
+**Bilder:** `docs/art_study/figuren_vorher_nachher.png` (je Figur: alt 1x, neu 1x, alt groß, neu groß), Spielszene Welle 8 mit vielen Gegnern in echter Größe `welle8_vorher.png` / `welle8_nachher.png`, Bosskampf `boss_vorher.png` / `boss_nachher.png` (Texturen für die Aufnahme zur Laufzeit getauscht).
+
+**Übernommen aus dem ersten Versuch (freigegeben):** `darkness_color` 0,64 → 0,80 (`arena_config.tres`), Gegnerprojektil 28 → 38 px (`art/fx/enemy_projectile.svg`, Hitbox unverändert 9 px).
+
+**STOPP:** Prototyp dem Spieler gezeigt. Nach OK: restliche Figuren (Gegner, Elites, Bosse, Charaktere, Porträts), dann Waffen, Items und UI in Gruppen; dabei Figuren aus `art/proto` an ihre Plätze übernehmen und `tools/art_style.py` entfernen.

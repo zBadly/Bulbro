@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="244" viewBox="0 0 240 244">
+<!-- Erzeugt von tools/make_figures.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="dimmer-g1"><stop offset="0" stop-color="#9B59B6" stop-opacity="0.5"/><stop offset="1" stop-color="#9B59B6" stop-opacity="0"/></radialGradient></defs>
+<g id="ink"></g>
+<g id="aura"><ellipse cx="120" cy="122" rx="118" ry="116" fill="url(#dimmer-g1)"/></g>
+</svg>

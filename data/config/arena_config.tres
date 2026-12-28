@@ -9,6 +9,6 @@ border_width = 10.0
 border_color = Color(0.36078432, 0.3882353, 0.47058824, 1)
 camera_smoothing_speed = 6.0
 camera_margin = 150.0
-darkness_color = Color(0.6392157, 0.6392157, 0.7490196, 1)
+darkness_color = Color(0.8, 0.8, 0.88, 1)
 outside_margin = 1400.0
 outside_tint = Color(0.45, 0.45, 0.52, 1)

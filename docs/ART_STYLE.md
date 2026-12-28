@@ -124,7 +124,7 @@ Alle Gegner bleiben im Violett/Indigo-Grundton, damit sie sich klar vom warmen S
 | Beute/Fliehen | Gold `#FFD43B` (trägt Funken) | Funkendieb |
 | Wird schneller | Magenta `#E056A0`, Streifen | Hetzer |
 
-Die Projektile der Fernkämpfer übernehmen deren Akzentfarbe, damit der Spieler sieht, woher die Gefahr kommt.
+Die Projektile der Fernkämpfer übernehmen deren Akzentfarbe, damit der Spieler sieht, woher die Gefahr kommt. Gegnerprojektile sind 38 px groß (Hitbox 9 px), damit sie im Gewimmel auffallen.
 
 ## Do's
 

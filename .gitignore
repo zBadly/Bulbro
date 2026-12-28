@@ -10,3 +10,4 @@
 
 # GUT
 .gutconfig.local.json
+__pycache__/
