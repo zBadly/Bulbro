@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://qdeoxac166a6" path="res://scripts/data/behaviors/flee_data.gd" id="1_kmacv"]
 [ext_resource type="Script" uid="uid://21rj4ka47nth" path="res://scripts/data/enemy_data.gd" id="2_vasd3"]
 [ext_resource type="Texture2D" uid="uid://cor0tvduo40j7" path="res://art/enemies/funkendieb.svg" id="3_gnu1y"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/funkendieb_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/funkendieb_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_3vxvg"]
 script = ExtResource("1_kmacv")
@@ -17,6 +19,9 @@ lore_text = "LORE_ENEMY_FUNKENDIEB"
 id = &"funkendieb"
 name_key = "ENEMY_FUNKENDIEB"
 texture = ExtResource("3_gnu1y")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 30.0
 collision_radius = 22.0
 base_hp = 5.0
 hp_per_wave = 30.0

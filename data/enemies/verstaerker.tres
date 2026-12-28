@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/data/behaviors/buffer_data.gd" id="1_4joxe"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="2_3ceks"]
 [ext_resource type="Texture2D" path="res://art/enemies/verstaerker.svg" id="3_3kli2"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/verstaerker_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/verstaerker_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_h8u7v"]
 script = ExtResource("1_4joxe")
@@ -21,6 +23,9 @@ lore_text = "LORE_ENEMY_VERSTAERKER"
 id = &"verstaerker"
 name_key = "ENEMY_VERSTAERKER"
 texture = ExtResource("3_3kli2")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 32.0
 collision_radius = 22.0
 base_hp = 20.0
 hp_per_wave = 3.0

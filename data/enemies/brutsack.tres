@@ -4,6 +4,8 @@
 [ext_resource type="Resource" path="res://data/enemies/russschuetze.tres" id="2_7w112"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="3_tgkiu"]
 [ext_resource type="Texture2D" path="res://art/enemies/brutsack.svg" id="4_8enar"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/brutsack_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/brutsack_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_7g28i"]
 script = ExtResource("1_06nx6")
@@ -16,6 +18,9 @@ lore_text = "LORE_ENEMY_BRUTSACK"
 id = &"brutsack"
 name_key = "ENEMY_BRUTSACK"
 texture = ExtResource("4_8enar")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 32.0
 collision_radius = 28.0
 base_hp = 10.0
 hp_per_wave = 1.0

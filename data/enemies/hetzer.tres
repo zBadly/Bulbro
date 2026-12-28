@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/data/behaviors/accelerate_data.gd" id="1_ulmhr"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="2_hp02v"]
 [ext_resource type="Texture2D" path="res://art/enemies/hetzer.svg" id="3_uidvd"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/hetzer_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/hetzer_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_8kqwu"]
 script = ExtResource("1_ulmhr")
@@ -18,6 +20,9 @@ lore_text = "LORE_ENEMY_HETZER"
 id = &"hetzer"
 name_key = "ENEMY_HETZER"
 texture = ExtResource("3_uidvd")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 28.0
 collision_radius = 20.0
 base_hp = 10.0
 hp_per_wave = 24.0

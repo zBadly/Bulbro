@@ -484,7 +484,315 @@ def f2(value):
     return ("%.2f" % value).rstrip("0").rstrip(".")
 
 
-FIGURES = [standardbirne, schattenling, rammkaefer, russspucker, flackerer, motte, kolbengolem, dimmer]
+MAGENTA = "#E056A0"
+MAGENTA_SHADE = "#A23674"
+RED = "#E74C3C"
+RED_SHADE = "#A8322A"
+RED_LIGHT = "#FF8A7A"
+WOOD = "#8B6B4A"
+WOOD_SHADE = "#5E4630"
+WOOD_LIGHT = "#B08A62"
+STRAW = "#E8C66A"
+
+
+def brutsack():
+    """Langsamer Brüter: zugebundener Sack mit Zipfel, glühenden Eiern, Warzen, Hängelidern und Sabber."""
+    fig = Figure("brutsack", 72, 70, seed=101, scale=ENEMY_SCALE, top=6, rim=RIM, no_rim=NO_RIM)
+    rng = fig.rng
+    fig.ground_shadow(36, 66, 25, 4.5)
+    legs = fig.part("legs")
+    for x in (18, 27, 45, 54):
+        legs.limb([(x, 58), (x + (-2 if x < 36 else 2), 63), (x + (-3 if x < 36 else 3), 65)], [5, 4, 2.4], V_DARK, V_DEEP, steps=4)
+    tip = fig.part("tip")
+    tip.shape([(34, 13), (30, 7), (27, 1), (30, -4), (35, -2), (39, 4), (40, 12)], "#5E4A7E", "#3A2C55", shift=(1, 1),
+              light=[(ellipse_points(31, 0, 1.5, 3, 8, -20), "#7C66A6")])
+    body = fig.part("body")
+    outline = [(33, 13), (40, 13), (44, 17), (52, 21), (60, 29), (64, 39), (63, 49), (58, 57), (47, 62), (36, 63),
+               (25, 62), (14, 57), (9, 49), (8, 39), (12, 29), (20, 21), (29, 17)]
+    eggs = [(16, 44, 5, 6), (56, 44, 5.5, 6.5), (24, 55, 5, 3.6), (48, 55, 5, 3.6), (53, 28, 4, 4.5)]
+    details = ['<path d="M18,27 Q24,33 22,40 M50,58 Q54,52 60,52" fill="none" stroke="%s" stroke-width="0.8" opacity="0.7"/>' % INK]
+    for x, y, rx, ry in eggs:
+        details.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#3A1A10" stroke="%s" stroke-width="0.8"/>' % (x, y, rx + 1.2, ry + 1.2, INK))
+        details.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s"/>' % (x, y, rx, ry, ORANGE))
+        details.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s"/>' % (x - rx * 0.2, y - ry * 0.2, rx * 0.5, ry * 0.45, ORANGE_HOT))
+        details.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#5A2410" opacity="0.7"/>' % (x + rx * 0.25, y + ry * 0.2, rx * 0.3, ry * 0.3))
+    body.shape(outline, "#5E4A7E", "#3A2C55", shift=(3, 3.2), light=[(blob(24, 26, 9, 6, rng, 10, 0.05), "#7C66A6")],
+               gloss=[ellipse_points(21, 24, 3.4, 1.6, 8, -30)], details=details)
+    for x, y, rx, ry in eggs:
+        body.glow(x, y, rx * 2, ry * 2, ORANGE, 0.45)
+    for x, y in ((40, 20), (60, 37), (12, 36), (30, 58)):
+        body.raw('<circle cx="%d" cy="%d" r="1.3" fill="#7C66A6" stroke="%s" stroke-width="0.5"/>' % (x, y, INK))
+    body.shape([(30, 11.5), (43, 11.5), (43.5, 15.5), (29.5, 15.5)], WOOD, WOOD_SHADE, kind="polygon", shift=(0, 1), rim=False,
+               details=['<path d="M33,11 L32,16 M37,11 L36,16 M41,11 L40,16" stroke="%s" stroke-width="0.6"/>' % WOOD_SHADE])
+    eyes = fig.part("eyes")
+    eyes.eye(28, 31, 4.6, 3.8, ORANGE, look=(0.2, 0.4), sclera=EYE_YELLOW, lid=(-0.1, 0.05), lid_color="#5E4A7E", brow=1.6, bags="#3A2C55")
+    eyes.eye(43, 30, 4.8, 4.0, ORANGE, look=(-0.1, 0.4), sclera=EYE_YELLOW, lid=(0.05, -0.15), lid_color="#5E4A7E", brow=1.6, bags="#3A2C55")
+    mouth = fig.part("mouth")
+    mouth.mouth([(25, 41), (35, 42.5), (46, 40), (44, 45.5), (35, 48), (27, 45.5)], teeth_bottom=2, tooth_size=1.3, tongue=TONGUE)
+    mouth.stroke([(44, 44.5), (45, 48), (44.6, 51)], [1.6, 1.4, 1.8], "#B9C7D8", opacity=0.9)
+    return fig
+
+
+def funkendieb():
+    """Fliehender Dieb: dürrer Kobold mit Räubermaske, Spitzohren, Ringelschwanz und glühendem Beutesack."""
+    fig = Figure("funkendieb", 64, 62, seed=113, scale=ENEMY_SCALE, rim=RIM, no_rim=NO_RIM + ("#C8963E",))
+    rng = fig.rng
+    fig.ground_shadow(30, 58, 18, 3.8)
+    tail = fig.part("tail")
+    tail.limb([(22, 44), (12, 47), (5, 41), (7, 33), (12, 33)], [4.5, 3.4, 2.4, 1.6, 0.8], V_SHADE, V_DARK)
+    legs = fig.part("legs")
+    legs.limb([(26, 47), (20, 53), (14, 55.5)], [4.4, 3.4, 2.6], V_SHADE, V_DARK, steps=5)
+    legs.limb([(33, 47), (38, 53), (44, 56)], [4.4, 3.4, 2.6], V_SHADE, V_DARK, steps=5)
+    bag = fig.part("bag")
+    bag.glow(46, 18, 14, 10, GOLD, 0.6)
+    bag.shape(blob(47, 28, 13, 12, rng, 12, 0.06, bumps=((270, 0.12, 30),)), "#C8963E", "#8F6424", shift=(2, 2.2),
+              light=[(ellipse_points(42, 23, 5, 3, 8, -20), "#E8BA62")],
+              details=['<path d="M50,32 h6 v5 h-6 Z" fill="#A87A34" stroke="%s" stroke-width="0.6"/>' % INK,
+                       '<path d="M51,33 l4,3 M55,33 l-4,3" stroke="%s" stroke-width="0.5"/>' % INK])
+    for x, y, r in ((42, 16, 2.6), (47, 14.5, 2.4), (51.5, 16.5, 2.2), (45, 12, 1.8)):
+        bag.raw('<circle cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="0.6"/><circle cx="%s" cy="%s" r="%s" fill="#FFF6C2"/>'
+                % (x, y, r, GOLD, INK, x - r * 0.3, y - r * 0.3, r * 0.35))
+    bag.stroke([(39, 18), (47, 19.5), (55, 18)], [1.4, 1.6, 1.4], WOOD_SHADE)
+    for x, y in ((36, 52), (56, 46), (41, 57)):
+        bag.raw('<path d="M%s,%s l1,2.4 l2.4,1 l-2.4,1 l-1,2.4 l-1,-2.4 l-2.4,-1 l2.4,-1 Z" fill="%s" stroke="%s" stroke-width="0.4"/>' % (x, y - 3.4, GOLD, INK))
+    body = fig.part("body")
+    body.shape([(28, 23), (34, 25), (37, 33), (37, 42), (33, 49), (26, 50), (21, 45), (20, 36), (22, 28)], V_BASE, V_SHADE,
+               shift=(1.8, 2), light=[(ellipse_points(25, 31, 3, 5, 8, 10), V_MID)])
+    body.limb([(34, 29), (39, 22), (42, 17)], [4.2, 3.4, 3], V_MID, V_SHADE)
+    head = fig.part("head")
+    head.limb([(21, 17), (13, 10), (8, 4)], [6, 3.6, 0.6], V_MID, V_SHADE)
+    head.limb([(33, 15), (38, 8), (43, 3)], [6, 3.6, 0.6], V_MID, V_SHADE)
+    head.shape(blob(27, 20, 9.5, 8, rng, 12, 0.04), V_BASE, V_SHADE, shift=(1.6, 1.8),
+               light=[(ellipse_points(23, 15, 3.4, 2, 8, -20), V_MID)], gloss=[ellipse_points(22, 14.5, 1.6, 0.9, 6, -20)])
+    mask = fig.part("mask")
+    mask.limb([(18, 18.5), (11, 22), (6, 20)], [3.4, 2.6, 1.2], V_DEEP, rim=False)
+    mask.shape([(17, 16), (37, 15.5), (37.5, 22), (17.5, 22.5)], V_DEEP, ink=False, edge=0.9)
+    eyes = fig.part("eyes")
+    eyes.eye(23, 19, 3.1, 2.7, GOLD, look=(0.5, 0.1), sclera=EYE_YELLOW, lid=(-0.3, -0.6), lid_color=V_DEEP, brow=1.3)
+    eyes.eye(31.5, 19, 3.1, 2.7, GOLD, look=(0.5, 0.1), sclera=EYE_YELLOW, lid=(-0.6, -0.3), lid_color=V_DEEP, brow=1.3)
+    mouth = fig.part("mouth")
+    mouth.mouth([(22, 25), (27, 26.6), (33, 24.4), (31, 28), (26, 28.4)], teeth_top=2, tooth_size=1.1, edge=1.0)
+    return fig
+
+
+def helmmotte():
+    """Robuster Flieger: dicke Pelzmotte mit verbeultem Topfhelm, Sehschlitz, Fühlern durch den Helm und Stummelflügeln."""
+    fig = Figure("helmmotte", 64, 62, seed=127, scale=ENEMY_SCALE, top=4, rim=RIM, no_rim=NO_RIM)
+    rng = fig.rng
+    fig.ground_shadow(32, 58, 15, 3.4, 0.3)
+    wings = fig.part("wings")
+    left = [(24, 32), (16, 24), (6, 20), (2, 26), (4, 32), (2, 36), (8, 40), (18, 40), (25, 37)]
+    for flip in (False, True):
+        pts = mirror(left, 32) if flip else left
+        cx = 64 - 11 if flip else 11
+        wings.shape(pts, "#8B70C0", "#5E4592", shift=(1.6, 1.8), light=[(ellipse_points(cx - 1, 27, 4, 2.4, 8, -15), "#B49BE0")],
+                    details=['<circle cx="%s" cy="32" r="3" fill="%s"/><circle cx="%s" cy="32" r="1.6" fill="#E6D8FF"/><circle cx="%s" cy="32" r="0.7" fill="%s"/>'
+                             % (cx, V_DARK, cx, cx, V_DARK)])
+    body = fig.part("body")
+    body.shape(blob(32, 42, 12, 12.5, rng, 22, 0.1), "#6A529C", V_SHADE, shift=(2, 2),
+               light=[(ellipse_points(28, 38, 4, 3, 8), "#8B72C4")],
+               details=['<path d="M21,44 Q32,48 43,44 M22,49 Q32,53 42,49" fill="none" stroke="%s" stroke-width="1.6"/>' % V_DEEP])
+    for x in (25, 30, 35, 40):
+        body.limb([(x, 52), (x + (-1 if x < 32 else 1), 56)], [2.4, 1.6], V_DARK, steps=2)
+    antennae = fig.part("antennae")
+    for flip in (False, True):
+        pts = [(25, 12), (19, 4), (13, 0)]
+        pts = mirror(pts, 32) if flip else pts
+        antennae.stroke(pts, [1.5, 1.1, 0.5], ink=True)
+        for i in range(4):
+            t = i / 4.0
+            x, y = (25 - 12 * t, 12 - 12 * t)
+            if flip:
+                antennae.stroke([(64 - x, y), (64 - x + 2, y + 1)], [0.7, 0.2], steps=2)
+            else:
+                antennae.stroke([(x, y), (x - 2, y + 1)], [0.7, 0.2], steps=2)
+    helmet = fig.part("helmet")
+    helmet.shape([(19, 33), (18.5, 18), (22, 10), (32, 6.5), (42, 10), (45.5, 18), (45, 33), (40, 35.5), (24, 35.5)],
+                 METAL, METAL_SHADE, shift=(2.4, 2.4), light=[(ellipse_points(25, 16, 3, 6, 8, 12), METAL_LIGHT)],
+                 gloss=[ellipse_points(24.5, 13.5, 1.4, 2.6, 6, 15)],
+                 details=['<path d="M32,7 L32,17 M32,26 L32,35" stroke="%s" stroke-width="1"/>' % INK,
+                          '<path d="M39,28 q2,-1 3,1" fill="none" stroke="%s" stroke-width="0.8"/>' % INK,
+                          '<path d="M38,11 L41,14" stroke="%s" stroke-width="0.7"/>' % METAL_LIGHT])
+    for x, y in ((21.5, 30), (42.5, 30), (22, 20), (42, 20)):
+        helmet.raw('<circle cx="%s" cy="%s" r="1.1" fill="%s" stroke="%s" stroke-width="0.5"/>' % (x, y, METAL_LIGHT, INK))
+    eyes = fig.part("eyes")
+    eyes.shape([(21, 19), (43, 19), (43, 25), (21, 25)], "#140C1C", ink=False, edge=1.0, kind="polygon")
+    eyes.glow(32, 22, 12, 5, LAVENDER, 0.7)
+    eyes.raw('<path d="M24,21 L30,22.6 L30,24 L24,23.2 Z M40,21 L34,22.6 L34,24 L40,23.2 Z" fill="#E9DAFF"/>')
+    fig.add_blink("eyes", 27, 22.6, 3.6, 1.4, "#140C1C")
+    fig.add_blink("eyes", 37, 22.6, 3.6, 1.4, "#140C1C")
+    return fig
+
+
+def hetzer():
+    """Wird schneller: langgestreckter Hetzläufer mit Magenta-Streifen, zurückgelegten Ohren und hängender Zunge."""
+    fig = Figure("hetzer", 78, 58, seed=131, scale=ENEMY_SCALE, rim=RIM, no_rim=NO_RIM)
+    rng = fig.rng
+    fig.ground_shadow(38, 55, 26, 3.8)
+    tail = fig.part("tail")
+    tail.limb([(18, 30), (9, 25), (3, 27), (1, 31)], [6, 4.4, 2.6, 1], V_SHADE, V_DARK,
+              light=[(ellipse_points(6, 26, 2.4, 1, 6, -20), V_MID)])
+    tail.stroke([(4.5, 25.5), (2, 29.5)], [2.4, 1.4], MAGENTA)
+    legs = fig.part("legs")
+    for pts in ([(24, 37), (17, 45), (20, 53)], [(31, 39), (28, 47), (33, 53)], [(51, 37), (57, 45), (55, 53)], [(45, 39), (47, 47), (42, 53)]):
+        legs.limb(pts, [6, 4, 2.6], V_SHADE, V_DARK, steps=5)
+    body = fig.part("body")
+    stripes = "".join('<path d="M%s,21 Q%s,28 %s,36" fill="none" stroke="%s" stroke-width="2.6" stroke-linecap="round"/>' % (x, x + 3, x + 1, MAGENTA)
+                      for x in (27, 35, 43))
+    body.shape([(16, 30), (24, 24), (36, 22), (48, 23), (56, 27), (58, 34), (52, 40), (38, 42), (24, 41), (16, 37)],
+               V_BASE, V_SHADE, shift=(2, 2.4), light=[(ellipse_points(30, 26, 9, 2.5, 8, -4), V_MID)], details=[stripes])
+    head = fig.part("head")
+    head.limb([(58, 20), (50, 13), (43, 11)], [5.4, 3.4, 0.6], V_MID, V_SHADE)
+    head.limb([(63, 19), (58, 10), (52, 6)], [5.4, 3.4, 0.6], V_MID, V_SHADE)
+    head.shape(blob(63, 26, 10.5, 8, rng, 12, 0.04, bumps=((10, 0.22, 25),), rotate=-8), V_BASE, V_SHADE, shift=(1.8, 2),
+               light=[(ellipse_points(59, 21, 4, 2, 8, -15), V_MID)], gloss=[ellipse_points(58, 20, 1.8, 1, 6, -15)],
+               details=['<path d="M57,19 Q61,24 59,30" fill="none" stroke="%s" stroke-width="2.4"/>' % MAGENTA])
+    eyes = fig.part("eyes")
+    eyes.eye(61, 23.5, 3.2, 3.6, MAGENTA, look=(0.6, 0.2), sclera=EYE_YELLOW, bags=V_SHADE, iris_scale=0.55)
+    eyes.eye(67.5, 23, 2.9, 3.3, MAGENTA, look=(0.6, 0.2), sclera=EYE_YELLOW, iris_scale=0.55)
+    mouth = fig.part("mouth")
+    mouth.mouth([(58, 29.5), (64, 31), (73, 28.5), (70.5, 33.5), (64, 35), (59.5, 33)], teeth_top=4, teeth_bottom=3, edge=1.1)
+    mouth.shape([(63, 33), (67, 33), (68, 39), (66, 42), (63.5, 40)], TONGUE, "#A23E66", shift=(0.6, 0.6), ink=False, edge=0.9)
+    return fig
+
+
+def russschuetze():
+    """Kreisender Schütze: fliegender Rußball mit Fledermausflügeln, Fliegerbrille und glühendem Blasrohr."""
+    fig = Figure("russschuetze", 58, 54, seed=137, scale=ENEMY_SCALE, rim=RIM, no_rim=NO_RIM)
+    rng = fig.rng
+    fig.ground_shadow(29, 51, 11, 2.6, 0.28)
+    wings = fig.part("wings")
+    left = [(21, 24), (15, 13), (9, 2), (8, 11), (2, 13), (5, 20), (0.5, 26), (10, 27), (20, 31)]
+    for flip in (False, True):
+        pts = mirror(left, 29) if flip else left
+        wings.shape(pts, V_SHADE, V_DARK, shift=(1.2, 1.4), light=[(ellipse_points(58 - 12 if flip else 12, 14, 3, 4, 8, -30), V_BASE)],
+                    details=['<path d="%s" fill="none" stroke="%s" stroke-width="0.9"/>'
+                             % ("M21,24 L9,4 M20,27 L3,14 M20,29 L2,26" if not flip else "M37,24 L49,4 M38,27 L55,14 M38,29 L56,26", V_PALE)])
+    body = fig.part("body")
+    body.limb([(24, 38), (23, 43)], [2.4, 1.6], V_DARK, steps=2)
+    body.limb([(32, 38), (33, 43)], [2.4, 1.6], V_DARK, steps=2)
+    body.shape(blob(29, 30, 10.5, 10, rng, 20, 0.1), "#4A3D62", "#2E2540", shift=(1.8, 2),
+               light=[(ellipse_points(25, 25, 3.4, 2.4, 8, -20), "#685A84")], gloss=[ellipse_points(24, 24, 1.5, 0.9, 6, -20)])
+    gun = fig.part("gun")
+    gun.glow(53, 38, 7, 7, ORANGE, 0.85)
+    gun.limb([(33, 33), (43, 38), (52.5, 38)], [6, 5, 5], METAL_SHADE, "#43474D", rim=False,
+             light=[(ellipse_points(41, 34.6, 4, 0.8, 6, 18), METAL)])
+    gun.shape(ellipse_points(53, 38, 2.4, 3.2, 10), "#3A0E0A", ink=False, edge=1.0,
+              details=['<ellipse cx="53" cy="38" rx="1.6" ry="2.2" fill="%s"/><ellipse cx="53" cy="38" rx="0.8" ry="1.1" fill="%s"/>' % (ORANGE, ORANGE_HOT)])
+    eyes = fig.part("eyes")
+    for cx in (24.5, 32):
+        eyes.raw('<circle cx="%s" cy="27" r="4.3" fill="%s" stroke="%s" stroke-width="1"/>' % (cx, METAL, INK))
+    eyes.eye(24.5, 27, 3.1, 3.1, ORANGE, look=(0.5, 0.3), sclera=EYE_YELLOW, lid=(-0.2, -0.5), lid_color="#4A3D62", brow=1.2)
+    eyes.eye(32, 27, 3.1, 3.1, ORANGE, look=(0.5, 0.3), sclera=EYE_YELLOW, lid=(-0.5, -0.2), lid_color="#4A3D62", brow=1.2)
+    eyes.stroke([(19, 25.5), (17.5, 26.5)], [1.4, 1.2], METAL_SHADE)
+    eyes.stroke([(37.5, 25.5), (39.5, 26.5)], [1.4, 1.2], METAL_SHADE)
+    return fig
+
+
+def schattenklotz():
+    """Sprinter, schwer: Bison-Klotz mit türkiser Stirnplatte, Schulterpanzern, Ringelhörnern und Nasenring."""
+    fig = Figure("schattenklotz", 80, 70, seed=139, scale=ENEMY_SCALE, rim=RIM, no_rim=NO_RIM)
+    rng = fig.rng
+    fig.ground_shadow(40, 66, 30, 4.8)
+    legs = fig.part("legs")
+    for x, dx in ((22, -2), (32, -1), (48, 1), (58, 2)):
+        legs.limb([(x, 54), (x + dx, 63)], [10, 9], V_DARK, V_DEEP, steps=3)
+        legs.shape([(x + dx - 5, 62), (x + dx + 5, 62), (x + dx + 5.5, 65.5), (x + dx - 5.5, 65.5)], V_DEEP, kind="polygon", shift=(0, 0.8))
+    body = fig.part("body")
+    body.shape(blob(40, 38, 27, 22, rng, 20, 0.05, bumps=((270, 0.12, 40),)), "#4E3A7A", V_DARK, shift=(3.2, 3.4),
+               light=[(blob(30, 26, 12, 6, rng, 10, 0.05), "#6A529C")],
+               details=['<path d="M16,46 l3,3 M20,50 l3,2 M60,48 l-3,3 M56,52 l-3,2" stroke="%s" stroke-width="0.9"/>' % INK])
+    plates = fig.part("plates")
+    for flip in (False, True):
+        pts = [(13, 34), (22, 24), (26, 37), (16, 43)]
+        plates.shape(mirror(pts, 40) if flip else pts, TEAL, TEAL_SHADE, kind="polygon", shift=(1.2, 1.4),
+                     light=[(ellipse_points(58 if flip else 20, 29, 2.4, 1.4, 6, -30), TEAL_LIGHT)])
+    plates.shape([(27, 24), (53, 24), (56, 38), (40, 45), (24, 38)], TEAL, TEAL_SHADE, kind="polygon", shift=(1.6, 2),
+                 light=[(ellipse_points(33, 28, 5, 2, 8, -10), TEAL_LIGHT)],
+                 details=['<path d="M44,26 L41,31 L44,34 L41,38" fill="none" stroke="%s" stroke-width="0.9"/>' % INK])
+    for x, y in ((30, 27), (50, 27), (40, 41)):
+        plates.raw('<circle cx="%s" cy="%s" r="1.3" fill="%s" stroke="%s" stroke-width="0.5"/>' % (x, y, METAL_LIGHT, INK))
+    horns = fig.part("horns")
+    for flip in (False, True):
+        pts = [(27, 28), (16, 21), (7, 26), (8, 35), (13, 37)]
+        horns.limb(mirror(pts, 40) if flip else pts, [8, 7, 5, 3, 1.2], BONE, BONE_SHADE,
+                   light=[(ellipse_points(72 - 13 if flip else 13, 22, 3, 1.2, 6, -20), "#FFFFFF")])
+    face = fig.part("face")
+    face.shape(blob(40, 51, 10, 6.5, rng, 12, 0.03), "#6A529C", "#4E3A7A", shift=(1.2, 1.4),
+               details=['<ellipse cx="36.5" cy="51" rx="1.6" ry="1.2" fill="%s"/><ellipse cx="43.5" cy="51" rx="1.6" ry="1.2" fill="%s"/>' % (V_DEEP, V_DEEP)])
+    face.raw('<circle cx="40" cy="56.5" r="3.2" fill="none" stroke="%s" stroke-width="2.6"/><circle cx="40" cy="56.5" r="3.2" fill="none" stroke="%s" stroke-width="1.4"/>' % (INK, METAL_LIGHT))
+    eyes = fig.part("eyes")
+    eyes.eye(32.5, 44, 3.2, 2.6, "#FF6B5B", look=(0.3, 0.1), sclera=EYE_YELLOW, lid=(-0.6, 0.15), lid_color="#4E3A7A", brow=1.6, iris_scale=0.7)
+    eyes.eye(47.5, 44, 3.2, 2.6, "#FF6B5B", look=(-0.3, 0.1), sclera=EYE_YELLOW, lid=(0.15, -0.6), lid_color="#4E3A7A", brow=1.6, iris_scale=0.7)
+    return fig
+
+
+def verstaerker():
+    """Buffer: kleiner Wicht mit großem rotem Grammophon-Trichter, Antenne mit rotem Licht und Schallringen."""
+    fig = Figure("verstaerker", 62, 70, seed=149, scale=ENEMY_SCALE, top=8, rim=RIM, no_rim=NO_RIM)
+    rng = fig.rng
+    fig.ground_shadow(28, 66, 15, 3.6)
+    antenna = fig.part("antenna")
+    antenna.stroke([(20, 46), (15, 24), (12, 4)], [2.4, 1.8, 1.4], METAL_SHADE, ink=True)
+    antenna.glow(12, 0, 9, 9, RED, 0.85)
+    antenna.shape(ellipse_points(12, 0.5, 3.6, 3.6, 10), RED, RED_SHADE, shift=(0.8, 0.8), light=[(ellipse_points(11, -0.6, 1.4, 1.2, 6), "#FFD2CC")])
+    waves = fig.part("waves")
+    for r, op in ((22, 0.9), (28, 0.6)):
+        waves.raw('<path d="M%s,%s A%s,%s 0 0 1 %s,%s" fill="none" stroke="%s" stroke-width="2.2" stroke-linecap="round" opacity="%s"/>'
+                  % (40 + r * 0.55, 18 - r * 0.6, r * 0.7, r * 0.7, 40 + r * 0.75, 18 + r * 0.1, RED, op))
+    horn = fig.part("horn")
+    horn.limb([(29, 44), (31, 36), (34, 28)], [6, 6.5, 8], "#C9A35A", "#8F6E30", rim=False)
+    horn.shape([(31, 30), (34, 22), (38, 12), (44, 4), (55, 4), (58, 11), (54, 20), (44, 26), (36, 32)], RED, RED_SHADE, shift=(2, 2.2),
+               light=[(ellipse_points(41, 13, 2, 6, 8, 30), RED_LIGHT)])
+    horn.shape(ellipse_points(50.5, 9, 7, 4.4, 12, 25), "#5A1410", ink=False, edge=1.1,
+               details=['<ellipse cx="50.5" cy="9.5" rx="4" ry="2.4" fill="#2A0806" transform="rotate(25 50.5 9.5)"/>'])
+    body = fig.part("body")
+    body.limb([(23, 59), (21, 64)], [3.6, 2.6], V_DARK, steps=2)
+    body.limb([(33, 59), (35, 64)], [3.6, 2.6], V_DARK, steps=2)
+    body.shape(blob(28, 51, 12.5, 10.5, rng, 14, 0.04), V_BASE, V_SHADE, shift=(2, 2.2),
+               light=[(ellipse_points(23, 46, 4, 2.4, 8, -20), V_MID)], gloss=[ellipse_points(22, 45, 1.8, 1, 6, -20)],
+               details=['<path d="M18,57 Q28,61 38,57" fill="none" stroke="%s" stroke-width="2" opacity="0.9"/>' % RED])
+    body.limb([(17, 50), (11, 46), (9, 41)], [3.4, 2.6, 2.2], V_MID, V_SHADE)
+    eyes = fig.part("eyes")
+    eyes.eye(24, 48, 3.4, 3.8, RED, look=(0.4, -0.3), sclera=EYE_YELLOW, iris_scale=0.6, bags=V_SHADE)
+    eyes.eye(32, 47.5, 3.2, 3.6, RED, look=(0.4, -0.3), sclera=EYE_YELLOW, iris_scale=0.6)
+    mouth = fig.part("mouth")
+    mouth.mouth(ellipse_points(28.5, 55, 3.4, 2.6, 10), teeth_top=2, tooth_size=0.9, edge=1.0)
+    return fig
+
+
+def training_dummy():
+    """Trainings-Dummy (kein Gegner im Kampf): Strohsack am Pfahl mit Querholz, Zielscheibe, Kreuz- und Knopfauge."""
+    fig = Figure("training_dummy", 56, 72, seed=151)
+    rng = fig.rng
+    fig.ground_shadow(28, 69, 13, 3)
+    post = fig.part("post")
+    post.shape([(25, 44), (31, 44), (31.5, 70), (24.5, 70)], WOOD, WOOD_SHADE, kind="polygon", shift=(1.6, 0),
+               light=[([(25.5, 44), (27, 44), (27, 70), (25.5, 70)], WOOD_LIGHT)])
+    post.limb([(5, 34), (28, 33), (51, 32)], [5, 5, 5], WOOD, WOOD_SHADE, steps=3)
+    for x, y, sign in ((5, 34, -1), (51, 32, 1)):
+        for dy in (-2.4, 0, 2.4):
+            post.stroke([(x, y + dy * 0.4), (x + sign * 4.5, y + dy)], [1.4, 0.3], STRAW, steps=2)
+    body = fig.part("body")
+    target = ('<circle cx="28" cy="38" r="8" fill="%s"/><circle cx="28" cy="38" r="5.4" fill="#F4ECD2"/><circle cx="28" cy="38" r="2.8" fill="%s"/>'
+              % (RED, RED))
+    body.shape(blob(28, 31, 15.5, 18.5, rng, 14, 0.04), "#C9A877", "#9C7E52", shift=(2.2, 2.4),
+               light=[(ellipse_points(22, 22, 5, 4, 8, -20), "#E3C796")],
+               details=[target, '<path d="M28,13 L28,24 M28,48 L28,50" stroke="%s" stroke-width="0.8" stroke-dasharray="1.6 1.2"/>' % INK,
+                        '<path d="M37,43 h6 v6 h-6 Z" fill="#A8885A" stroke="%s" stroke-width="0.6"/>' % INK])
+    for dx in (-5, -2, 1, 4):
+        body.stroke([(28 + dx, 13.5), (28 + dx * 1.6, 7.5)], [1.6, 0.4], STRAW, steps=2)
+    face = fig.part("face")
+    face.raw('<path d="M18.5,20 L23.5,25 M23.5,20 L18.5,25" stroke="%s" stroke-width="1.6" stroke-linecap="round"/>' % INK)
+    face.raw('<circle cx="34" cy="22.5" r="3.2" fill="#7A2E2A" stroke="%s" stroke-width="1"/>' % INK)
+    face.raw("".join('<circle cx="%s" cy="%s" r="0.55" fill="%s"/>' % (34 + dx, 22.5 + dy, "#F4ECD2") for dx, dy in ((-0.9, -0.9), (0.9, -0.9), (-0.9, 0.9), (0.9, 0.9))))
+    face.raw('<path d="M21,29 Q27,32 33,29" fill="none" stroke="%s" stroke-width="1.1"/>' % INK)
+    face.raw("".join('<path d="M%s,%s l0,2.2" stroke="%s" stroke-width="0.8"/>' % (x, 29.3 + (1.2 if 24 < x < 31 else 0.5), INK) for x in (23, 26, 29, 32)))
+    return fig
+
+
+FIGURES = [standardbirne, schattenling, rammkaefer, russspucker, flackerer, motte, kolbengolem, dimmer,
+           brutsack, funkendieb, helmmotte, hetzer, russschuetze, schattenklotz, verstaerker, training_dummy]
 
 
 # Ablageort im Projekt je Figur (art/<ordner>/<name>.svg, Animationsbilder in art/<ordner>/anim/).
@@ -492,7 +800,7 @@ FOLDER = {"standardbirne": "characters"}
 # Lidfarbe für Augen ohne eigenes Lid (Blinzel-Bild).
 BLINK_COLOR = {
     "schattenling": V_BASE, "rammkaefer": V_DARK, "russspucker": "#5A4680", "flackerer": "#6A4F9C",
-    "kolbengolem": V_SHADE, "dimmer": V_BASE,
+    "kolbengolem": V_SHADE, "dimmer": V_BASE, "hetzer": V_BASE, "verstaerker": V_BASE,
 }
 # Zweites Bild für leichte Bewegung: Teil -> SVG-Transform (wechselt im Takt mit dem Grundbild).
 WOBBLE = {
@@ -504,6 +812,13 @@ WOBBLE = {
     "kolbengolem": {"cables": "translate(0 2)", "arms": "translate(0 -1.5)"},
     "dimmer": {"tentacles": "translate(120 170) skewX(5) translate(-120 -170)", "arms": "translate(0 -3)"},
     "standardbirne": {"scarf": "translate(51 64) skewY(-6) translate(-51 -64)"},
+    "brutsack": {"tip": "rotate(-7 36 13)", "legs": "translate(0 -0.8)"},
+    "funkendieb": {"tail": "rotate(9 22 44)", "legs": "translate(1 -1)"},
+    "helmmotte": {"wings": "translate(32 0) scale(0.84 1) translate(-32 0)", "antennae": "rotate(-3 32 12)"},
+    "hetzer": {"legs": "translate(1.6 -0.8)", "tail": "rotate(-9 18 30)"},
+    "russschuetze": {"wings": "translate(29 0) scale(0.78 1) translate(-29 0)"},
+    "schattenklotz": {"legs": "translate(0 -1)"},
+    "verstaerker": {"waves": "translate(2 -2)", "antenna": "rotate(-3 20 46)"},
 }
 
 

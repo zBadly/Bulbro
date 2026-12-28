@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/data/behaviors/chase_data.gd" id="1_mljsd"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="2_nje4f"]
 [ext_resource type="Texture2D" path="res://art/enemies/helmmotte.svg" id="3_o4eox"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/helmmotte_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/helmmotte_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_c68mi"]
 script = ExtResource("1_mljsd")
@@ -15,6 +17,9 @@ lore_text = "LORE_ENEMY_HELMMOTTE"
 id = &"helmmotte"
 name_key = "ENEMY_HELMMOTTE"
 texture = ExtResource("3_o4eox")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 28.0
 collision_radius = 18.0
 base_hp = 8.0
 hp_per_wave = 4.0

@@ -29,6 +29,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 28.12.2026 | 3 | Stilstudie (4 Varianten), Werkzeugwahl (Python-Stilfilter), Prototyp Vorher/Nachher; vom Spieler verworfen |
 | 28.12.2026 | 3 | Neuer Ansatz: Figuren-Generator, 8 Prototyp-Figuren, Szenen Welle 8 und Boss; hellere Randdunkelheit und größere Gegnerprojektile übernommen |
 | 28.12.2026 | 4c | Freigabe; Gruppe 1 (8 Prototyp-Figuren) im Spiel aktiv, Blinzeln/Wackeln, Spieler über den Gegnern, Hitboxen unverändert |
+| 28.12.2026 | 4c | Gruppe 2 (7 normale Gegner + Trainings-Dummy) im Spiel aktiv |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -712,4 +713,19 @@ Freigabe des Spielers (28.12.2026): restliche Figuren in Gruppen (übrige Gegner
 - **Animation:** Der Generator erzeugt aus den Teilen ein Blinzel-Bild (Augen zu) und ein Wackel-Bild (z. B. Tentakel geneigt, Flügel geschlagen, Rauch gestiegen, Halstuch weht). `FigureAnimator` wechselt Grundbild und Wackel-Bild (0,32 s ± 25 % je Figur) und blinzelt alle 2,2–5,5 s für 0,13 s; eigener Zufall, beeinflusst keine Seeds. Eingefrorene Gegner stehen still. Felder `anim_frames`, `blink_texture` in `EnemyData`/`CharacterData`, Werte in `data/config/figure_anim_config.tres`.
 - **Hitboxen unverändert:** neues Feld `EnemyData.hit_height` (Körpermitte über den Füßen, 0 = halbe Texturhöhe); der Generator trägt beim ersten Mal die halbe alte Texturhöhe ein.
 - Werkzeug `tools/figure_scene.tscn` für die Spielszenen (Welle, Gegnerliste, Charakter), Tests `tests/unit/test_figures.gd`.
+
+### Gruppe 2: übrige normale Gegner (28.12.2026)
+
+| Figur | Silhouette und Details | Rollenfarbe |
+|---|---|---|
+| Brutsack | zugebundener Sack mit Zipfel und Kordel, sechs Stummelbeine, Warzen, Hängelider, Sabber | fünf glühende Eier in Fenstern |
+| Funkendieb | dürrer Kobold mit Räubermaske (wehende Bänder), langen Spitzohren, Ringelschwanz | goldener Beutesack mit Münzen, fallende Funken |
+| Helmmotte | dicke Pelzmotte mit verbeultem Topfhelm (Nieten, Sehschlitz mit glühenden Augen), Fühler durch den Helm, Stummelflügel mit Augenflecken | Lavendel |
+| Hetzer | langgestreckter Vierbeiner, zurückgelegte Ohren, Glubschaugen, Zahnmaul mit hängender Zunge | Magenta-Streifen, Schwanzspitze, Iris |
+| Rußschütze | kleiner Rußball mit spitzen Fledermausflügeln und Fliegerbrille | glühendes Blasrohr |
+| Schattenklotz | Bison-Klotz mit Buckel, Ringelhörnern, Nasenring, vier Säulenbeinen | türkise Stirnplatte und Schulterpanzer |
+| Verstärker | kleiner Wicht mit Antenne und großem Grammophon-Trichter | roter Trichter, rote Antennenlampe, Schallwellen |
+| Trainings-Dummy | Strohsack am Pfahl mit Querholz, Strohbüscheln, Kreuz- und Knopfauge, Flicken | Zielscheibe (bleibt 56 x 72 px wie in der Szene festgelegt) |
+
+Silhouetten-Test aller bisher neu gezeichneten Gegner: `docs/art_study/gruppe2_silhouetten.png` (Rußschütze danach mit spitzeren, hochgezogenen Flügeln und längerem Rohr, damit er sich von der Motte abhebt). Vorher/Nachher `gruppe2_vorher_nachher.png`, Spielszene Welle 12 `gruppe2_szene_vorher.png` / `gruppe2_szene_nachher.png`. Alle mit Blinzeln und Wackeln (Flügel, Schwanz, Beine, Zipfel, Schallwellen), Hitboxen unverändert.
 

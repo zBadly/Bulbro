@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://scripts/data/behaviors/orbit_shooter_data.gd" id="2_nts2d"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="3_w7sa7"]
 [ext_resource type="Texture2D" path="res://art/enemies/russschuetze.svg" id="4_tfn7s"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/russschuetze_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/russschuetze_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_0dleb"]
 script = ExtResource("2_nts2d")
@@ -22,6 +24,9 @@ lore_text = "LORE_ENEMY_RUSSSCHUETZE"
 id = &"russschuetze"
 name_key = "ENEMY_RUSSSCHUETZE"
 texture = ExtResource("4_tfn7s")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 24.0
 collision_radius = 16.0
 base_hp = 5.0
 hp_per_wave = 5.0

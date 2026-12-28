@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/data/behaviors/charge_data.gd" id="1_1jegf"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="2_gt38i"]
 [ext_resource type="Texture2D" path="res://art/enemies/schattenklotz.svg" id="3_nqff8"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/schattenklotz_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/schattenklotz_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_1grjp"]
 script = ExtResource("1_1jegf")
@@ -20,6 +22,9 @@ lore_text = "LORE_ENEMY_SCHATTENKLOTZ"
 id = &"schattenklotz"
 name_key = "ENEMY_SCHATTENKLOTZ"
 texture = ExtResource("3_nqff8")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 34.0
 collision_radius = 30.0
 base_hp = 20.0
 hp_per_wave = 11.0
