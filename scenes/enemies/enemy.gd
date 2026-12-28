@@ -80,6 +80,8 @@ var _spawn_combat_time: float = 0.0
 ## Zählung der gleichzeitig Eingefrorenen/Festgehaltenen ist für dieses Bild schon angefordert.
 static var _frozen_count_queued: bool = false
 
+var _animator: FigureAnimator = FigureAnimator.new()
+
 @onready var visual: Node2D = $Visual
 @onready var _sprite: Sprite2D = $Visual/Sprite
 @onready var _shape: CollisionShape2D = $CollisionShape
@@ -91,8 +93,9 @@ func setup(p_data: EnemyData) -> void:
 	_sprite.texture = data.texture
 	var half_height: float = data.texture.get_height() * 0.5
 	_sprite.offset = Vector2(0.0, -half_height)
-	hit_height = half_height
-	_shape.position = Vector2(0.0, -half_height)
+	hit_height = data.hit_height if data.hit_height > 0.0 else half_height
+	_shape.position = Vector2(0.0, -hit_height)
+	_animator.setup(data.texture, data.anim_frames, data.blink_texture)
 	(_shape.shape as CircleShape2D).radius = data.collision_radius
 	_flash_material = _sprite.material as ShaderMaterial
 	_buff_material = ShaderMaterial.new()
@@ -155,6 +158,8 @@ func activate(p_wave: int, spawn_position: Vector2, p_player: Player, bounds: Re
 	_contact_distance = data.collision_radius + player.config.collision_radius
 	_sprite.flip_h = false
 	visual.rotation = 0.0
+	_animator.reset()
+	_sprite.texture = data.texture
 	_alive = true
 	_update_hp_bar()
 	_behavior.reset()
@@ -598,6 +603,8 @@ func _physics_process(delta: float) -> void:
 	_update_invulnerability(delta)
 	if not _alive:
 		return
+	if _animator.is_animated() and not slow.is_stopped():
+		_sprite.texture = _animator.advance(delta)
 	if _burn_fx.visible:
 		var wave_t: float = Time.get_ticks_msec() * 0.001 * STATUS.burn_flicker_speed + get_instance_id() % 7
 		_burn_fx.scale = _burn_fx_scale * Vector2(1.0 - STATUS.burn_flicker_amount * 0.5 * sin(wave_t), 1.0 + STATUS.burn_flicker_amount * sin(wave_t))

@@ -43,6 +43,9 @@ enum IdleStyle { BOB, HOVER_FLICKER }
 @export var idle_style: IdleStyle = IdleStyle.BOB
 ## Zusatzteil, das beim Laufen nachschwingt (Kronleuchter-Kristalle), gleiche Größe wie `texture`.
 @export var swing_texture: Texture2D
+## Leichte Animation (FigureAnimator): Zusatzbilder im Wechsel mit texture, Blinzel-Bild mit geschlossenen Augen.
+@export var anim_frames: Array[Texture2D] = []
+@export var blink_texture: Texture2D
 ## Drehpunkt des Zusatzteils in Sprite-Pixeln (von oben links).
 @export var swing_pivot: Vector2 = Vector2.ZERO
 

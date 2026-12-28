@@ -11,6 +11,8 @@
 [ext_resource type="Resource" path="res://data/weapons/funkenfaust.tres" id="9_h533c"]
 [ext_resource type="Texture2D" path="res://art/characters/standardbirne.svg" id="10_olhf7"]
 [ext_resource type="Texture2D" path="res://art/portraits/standardbirne.svg" id="p_portrait"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/standardbirne_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/standardbirne_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_c8ekg"]
 script = ExtResource("2_6ughp")
@@ -36,6 +38,8 @@ script = ExtResource("4_7ep7x")
 id = &"standardbirne"
 name_key = "CHAR_STANDARDBIRNE"
 texture = ExtResource("10_olhf7")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_p2o4s")]([SubResource("Resource_chdfv")])
 starting_weapons = Array[ExtResource("5_7etbl")]([ExtResource("6_txp8q"), ExtResource("7_bv26f"), ExtResource("9_6ughp"), ExtResource("9_h533c")])

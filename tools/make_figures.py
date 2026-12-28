@@ -10,6 +10,7 @@ Licht kommt von oben links: Schattenseite unten rechts, Glanzlicht oben links.
 import math
 import os
 import random
+import re
 import sys
 
 from figure_kit import INK, Figure, blob, ellipse_points, mirror
@@ -486,16 +487,104 @@ def f2(value):
 FIGURES = [standardbirne, schattenling, rammkaefer, russspucker, flackerer, motte, kolbengolem, dimmer]
 
 
+# Ablageort im Projekt je Figur (art/<ordner>/<name>.svg, Animationsbilder in art/<ordner>/anim/).
+FOLDER = {"standardbirne": "characters"}
+# Lidfarbe für Augen ohne eigenes Lid (Blinzel-Bild).
+BLINK_COLOR = {
+    "schattenling": V_BASE, "rammkaefer": V_DARK, "russspucker": "#5A4680", "flackerer": "#6A4F9C",
+    "kolbengolem": V_SHADE, "dimmer": V_BASE,
+}
+# Zweites Bild für leichte Bewegung: Teil -> SVG-Transform (wechselt im Takt mit dem Grundbild).
+WOBBLE = {
+    "schattenling": {"arms": "translate(0 -1.4)", "horns": "rotate(-2.5 30 30)"},
+    "rammkaefer": {"legs": "translate(0 -1.1)", "horn": "rotate(2 35 39)"},
+    "russspucker": {"smoke": "translate(1.6 -2.2)", "legs": "translate(0 -0.8)"},
+    "flackerer": {"tentacles": "translate(30 46) skewX(7) translate(-30 -46)", "flame": "translate(30 15) scale(0.9 1.1) translate(-30 -15)"},
+    "motte": {"wings": "translate(28 0) scale(0.82 1) translate(-28 0)"},
+    "kolbengolem": {"cables": "translate(0 2)", "arms": "translate(0 -1.5)"},
+    "dimmer": {"tentacles": "translate(120 170) skewX(5) translate(-120 -170)", "arms": "translate(0 -3)"},
+    "standardbirne": {"scarf": "translate(51 64) skewY(-6) translate(-51 -64)"},
+}
+
+
+def build(make):
+    fig = make()
+    fig.blink_color = BLINK_COLOR.get(fig.name)
+    fig.wobble = WOBBLE.get(fig.name, {})
+    if fig.name == "standardbirne":
+        fig.add_blink("face", 27, 28, 5.8, 8, "#FFE27A")
+        fig.add_blink("face", 45, 28, 5.8, 8, "#FFE27A")
+    return fig
+
+
+def _svg_height(path):
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as handle:
+        match = re.search(r'<svg[^>]*\sheight="([0-9.]+)"', handle.read())
+    return float(match.group(1)) if match else None
+
+
+def link(name, folder, written, old_height):
+    """Trägt Animationsbilder und (bei Gegnern einmalig) die bisherige Hitbox-Höhe in die Resource ein."""
+    tres = os.path.join("data", folder, name + ".tres")
+    if not os.path.exists(tres):
+        print("  ohne Resource: %s" % tres)
+        return
+    with open(tres, encoding="utf-8") as handle:
+        text = handle.read()
+    head, body = text.split("[resource]", 1)
+    props = {}
+    for path in written[1:]:
+        kind = "blink" if path.endswith("_blink.svg") else "wobble"
+        res_path = "res://" + path.replace(os.sep, "/")
+        ext_id = "fig_%s" % kind
+        if res_path not in head:
+            head = re.sub(r'(\[ext_resource [^\n]*\]\n)(?!\[ext_resource)', r'\1[ext_resource type="Texture2D" path="%s" id="%s"]\n' % (res_path, ext_id), head, count=1)
+        if kind == "blink":
+            props["blink_texture"] = 'ExtResource("%s")' % ext_id
+        else:
+            props["anim_frames"] = 'Array[Texture2D]([ExtResource("%s")])' % ext_id
+    if folder == "enemies" and "hit_height = " not in body and old_height:
+        props["hit_height"] = "%s" % (old_height / 2.0)
+    lines = [line for line in body.split("\n") if not any(line.startswith(key + " = ") for key in props)]
+    out = []
+    for line in lines:
+        out.append(line)
+        if line.startswith("texture = "):
+            out.extend("%s = %s" % (key, value) for key, value in sorted(props.items()))
+    with open(tres, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(head + "[resource]" + "\n".join(out))
+
+
 def main(argv):
-    out_dir = "art/proto/figures"
+    """Ohne Ordner: Figuren an ihre Plätze im Spiel (art/enemies bzw. art/characters) samt Animationsbildern und
+    Eintrag in die Resources (data/<ordner>/<name>.tres). Mit einem Ordner als Argument: nur Dateien dorthin
+    (Prototyp). --parts: zusätzlich jedes Teil einzeln. Weitere Argumente ohne -- und ohne / wählen Figuren aus."""
+    out_dir = None
     parts = "--parts" in argv
+    only = []
     for arg in argv[1:]:
-        if not arg.startswith("--"):
+        if arg.startswith("--"):
+            continue
+        if "/" in arg or "\\" in arg:
             out_dir = arg
+        else:
+            only.append(arg)
+    count = 0
     for make in FIGURES:
-        fig = make()
-        fig.write(os.path.join(out_dir, fig.name + ".svg"), os.path.join(out_dir, "parts") if parts else None)
-    print("%d Figuren nach %s" % (len(FIGURES), out_dir))
+        fig = build(make)
+        if only and fig.name not in only:
+            continue
+        folder_name = FOLDER.get(fig.name, "enemies")
+        folder = out_dir or os.path.join("art", folder_name)
+        target = os.path.join(folder, fig.name + ".svg")
+        old_height = _svg_height(target)
+        written = fig.write(target, os.path.join(folder, "parts") if parts else None, os.path.join(folder, "anim"))
+        if not out_dir:
+            link(fig.name, folder_name, written, old_height)
+        count += 1
+    print("%d Figuren geschrieben" % count)
     return 0
 
 

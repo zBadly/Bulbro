@@ -1,0 +1,125 @@
+extends GutTest
+## Phase 16, Stufe 3: neu gezeichnete Figuren (tools/make_figures.py) mit Animation (FigureAnimator), unveränderten
+## Hitboxen und dem Spieler über den Gegnern.
+
+const ENEMY_SCENE: PackedScene = preload("res://scenes/enemies/enemy.tscn")
+const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
+const ANIM_CONFIG: FigureAnimConfig = preload("res://data/config/figure_anim_config.tres")
+const ARENA_CONFIG: ArenaConfig = preload("res://data/config/arena_config.tres")
+const TEST_PATH: String = "user://test_figures.json"
+const SETTLE_FRAMES: int = 10
+## Hitbox-Höhe (halbe alte Texturhöhe) der Gegner vor dem Neuzeichnen.
+const OLD_HIT_HEIGHTS: Dictionary[String, float] = {
+	"schattenling": 28.0, "rammkaefer": 28.0, "russspucker": 30.0, "flackerer": 32.0, "motte": 24.0,
+	"kolbengolem": 75.0, "dimmer": 115.0,
+}
+
+
+func _player() -> Player:
+	var player: Player = PLAYER_SCENE.instantiate()
+	player.rng = RandomNumberGenerator.new()
+	add_child_autofree(player)
+	player.apply_character(load("res://data/characters/standardbirne.tres"))
+	return player
+
+
+func _all_enemies() -> Array[EnemyData]:
+	var out: Array[EnemyData] = []
+	for file: String in DirAccess.get_files_at("res://data/enemies"):
+		if file.ends_with(".tres"):
+			out.append(load("res://data/enemies/" + file) as EnemyData)
+	return out
+
+
+func test_animator_cycles_frames_and_blinks() -> void:
+	var base: Texture2D = PlaceholderTexture2D.new()
+	var extra: Texture2D = PlaceholderTexture2D.new()
+	var blink: Texture2D = PlaceholderTexture2D.new()
+	var animator: FigureAnimator = FigureAnimator.new()
+	animator.setup(base, [extra], blink)
+	assert_true(animator.is_animated())
+	var seen: Dictionary = {}
+	var step: float = ANIM_CONFIG.blink_duration * 0.5
+	var t: float = 0.0
+	while t < ANIM_CONFIG.blink_interval_max * 2.0 + ANIM_CONFIG.frame_time * 4.0:
+		seen[animator.advance(step)] = true
+		t += step
+	assert_true(seen.has(base), "Grundbild")
+	assert_true(seen.has(extra), "Zusatzbild")
+	assert_true(seen.has(blink), "Blinzeln")
+
+
+func test_animator_without_frames_keeps_the_base() -> void:
+	var base: Texture2D = PlaceholderTexture2D.new()
+	var animator: FigureAnimator = FigureAnimator.new()
+	var none: Array[Texture2D] = []
+	animator.setup(base, none, null)
+	assert_false(animator.is_animated())
+	assert_eq(animator.advance(10.0), base)
+
+
+func test_redrawn_enemies_keep_their_hitbox() -> void:
+	var player: Player = _player()
+	for id: String in OLD_HIT_HEIGHTS:
+		var data: EnemyData = load("res://data/enemies/%s.tres" % id)
+		assert_eq(data.hit_height, OLD_HIT_HEIGHTS[id], "%s: hit_height" % id)
+		var enemy: Enemy = ENEMY_SCENE.instantiate()
+		add_child_autofree(enemy)
+		enemy.setup(data)
+		enemy.activate(1, Vector2.ZERO, player, Rect2(), player.rng)
+		enemy.set_physics_process(false)
+		assert_eq(enemy.hit_height, OLD_HIT_HEIGHTS[id], "%s: Trefferhöhe wie früher" % id)
+		var shape: CollisionShape2D = enemy.get_node("CollisionShape")
+		assert_eq(shape.position.y, -OLD_HIT_HEIGHTS[id], "%s: Hitbox-Position wie früher" % id)
+
+
+func test_animation_frames_match_the_base_texture() -> void:
+	var characters: Array[CharacterData] = [load("res://data/characters/standardbirne.tres")]
+	var sources: Array[Resource] = []
+	sources.append_array(_all_enemies())
+	sources.append_array(characters)
+	for data: Resource in sources:
+		var base: Texture2D = data.get("texture")
+		var frames: Array[Texture2D] = data.get("anim_frames")
+		var blink: Texture2D = data.get("blink_texture")
+		for frame: Texture2D in frames:
+			assert_eq(frame.get_size(), base.get_size(), "%s: Zusatzbild deckungsgleich" % data.get("id"))
+		if blink != null:
+			assert_eq(blink.get_size(), base.get_size(), "%s: Blinzel-Bild deckungsgleich" % data.get("id"))
+
+
+func test_redrawn_figures_are_animated() -> void:
+	for id: String in OLD_HIT_HEIGHTS:
+		var data: EnemyData = load("res://data/enemies/%s.tres" % id)
+		assert_true(not data.anim_frames.is_empty() or data.blink_texture != null, "%s animiert" % id)
+	var bulbro: CharacterData = load("res://data/characters/standardbirne.tres")
+	assert_not_null(bulbro.blink_texture, "Bulbro blinzelt")
+
+
+func test_player_is_drawn_above_enemies_and_below_projectiles() -> void:
+	var enemy: Node2D = ENEMY_SCENE.instantiate()
+	var projectile: Node2D = load("res://scenes/projectiles/enemy_projectile.tscn").instantiate()
+	assert_gt(ARENA_CONFIG.player_z_index, enemy.z_index, "Spieler über Gegnern")
+	assert_lt(ARENA_CONFIG.player_z_index, projectile.z_index, "Treffer-Projektile bleiben sichtbar")
+	enemy.free()
+	projectile.free()
+
+
+func test_arena_puts_the_player_on_its_layer() -> void:
+	SaveManager.use_path(TEST_PATH)
+	SaveManager.reset()
+	GameState.character = null
+	GameState.difficulty = null
+	var arena: Arena = load("res://scenes/world/arena.tscn").instantiate()
+	add_child(arena)
+	for i: int in SETTLE_FRAMES:
+		await get_tree().process_frame
+	assert_eq(arena.player.z_index, ARENA_CONFIG.player_z_index, "Spieler auf eigener Ebene über den Gegnern")
+	arena.queue_free()
+	await get_tree().process_frame
+	get_tree().paused = false
+	GameState.is_run_active = false
+	if FileAccess.file_exists(TEST_PATH):
+		DirAccess.remove_absolute(TEST_PATH)
+	SaveManager.use_path("user://test_save.json")
+	SaveManager.reset()

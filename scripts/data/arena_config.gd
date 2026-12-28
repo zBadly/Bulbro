@@ -16,6 +16,10 @@ extends Resource
 ## Abdunklung der Szene (CanvasModulate), wenn Licht in den Optionen aktiv ist.
 @export var darkness_color: Color = Color.WHITE
 
+## Zeichenebene der Spielfiguren: über allen Gegnern (z 0), unter den Projektilen (z 5), damit der Spieler nie
+## verdeckt wird, Treffer aber sichtbar bleiben.
+@export var player_z_index: int = 0
+
 
 func get_rect() -> Rect2:
 	return Rect2(-size * 0.5, size)

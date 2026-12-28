@@ -218,6 +218,7 @@ class Part:
         """Auge mit Iris, Pupille und Glanzpunkt. lid = (links_y, rechts_y) relativ (-1 oben .. 1 unten) für
         schiefe/böse Lider; brow = Breite der Braue (Tuschestrich über dem Lid); bags = Farbe der Augenringe."""
         rng = self.figure.rng
+        self.figure.add_blink(self.name, cx, cy, rx, ry, lid_color)
         if glow:
             self.glow(cx, cy, rx * 2.2, ry * 2.2, glow, 0.55)
         if bags:
@@ -307,6 +308,10 @@ class Figure:
         self.defs = []
         self.shadow = None
         self._ids = 0
+        # Animation: wobble = {teil: transform} für das zweite Bild, blinks = geschlossene Augen für das Blinzel-Bild.
+        self.wobble = {}
+        self.blinks = []
+        self.blink_color = None
 
     def new_id(self, prefix):
         self._ids += 1
@@ -331,19 +336,40 @@ class Figure:
     def ground_shadow(self, cx, cy, rx, ry, opacity=0.38):
         self.shadow = (cx, cy, rx, ry, opacity)
 
-    def _ink(self, parts):
+    def add_blink(self, part, cx, cy, rx, ry, color=None):
+        """Auge, das im Blinzel-Bild geschlossen gezeichnet wird (Lid in color bzw. blink_color)."""
+        self.blinks.append((part, cx, cy, rx, ry, color))
+
+    def _closed_eyes(self, part_name):
+        out = []
+        for part, cx, cy, rx, ry, color in self.blinks:
+            if part != part_name:
+                continue
+            lid = color or self.blink_color or "#58408A"
+            out.append('<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="%s"/>' % (f(cx), f(cy), f(rx * 1.12), f(ry * 1.12), lid))
+            pts = brush_points([(cx - rx * 1.05, cy - ry * 0.05), (cx, cy + ry * 0.35), (cx + rx * 1.05, cy - ry * 0.05)],
+                               [0.4, max(0.9, ry * 0.28), 0.4], 6)
+            out.append('<path d="%s" fill="%s"/>' % (polygon(pts), INK))
+        return "".join(out)
+
+    def _ink(self, parts, transforms):
         rng = random.Random(self.name)
         out = []
         for part in parts:
+            if transforms.get(part.name):
+                out.append('<g transform="%s">' % transforms[part.name])
             for shape in part.inks:
                 pts = jitter(shape.points, rng, INK_JITTER)
                 out.append('<path d="%s" fill="%s" stroke="%s" stroke-width="%s" stroke-linejoin="round" transform="translate(%s %s)"/>'
                            % (shape.d(pts), INK, INK, f(OUTER_WIDTH), f(INK_SHIFT[0]), f(INK_SHIFT[1])))
                 out.append('<path d="%s" fill="%s" stroke="%s" stroke-width="%s" stroke-linejoin="round"/>'
                            % (shape.d(), INK, INK, f(OUTER_WIDTH * 0.72)))
+            if transforms.get(part.name):
+                out.append('</g>')
         return out
 
-    def _svg(self, parts, with_shadow):
+    def _svg(self, parts, with_shadow, transforms=None, blink=False):
+        transforms = transforms or {}
         body = []
         if with_shadow and self.shadow:
             cx, cy, rx, ry, opacity = self.shadow
@@ -351,9 +377,11 @@ class Figure:
             body.append('<defs><radialGradient id="%s"><stop offset="0.55" stop-color="#000000" stop-opacity="%s"/>'
                         '<stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient></defs>' % (gid, f(opacity)))
             body.append('<ellipse id="shadow" cx="%s" cy="%s" rx="%s" ry="%s" fill="url(#%s)"/>' % (f(cx), f(cy), f(rx), f(ry), gid))
-        body.append('<g id="ink">%s</g>' % "".join(self._ink(parts)))
+        body.append('<g id="ink">%s</g>' % "".join(self._ink(parts, transforms)))
         for part in parts:
-            body.append('<g id="%s">%s</g>' % (part.name, "".join(part.items)))
+            extra = ' transform="%s"' % transforms[part.name] if transforms.get(part.name) else ""
+            closed = self._closed_eyes(part.name) if blink else ""
+            body.append('<g id="%s"%s>%s%s</g>' % (part.name, extra, "".join(part.items), closed))
         text = "".join(body)
         defs = [d for d in self.defs if 'id="%s"' % d.split('id="', 1)[1].split('"', 1)[0] and
                 "#%s)" % d.split('id="', 1)[1].split('"', 1)[0] in text]
@@ -363,12 +391,27 @@ class Figure:
                    self.height + self.top,
                    "".join(defs), "\n".join(body)))
 
-    def write(self, path, parts_dir=None):
+    def write(self, path, parts_dir=None, anim_dir=None):
+        """Schreibt die Figur; mit anim_dir zusätzlich <name>_blink.svg (Augen zu) und <name>_wobble.svg (zweites Bild)."""
         os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(self._svg(self.parts, True))
+        written = [path]
+        if anim_dir:
+            os.makedirs(anim_dir, exist_ok=True)
+            if self.blinks:
+                target = os.path.join(anim_dir, "%s_blink.svg" % self.name)
+                with open(target, "w", encoding="utf-8", newline="\n") as handle:
+                    handle.write(self._svg(self.parts, True, blink=True))
+                written.append(target)
+            if self.wobble:
+                target = os.path.join(anim_dir, "%s_wobble.svg" % self.name)
+                with open(target, "w", encoding="utf-8", newline="\n") as handle:
+                    handle.write(self._svg(self.parts, True, transforms=self.wobble))
+                written.append(target)
         if parts_dir:
             os.makedirs(parts_dir, exist_ok=True)
             for part in self.parts:
                 with open(os.path.join(parts_dir, "%s__%s.svg" % (self.name, part.name)), "w", encoding="utf-8", newline="\n") as handle:
                     handle.write(self._svg([part], False))
+        return written

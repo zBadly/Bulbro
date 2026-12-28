@@ -27,7 +27,8 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 27.12.2026 | 4a | Balancing umgesetzt; warte auf die 4 Runs des Spielers |
 | 28.12.2026 | 4a | Runs ausgewertet, Verteidigung „Mensch“ eingeordnet, Simulator-Sonderwellen korrigiert, Vorschläge #2 und offene Punkte vorgelegt |
 | 28.12.2026 | 3 | Stilstudie (4 Varianten), Werkzeugwahl (Python-Stilfilter), Prototyp Vorher/Nachher; vom Spieler verworfen |
-| 28.12.2026 | 3 | Neuer Ansatz: Figuren-Generator, 8 Prototyp-Figuren, Szenen Welle 8 und Boss; hellere Randdunkelheit und größere Gegnerprojektile übernommen; wartet auf OK |
+| 28.12.2026 | 3 | Neuer Ansatz: Figuren-Generator, 8 Prototyp-Figuren, Szenen Welle 8 und Boss; hellere Randdunkelheit und größere Gegnerprojektile übernommen |
+| 28.12.2026 | 4c | Freigabe; Gruppe 1 (8 Prototyp-Figuren) im Spiel aktiv, Blinzeln/Wackeln, Spieler über den Gegnern, Hitboxen unverändert |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -699,3 +700,16 @@ Rückmeldung des Spielers: Stil passt grundsätzlich (Dimmer, Kolbengolem, Rammk
 Bilder neu: `figuren_vorher_nachher.png`, `silhouetten_neu.png`, `welle8_vorher.png` / `welle8_nachher.png`, `boss_vorher.png` / `boss_nachher.png`.
 
 **STOPP:** Prototyp dem Spieler gezeigt. Nach OK: restliche Figuren (Gegner, Elites, Bosse, Charaktere, Porträts), dann Waffen, Items und UI in Gruppen; dabei Figuren aus `art/proto` an ihre Plätze übernehmen und `tools/art_style.py` entfernen.
+
+## Stufe 4c: Grafik in Gruppen
+
+Freigabe des Spielers (28.12.2026): restliche Figuren in Gruppen (übrige Gegner, Elites, Bosse, Charaktere und Porträts, dann Waffen, Items, Begleiter, Türme und UI), nach jeder Gruppe Silhouetten-Test, Vorher/Nachher und Spielszene, Commit, Push; Gruppen sofort im Spiel aktivieren. Ergänzungen: Spielfigur immer sichtbar (gilt für alle Charaktere, später alle Spieler im Koop); Teile-Ausgabe für leichte Animationen nutzen.
+
+### Gruppe 1: Prototyp-Figuren im Spiel (28.12.2026)
+
+- Bulbro (Standardbirne), Schattenling, Rammkäfer, Rußspucker, Flackerer, Motte, Kolbengolem, Der Dimmer aus `tools/make_figures.py` an ihren Plätzen (`art/enemies`, `art/characters`), Porträt neu (`make_portraits.py` passt jetzt die viewBox des Sprites ein).
+- **Spieler immer sichtbar:** `ArenaConfig.player_z_index` = 3, der Spieler samt Waffen liegt über allen Gegnern (z 0) und unter den Projektilen (z 5), damit Treffer sichtbar bleiben. Gewählt statt einer durchscheinenden Kontur: einfacher, ohne Shader-Kosten, gilt automatisch für jeden Charakter (und später jeden Spieler). Bild: `docs/art_study/gruppe1_welle8_spieler_oben.png`.
+- **Animation:** Der Generator erzeugt aus den Teilen ein Blinzel-Bild (Augen zu) und ein Wackel-Bild (z. B. Tentakel geneigt, Flügel geschlagen, Rauch gestiegen, Halstuch weht). `FigureAnimator` wechselt Grundbild und Wackel-Bild (0,32 s ± 25 % je Figur) und blinzelt alle 2,2–5,5 s für 0,13 s; eigener Zufall, beeinflusst keine Seeds. Eingefrorene Gegner stehen still. Felder `anim_frames`, `blink_texture` in `EnemyData`/`CharacterData`, Werte in `data/config/figure_anim_config.tres`.
+- **Hitboxen unverändert:** neues Feld `EnemyData.hit_height` (Körpermitte über den Füßen, 0 = halbe Texturhöhe); der Generator trägt beim ersten Mal die halbe alte Texturhöhe ein.
+- Werkzeug `tools/figure_scene.tscn` für die Spielszenen (Welle, Gegnerliste, Charakter), Tests `tests/unit/test_figures.gd`.
+

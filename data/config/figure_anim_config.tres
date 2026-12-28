@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FigureAnimConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/figure_anim_config.gd" id="1_fanim"]
+
+[resource]
+script = ExtResource("1_fanim")
+frame_time = 0.32
+frame_time_jitter = 0.25
+blink_interval_min = 2.2
+blink_interval_max = 5.5
+blink_duration = 0.13

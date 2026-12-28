@@ -16,6 +16,9 @@ SCALE = 1.25
 OUTLINE = "#2A1E2E"
 PANEL = "#1B1B24"
 SWING_SUFFIX = "_kristalle"
+# Bezugsgröße der Sprites: Inhalt wird in dieses Format eingepasst und dann mit SCALE vergrößert.
+BASE_W = 72.0
+BASE_H = 96.0
 
 # Lichtfarbe je Charakter (gleich wie light_color in data/characters, sonst Bulbro-Gelb)
 GLOW = {
@@ -42,14 +45,22 @@ def inner(path: str, prefix: str) -> str:
     return body
 
 
+def view_box(path: str) -> tuple:
+    """viewBox des Sprites (neu gezeichnete Figuren können Rand oben haben)."""
+    with open(path, encoding="utf-8") as f:
+        match = re.search(r'viewBox="([^"]+)"', f.read())
+    return tuple(float(v) for v in match.group(1).split()) if match else (0.0, 0.0, BASE_W, BASE_H)
+
+
 def portrait(char_id: str) -> str:
     color = GLOW.get(char_id, "#FFE066")
     body = inner(os.path.join(SRC, char_id + ".svg"), "s-")
     swing = os.path.join(SRC, char_id + SWING_SUFFIX + ".svg")
     if os.path.exists(swing):
         body += inner(swing, "k-")
-    w, h = 72 * SCALE, 96 * SCALE
-    tx, ty = (SIZE - w) / 2, (SIZE - h) / 2 + 2
+    vx, vy, vw, vh = view_box(os.path.join(SRC, char_id + ".svg"))
+    k = min(BASE_W / vw, BASE_H / vh) * SCALE
+    tx, ty = (SIZE - vw * k) / 2 - vx * k, (SIZE - vh * k) / 2 + 2 - vy * k
     c = SIZE / 2
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}" viewBox="0 0 {SIZE} {SIZE}">\n'
@@ -60,7 +71,7 @@ def portrait(char_id: str) -> str:
         f'  <circle cx="{c}" cy="{c}" r="{c - 4}" fill="url(#p-glow)"/>\n'
         f'  <circle cx="{c}" cy="{c}" r="{c - 4}" fill="none" stroke="{color}" stroke-width="3" stroke-opacity="0.8"/>\n'
         f'  <circle cx="{c}" cy="{c}" r="{c - 2}" fill="none" stroke="{OUTLINE}" stroke-width="2"/>\n'
-        f'  <g transform="translate({tx:.1f},{ty:.1f}) scale({SCALE})">{body}  </g>\n'
+        f'  <g transform="translate({tx:.1f},{ty:.1f}) scale({round(k, 4):g})">{body}  </g>\n'
         f'</svg>\n')
 
 

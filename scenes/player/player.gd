@@ -73,6 +73,7 @@ var _still_active: bool = false
 var _aim_direction: Vector2 = Vector2.RIGHT
 ## Nachschwingendes Zusatzteil des Charakters (Kronleuchter-Kristalle), sonst null.
 var _swing: Sprite2D
+var _animator: FigureAnimator = FigureAnimator.new()
 
 @onready var _visual: Node2D = $Visual
 @onready var _sprite: Sprite2D = $Visual/Sprite
@@ -143,6 +144,8 @@ func _physics_process(delta: float) -> void:
 		_invulnerable_left -= delta
 	if is_dead:
 		return
+	if _animator.is_animated():
+		_sprite.texture = _animator.advance(delta)
 	var direction: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
 	velocity = direction * get_move_speed()
 	move_and_slide()
@@ -167,7 +170,8 @@ func get_pickup_radius() -> float:
 
 
 func get_body_texture() -> Texture2D:
-	return _sprite.texture
+	# Grundbild statt des gerade gezeigten Animationsbilds (sonst übernimmt z. B. das Spiegelbild ein Blinzeln).
+	return character.texture if character != null else _sprite.texture
 
 
 ## Körpermitte in Weltkoordinaten (Ziel für Pickups).
@@ -352,6 +356,7 @@ func admin_set_level(level: int) -> void:
 func _apply_character_visuals(data: CharacterData) -> void:
 	_sprite.texture = data.texture
 	_sprite.offset = Vector2(0.0, -data.texture.get_height() * 0.5)
+	_animator.setup(data.texture, data.anim_frames, data.blink_texture)
 	if data.light_color.a > 0.0:
 		_light.color = data.light_color
 	if data.idle_style == CharacterData.IdleStyle.HOVER_FLICKER:

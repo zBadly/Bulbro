@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/data/behaviors/healer_data.gd" id="1_eebjo"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="2_t80md"]
 [ext_resource type="Texture2D" path="res://art/enemies/flackerer.svg" id="3_gbgst"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/flackerer_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/flackerer_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_mv7nf"]
 script = ExtResource("1_eebjo")
@@ -19,6 +21,9 @@ lore_text = "LORE_ENEMY_FLACKERER"
 id = &"flackerer"
 name_key = "ENEMY_FLACKERER"
 texture = ExtResource("3_gbgst")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 32.0
 collision_radius = 20.0
 base_hp = 10.0
 hp_per_wave = 8.0

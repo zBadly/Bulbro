@@ -141,3 +141,19 @@ Die Projektile der Fernkämpfer übernehmen deren Akzentfarbe, damit der Spieler
 - Keine reinen Schwarz- oder Weißflächen außer Glanzpunkten.
 - Keine Motive, Formen oder Farben, die Brotato-Assets direkt nachbilden.
 - Keine externen Referenzen (Bilder, Fonts) im SVG.
+
+## Figuren ab Phase 16 (Generator)
+
+Gegner und Charaktere werden nicht mehr von Hand als SVG geschrieben, sondern mit `tools/make_figures.py` (Baukasten `tools/figure_kit.py`) erzeugt: `python tools/make_figures.py [name ...]` schreibt `art/<ordner>/<name>.svg`, die Animationsbilder `art/<ordner>/anim/<name>_blink.svg` / `<name>_wobble.svg` und trägt sie in `data/<ordner>/<name>.tres` ein (beim ersten Mal auch `hit_height` = halbe alte Texturhöhe, damit die Hitbox gleich bleibt). Danach `python tools/make_portraits.py` für Charaktere und `--import`.
+
+| Regel | Umsetzung |
+|---|---|
+| Silhouette | Jeder Gegnertyp allein am Umriss erkennbar (Silhouetten-Test in Spielgröße); weg vom Kreis: Tropfen, Kästen, Insekten, Tentakel, Rüstung. |
+| Kontur | Tusche-Silhouette außen 4,2 px (leicht verzittert, nach unten rechts versetzt), Innenlinien 1,1–1,4 px, Farbe `#1F1529`. |
+| Schattierung | Grundfarbe, Schattenseite unten rechts, Glanzlicht oben links (weiß, Deckkraft 0,82), weicher Bodenschatten. |
+| Randlicht | Gegner: heller violetter Saum `#CDB8F7` oben links an jeder Form mit Kontur (nicht Metall, Knochen, Glas). |
+| Rollenfarbe | als großflächiges Detail in der Figur (Flamme, Ofentür, Horn), nicht nur als Rand. |
+| Größe | normale Gegner 15 % größer als früher (`ENEMY_SCALE`), Heiler 40 % (`HEALER_SCALE`); Hitboxen bleiben. |
+| Teile | jede Figur aus benannten Teilen (`body`, `eyes`, `mouth`, `arms`, `tentacles`, `wings` ...); daraus entstehen das Blinzel-Bild (Augen zu) und das Wackel-Bild (Teile leicht verschoben), abgespielt von `FigureAnimator` (Werte in `figure_anim_config.tres`). |
+| Spieler | wird immer über den Gegnern gezeichnet (`player_z_index` in `arena_config.tres`), unter den Projektilen. |
+

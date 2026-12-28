@@ -1,0 +1,63 @@
+extends Node
+## Spielszene für den Grafik-Abgleich (Phase 16, Stufe 3): springt in eine Welle, spawnt die gewünschten Gegner
+## im Ring um den Spieler und speichert Screenshots in echter Größe. Waffen feuern nicht, der Spieler ist unverwundbar.
+## godot --path . res://tools/figure_scene.tscn -- --mute --save=user://shot_figures.json out=<ordner> tag=<name>
+##   wave=8 enemies=schattenling:6,motte:8 character=standardbirne extra_wait=5
+## Ein Lauf zählt als Admin-Run (keine Freischaltungen/Statistiken).
+
+const MAIN_SCENE: String = "res://scenes/world/main.tscn"
+const WEAPONS: Array[String] = ["funkenpistole", "kabelpeitsche", "glasscherbe", "lampenhammer"]
+const RING_RADIUS: float = 430.0
+const RING_STEP: float = 80.0
+const SHOT_TIMES: Array[float] = [0.5, 1.3]
+
+
+func _ready() -> void:
+	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5"}
+	for arg: String in OS.get_cmdline_user_args():
+		if "=" in arg and not arg.begins_with("--"):
+			args[arg.get_slice("=", 0)] = arg.get_slice("=", 1)
+	seed(8)
+	await get_tree().process_frame
+	GameState.set_run_setup(load("res://data/characters/%s.tres" % args["character"]), null, load("res://data/difficulties/spannung_0.tres"))
+	var main: Node = load(MAIN_SCENE).instantiate()
+	get_tree().root.add_child(main)
+	var arena: Node = main.get_node("Arena")
+	var player: Node = arena.get("player")
+	for i in 5:
+		await get_tree().process_frame
+	GameState.admin.used = true
+	GameState.admin.infinite_hp = true
+	var slots: Node = player.get("weapon_slots")
+	for path: String in WEAPONS:
+		slots.call("add_weapon", load("res://data/weapons/%s.tres" % path), 1)
+	slots.process_mode = Node.PROCESS_MODE_DISABLED
+	var manager: Node = arena.get("wave_manager")
+	var center: Vector2 = (player as Node2D).global_position
+	manager.call("admin_jump_to_wave", int(args["wave"]))
+	await _seconds(float(args["extra_wait"]))
+	var spawns: Array[String] = []
+	for entry: String in String(args["enemies"]).split(",", false):
+		var count: int = int(entry.get_slice(":", 1)) if ":" in entry else 1
+		for i in count:
+			spawns.append(entry.get_slice(":", 0))
+	for index in spawns.size():
+		var angle: float = TAU * index / spawns.size()
+		manager.call("spawn_enemy", load("res://data/enemies/%s.tres" % spawns[index]), center + Vector2.from_angle(angle) * (RING_RADIUS + RING_STEP * (index % 3)))
+	var elapsed: float = 0.0
+	var shot: int = 0
+	while shot < SHOT_TIMES.size():
+		await get_tree().process_frame
+		elapsed += get_process_delta_time()
+		if elapsed >= SHOT_TIMES[shot]:
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png("%s/%s_%d.png" % [args["out"], args["tag"], shot])
+			shot += 1
+	get_tree().quit()
+
+
+func _seconds(value: float) -> void:
+	var left: float = value
+	while left > 0.0:
+		await get_tree().process_frame
+		left -= get_process_delta_time()

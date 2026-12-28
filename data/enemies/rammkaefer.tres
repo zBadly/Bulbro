@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/data/behaviors/charge_data.gd" id="1_7kdn0"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="2_4v2x8"]
 [ext_resource type="Texture2D" path="res://art/enemies/rammkaefer.svg" id="3_pw8ns"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/rammkaefer_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/rammkaefer_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_xg8um"]
 script = ExtResource("1_7kdn0")
@@ -20,6 +22,9 @@ lore_text = "LORE_ENEMY_RAMMKAEFER"
 id = &"rammkaefer"
 name_key = "ENEMY_RAMMKAEFER"
 texture = ExtResource("3_pw8ns")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 28.0
 collision_radius = 22.0
 base_hp = 4.0
 hp_per_wave = 2.5

@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://scripts/data/behaviors/phased_data.gd" id="5_28a8p"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="6_q2kpn"]
 [ext_resource type="Texture2D" path="res://art/enemies/dimmer.svg" id="7_lrjlj"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/dimmer_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/dimmer_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_hb2mj"]
 script = ExtResource("4_tmehi")
@@ -68,6 +70,9 @@ lore_text = "LORE_ENEMY_DIMMER"
 id = &"dimmer"
 name_key = "ENEMY_DIMMER"
 texture = ExtResource("7_lrjlj")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 115.0
 collision_radius = 95.0
 base_hp = 29000.0
 hp_per_wave = 0.0

@@ -12,3 +12,4 @@ camera_margin = 150.0
 darkness_color = Color(0.8, 0.8, 0.88, 1)
 outside_margin = 1400.0
 outside_tint = Color(0.45, 0.45, 0.52, 1)
+player_z_index = 3

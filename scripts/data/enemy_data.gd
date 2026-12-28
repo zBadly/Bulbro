@@ -6,6 +6,12 @@ extends Resource
 @export var name_key: String = ""
 @export var texture: Texture2D
 @export var collision_radius: float = 0.0
+## Höhe der Körpermitte (Hitbox, Trefferpunkt) über den Füßen; 0 = halbe Texturhöhe. Neu gezeichnete, größere
+## Figuren behalten so ihre bisherige Hitbox.
+@export var hit_height: float = 0.0
+## Leichte Animation (FigureAnimator): Zusatzbilder im Wechsel mit texture, Blinzel-Bild mit geschlossenen Augen.
+@export var anim_frames: Array[Texture2D] = []
+@export var blink_texture: Texture2D
 ## Lexikon: Übersetzungsschlüssel eines witzigen Satzes (Glühbirnen-Thema).
 @export var lore_text: String = ""
 ## Lexikon: Verhalten und Konter-Tipp (Übersetzungsschlüssel).

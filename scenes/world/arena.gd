@@ -82,6 +82,7 @@ func _ready() -> void:
 	_floor.position = rect.get_center()
 	_add_outside_floor(rect)
 	player.arena_bounds = rect
+	player.z_index = config.player_z_index
 	if resume.is_empty():
 		player.apply_character(GameState.character)
 		if GameState.starting_weapon != null:
