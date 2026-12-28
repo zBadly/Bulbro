@@ -11,9 +11,16 @@ const TITLE_SIZE: int = 28
 const TEXT_SIZE: int = 19
 const ARROW: String = " » "
 const SECTION_GAP: float = 10.0
+const PORTRAIT_SIZE: Vector2 = Vector2(56, 56)
+const HEADER_GAP: int = 10
+const NAME_SIZE: int = 22
 
 var _stats: StatSystem
 var _title: Label
+## Kopfzeile mit Porträt und Name des eigenen Charakters (nur mit show_character; Tooltip setzt der Aufrufer).
+var _header: PanelContainer
+var _portrait: TextureRect
+var _name: Label
 ## Eine Zeile pro Stat; Sekundär-Stats mit Wert 0 sind ausgeblendet.
 var _rows: Dictionary[StringName, RichTextLabel] = {}
 
@@ -24,6 +31,23 @@ func _init() -> void:
 	var box: VBoxContainer = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 0)
 	add_child(box)
+	_header = PanelContainer.new()
+	_header.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	_header.visible = false
+	box.add_child(_header)
+	var header_row: HBoxContainer = HBoxContainer.new()
+	header_row.add_theme_constant_override("separation", HEADER_GAP)
+	_header.add_child(header_row)
+	_portrait = TextureRect.new()
+	_portrait.custom_minimum_size = PORTRAIT_SIZE
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	header_row.add_child(_portrait)
+	_name = UiStyle.make_label(NAME_SIZE)
+	_name.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	header_row.add_child(_name)
 	_title = UiStyle.make_label(TITLE_SIZE)
 	box.add_child(_title)
 	for stat: StringName in Stats.PRIMARY:
@@ -38,6 +62,20 @@ func _init() -> void:
 func setup(stats: StatSystem) -> void:
 	_stats = stats
 	refresh()
+
+
+## Zeigt Porträt und Name über den Stats und gibt die Kopfzeile zurück (fokussierbar, für einen Tooltip).
+func show_character(character: CharacterData) -> Control:
+	_portrait.texture = DataIcons.of(character)
+	_name.text = tr(character.name_key)
+	_header.visible = true
+	_header.focus_mode = Control.FOCUS_ALL
+	_header.mouse_filter = Control.MOUSE_FILTER_STOP
+	return _header
+
+
+func get_header() -> Control:
+	return _header
 
 
 static func cap_of(stat: StringName) -> float:

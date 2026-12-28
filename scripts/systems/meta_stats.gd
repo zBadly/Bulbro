@@ -89,6 +89,11 @@ static func _name_or_dash(data: Resource) -> String:
 	return TextFormat.t(data.get("name_key")) if data != null else DASH
 
 
+## Name mit Bild aus der Resource (gesperrt als Silhouette) für Tabellenzellen.
+static func _icon_name(data: Resource, locked: bool = false) -> String:
+	return DataIcons.bbcode_of(data, locked) + _name_or_dash(data) if data != null else DASH
+
+
 ## Reiter "Allgemein": Kennzahl und Wert.
 static func general_rows() -> Array[PackedStringArray]:
 	var runs: int = SaveManager.get_stat(SaveManager.STAT_RUNS)
@@ -131,7 +136,7 @@ static func character_rows() -> Array[PackedStringArray]:
 	var rows: Array[PackedStringArray] = [PackedStringArray([TextFormat.t("META_COL_CHARACTER"), TextFormat.t("META_RUNS"),
 		TextFormat.t("META_COL_WON_LEVELS"), TextFormat.t("META_ENDLESS_BEST"), TextFormat.t("META_FAVORITE_WEAPON")])]
 	for character: CharacterData in Unlocks.all_characters():
-		var title: String = TextFormat.t(character.name_key)
+		var title: String = _icon_name(character, not Unlocks.is_unlocked(character))
 		if not Unlocks.is_unlocked(character):
 			rows.append(PackedStringArray([title, TextFormat.t("META_LOCKED"), "", "", ""]))
 			continue
@@ -142,7 +147,7 @@ static func character_rows() -> Array[PackedStringArray]:
 		var endless: int = SaveManager.get_endless_best(character.id)
 		rows.append(PackedStringArray([title, RunReport.format_int(character_runs(character.id)), "  ".join(levels),
 			TextFormat.t("RUN_STATS_ENDLESS_WAVE") % [endless, Lexicon.endless_wave(endless)] if endless > 0 else DASH,
-			_name_or_dash(favorite_weapon(character.id))]))
+			_icon_name(favorite_weapon(character.id))]))
 	return rows
 
 
@@ -151,7 +156,7 @@ static func weapon_rows() -> Array[PackedStringArray]:
 	var list: Array[Array] = []
 	for res: Resource in DataRegistry.get_all("weapons"):
 		var weapon: WeaponData = res as WeaponData
-		list.append([TextFormat.t(weapon.name_key), weapon_kills(weapon.id), purchases(weapon.id)])
+		list.append([TextFormat.t(weapon.name_key), weapon_kills(weapon.id), purchases(weapon.id), DataIcons.bbcode_of(weapon)])
 	return _sorted_rows(TextFormat.t("META_COL_WEAPON"), list)
 
 
@@ -163,7 +168,7 @@ static func item_rows() -> Array[PackedStringArray]:
 			var kills: int = item_kills(id)
 			var bought: int = purchases(id)
 			if kills > 0 or bought > 0:
-				list.append([TextFormat.t(res.get("name_key")), kills, bought])
+				list.append([TextFormat.t(res.get("name_key")), kills, bought, DataIcons.bbcode_of(res)])
 	return _sorted_rows(TextFormat.t("META_COL_ITEM"), list)
 
 
@@ -172,7 +177,7 @@ static func _sorted_rows(title: String, list: Array[Array]) -> Array[PackedStrin
 		return a[1] > b[1] if a[1] != b[1] else (a[2] > b[2] if a[2] != b[2] else String(a[0]) < String(b[0])))
 	var rows: Array[PackedStringArray] = [PackedStringArray([title, TextFormat.t("META_COL_KILLS"), TextFormat.t("META_COL_BOUGHT")])]
 	for entry: Array in list:
-		rows.append(PackedStringArray([entry[0], RunReport.format_int(entry[1]), RunReport.format_int(entry[2])]))
+		rows.append(PackedStringArray([String(entry[3]) + String(entry[0]), RunReport.format_int(entry[1]), RunReport.format_int(entry[2])]))
 	if list.is_empty():
 		rows.append(PackedStringArray([TextFormat.t("META_NONE"), "", ""]))
 	return rows
@@ -184,13 +189,18 @@ static func enemy_rows() -> Array[PackedStringArray]:
 	for res: Resource in DataRegistry.get_all("enemies"):
 		var enemy: EnemyData = res as EnemyData
 		var kind: int = Lexicon.EnemyKind.BOSS if enemy.is_boss else (Lexicon.EnemyKind.ELITE if enemy.is_elite else Lexicon.EnemyKind.NORMAL)
-		list.append([TextFormat.t(enemy.name_key), enemy_kills(enemy.id), TextFormat.t(Lexicon.ENEMY_KIND_KEYS[kind])])
+		list.append([TextFormat.t(enemy.name_key), enemy_kills(enemy.id), TextFormat.t(Lexicon.ENEMY_KIND_KEYS[kind]), DataIcons.bbcode_of(enemy)])
 	list.sort_custom(func(a: Array, b: Array) -> bool: return a[1] > b[1] if a[1] != b[1] else String(a[0]) < String(b[0]))
 	var rows: Array[PackedStringArray] = [PackedStringArray([TextFormat.t("META_COL_ENEMY"), TextFormat.t("META_COL_KIND"),
 		TextFormat.t("META_COL_KILLS")])]
 	for entry: Array in list:
-		rows.append(PackedStringArray([entry[0], entry[2], RunReport.format_int(entry[1])]))
+		rows.append(PackedStringArray([String(entry[3]) + String(entry[0]), entry[2], RunReport.format_int(entry[1])]))
 	return rows
+
+
+## Bild des Charakters eines Eintrags der Run-Historie (für die Listen-Schaltfläche).
+static func history_icon(entry: Dictionary) -> Texture2D:
+	return DataIcons.of(RunSave.find(Unlocks.CHARACTER_CATEGORY, String(entry.get("character", ""))))
 
 
 ## Kurzzeile eines Eintrags der Run-Historie für die Liste.
@@ -217,8 +227,8 @@ static func history_rows(entry: Dictionary) -> Array[PackedStringArray]:
 	return [
 		PackedStringArray([TextFormat.t("META_COL_STAT"), TextFormat.t("META_COL_VALUE")]),
 		PackedStringArray([TextFormat.t("META_COL_DATE"), format_date(int(entry.get("date", 0)))]),
-		PackedStringArray([TextFormat.t("META_COL_CHARACTER"), _name_or_dash(character)]),
-		PackedStringArray([TextFormat.t("META_START_WEAPON"), _name_or_dash(RunSave.find("weapons", String(entry.get("weapon", ""))))]),
+		PackedStringArray([TextFormat.t("META_COL_CHARACTER"), _icon_name(character)]),
+		PackedStringArray([TextFormat.t("META_START_WEAPON"), _icon_name(RunSave.find("weapons", String(entry.get("weapon", ""))))]),
 		PackedStringArray([TextFormat.t("META_COL_DIFFICULTY"), str(int(entry.get("difficulty", 0)))]),
 		PackedStringArray([TextFormat.t("META_COL_RESULT"), _result_text(entry)]),
 		PackedStringArray([TextFormat.t("RUN_STATS_WAVE"), _wave_text(entry)]),
@@ -235,6 +245,7 @@ static func history_source_rows(entry: Dictionary) -> Array[PackedStringArray]:
 		TextFormat.t("RUN_STATS_COL_DAMAGE"), TextFormat.t("RUN_STATS_COL_KILLS")])]
 	for top: Variant in entry.get("top_sources", []):
 		var source: Dictionary = top as Dictionary
-		rows.append(PackedStringArray([RunReport.source_name(StringName(source.get("source", ""))),
+		var origin: StringName = StringName(source.get("source", ""))
+		rows.append(PackedStringArray([DataIcons.bbcode(RunReport.source_icon(origin)) + RunReport.source_name(origin),
 			RunReport.format_int(int(source.get("damage", 0))), RunReport.format_int(int(source.get("kills", 0)))]))
 	return rows

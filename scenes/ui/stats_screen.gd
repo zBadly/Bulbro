@@ -245,6 +245,9 @@ func _history_page() -> Control:
 		var button: Button = UiStyle.make_button(MetaStats.history_title(entry), HINT_SIZE + 2)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.clip_text = true
+		button.icon = MetaStats.history_icon(entry)
+		button.expand_icon = false
+		button.add_theme_constant_override("icon_max_width", DataIcons.LIST_ICON_SIZE)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(show_history_entry.bind(entry))
 		button.focus_entered.connect(show_history_entry.bind(entry))

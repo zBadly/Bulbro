@@ -1348,3 +1348,6 @@ HINT_SMARTBULB_FUNKENPISTOLE,"Keine Händler-Synergie: sicherer Fernkampf mit Du
 HINT_SMARTBULB_LASERPOINTER,"Keine Händler-Synergie: schnelle kleine Treffer, wächst mit Fern-Items aus dem günstigeren Shop.","No merchant synergy: fast small hits, grows with ranged items from the cheaper shop."
 HINT_SPIEGELKUGEL_GLASSCHERBE,"Das Spiegelbild sticht mit 40 % Schaden mit; hohe Krit-Chance (20 %), Präzise-Set gibt Krit.","The reflection stabs along at 40% damage; high crit chance (20%), Precise set grants crit."
 HINT_GEWAECHSHAUSLAMPE_AST,"Keine Charakter-Synergie: günstiger Nahkampf, Primitiv-Set gibt Max HP; Gegner in den Lichtranken sind leichte Ziele.","No character synergy: cheap melee, Primitive set grants Max HP; enemies held by light vines are easy targets."
+TOOLTIP_PROGRESS,Fortschritt,Progress
+TOOLTIP_SOUL_JAR,Seelenglas: %d/%d Seelen,Soul jar: %d/%d souls
+TOOLTIP_KILL_CHARGE,%s: %d/%d Kills bis zur Ladung,%s: %d/%d kills until charged

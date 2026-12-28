@@ -152,6 +152,48 @@ static func pet(p: Pet) -> String:
 	return "\n".join(lines)
 
 
+# --- Charakter ---
+
+## Eigener Charakter (Shop-Porträt): Stat-Modifikatoren und Besonderheiten mit denselben Textfunktionen wie
+## das Lexikon, dazu der Fortschritt aufladender Effekte (Seelenglas, Kondensator).
+static func character(player: Player) -> String:
+	var data: CharacterData = player.character
+	var lines: PackedStringArray = ["[font_size=%d]%s[/font_size]" % [TITLE_SIZE, TextFormat.t(data.name_key)]]
+	var stats: String = TextFormat.describe_character_stats(data)
+	if stats != "":
+		lines.append(SECTION_GAP)
+		lines.append(heading(TextFormat.t("LEX_STATS")))
+		lines.append(stats)
+	var special: PackedStringArray = TextFormat.character_special_lines(data)
+	if not special.is_empty():
+		lines.append(SECTION_GAP)
+		lines.append(heading(TextFormat.t("LEX_SPECIAL")))
+		lines.append_array(special)
+	var progress: PackedStringArray = progress_lines(player)
+	if not progress.is_empty():
+		lines.append(SECTION_GAP)
+		lines.append(heading(TextFormat.t("TOOLTIP_PROGRESS")))
+		lines.append_array(progress)
+	return "\n".join(lines)
+
+
+## Seelenglas (GameState.souls) und je aufladendem Effekt (Kondensator) der Stand bis zur nächsten Ladung.
+static func progress_lines(player: Player) -> PackedStringArray:
+	var lines: PackedStringArray = []
+	if GameState.souls.max_souls > 0:
+		lines.append(TextFormat.t("TOOLTIP_SOUL_JAR") % [GameState.souls.souls, GameState.souls.max_souls])
+	for entry: TriggerEntry in player.triggers:
+		if entry.effect is KillChargeEffect:
+			var charge: KillChargeEffect = entry.effect
+			lines.append(TextFormat.t("TOOLTIP_KILL_CHARGE") % [RunReport.source_name(entry.origin),
+				int(entry.state.get(KillChargeEffect.KILLS_KEY, 0)), charge.kills_needed])
+	return lines
+
+
+static func heading(text: String) -> String:
+	return "[color=%s]%s[/color]" % [HEADING_COLOR, text]
+
+
 # --- Run-Werte ---
 
 ## "In diesem Run: 34 Kills, 1234 Schaden" (bei mehreren gleichen: Summe aller).

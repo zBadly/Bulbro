@@ -47,6 +47,9 @@ func _build(focus_hint: String) -> void:
 	_stat_panel = StatPanel.new()
 	root.add_child(_stat_panel)
 	_stat_panel.setup(player.stats)
+	if player.character != null:
+		var portrait: Control = _stat_panel.show_character(player.character)
+		GameTooltip.attach(portrait, TooltipText.character.bind(player))
 
 	# Kopfzeile
 	var header: HBoxContainer = HBoxContainer.new()

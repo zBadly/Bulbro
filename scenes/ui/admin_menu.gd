@@ -167,7 +167,7 @@ func _build_run(box: VBoxContainer) -> void:
 
 func _build_player(box: VBoxContainer) -> void:
 	var char_row: HBoxContainer = _row(box, "ADMIN_CHARACTER")
-	var character: OptionButton = _option(char_row, _characters.map(func(c: CharacterData) -> String: return tr(c.name_key)))
+	var character: OptionButton = _option(char_row, _characters.map(func(c: CharacterData) -> String: return tr(c.name_key)), _characters)
 	character.selected = maxi(0, _characters.find(player.character))
 	_button(char_row, tr("ADMIN_SWITCH"), func() -> void: act(func() -> void:
 		player.switch_character(_characters[character.selected])))
@@ -189,7 +189,7 @@ func _build_player(box: VBoxContainer) -> void:
 
 
 func _build_enemies(box: VBoxContainer) -> void:
-	var enemy: OptionButton = _option(box, _enemies.map(func(e: EnemyData) -> String: return _enemy_label(e)))
+	var enemy: OptionButton = _option(box, _enemies.map(func(e: EnemyData) -> String: return _enemy_label(e)), _enemies)
 	var row: HBoxContainer = _row(box, "ADMIN_COUNT")
 	var count: SpinBox = _spin(row, 1, MAX_SPAWN_COUNT, 1)
 	var where: OptionButton = _option(row, [tr("ADMIN_AT_MOUSE"), tr("ADMIN_RANDOM")])
@@ -201,7 +201,7 @@ func _build_enemies(box: VBoxContainer) -> void:
 
 
 func _build_inventory(box: VBoxContainer) -> void:
-	var weapon: OptionButton = _option(box, _weapons.map(func(w: WeaponData) -> String: return tr(w.name_key)))
+	var weapon: OptionButton = _option(box, _weapons.map(func(w: WeaponData) -> String: return tr(w.name_key)), _weapons)
 	var tier_row: HBoxContainer = _row(box, "ADMIN_TIER")
 	var tier: SpinBox = _spin(tier_row, WeaponData.MIN_TIER, WeaponData.MAX_TIER, WeaponData.MIN_TIER)
 	_button(tier_row, tr("ADMIN_GIVE_WEAPON"), func() -> void: act(func() -> void:
@@ -209,14 +209,14 @@ func _build_inventory(box: VBoxContainer) -> void:
 		_fill_owned()))
 	_owned_weapons = _option(box, [])
 	_button(box, tr("ADMIN_REMOVE_WEAPON"), func() -> void: act(_remove_weapon))
-	var item: OptionButton = _option(box, _items.map(func(i: ItemData) -> String: return "%s (%s)" % [tr(i.name_key), TextFormat.tier_name(i.tier)]))
+	var item: OptionButton = _option(box, _items.map(func(i: ItemData) -> String: return "%s (%s)" % [tr(i.name_key), TextFormat.tier_name(i.tier)]), _items)
 	_button(box, tr("ADMIN_GIVE_ITEM"), func() -> void: act(func() -> void:
 		GameState.add_item(_items[item.selected])
 		player.apply_item(_items[item.selected])
 		_fill_owned()))
 	_owned_items = _option(box, [])
 	_button(box, tr("ADMIN_REMOVE_ITEM"), func() -> void: act(_remove_item))
-	var pet: OptionButton = _option(box, _pets.map(func(p: PetData) -> String: return tr(p.name_key)))
+	var pet: OptionButton = _option(box, _pets.map(func(p: PetData) -> String: return tr(p.name_key)), _pets)
 	var pet_tier_row: HBoxContainer = _row(box, "ADMIN_TIER")
 	var pet_tier: SpinBox = _spin(pet_tier_row, WeaponData.MIN_TIER, WeaponData.MAX_TIER, WeaponData.MIN_TIER)
 	_button(pet_tier_row, tr("ADMIN_GIVE_PET"), func() -> void: act(func() -> void:
@@ -241,7 +241,11 @@ func _build_shop(box: VBoxContainer) -> void:
 		labels.append(tr("ADMIN_OFFER_WEAPON") % tr(weapon.name_key))
 	for pet: PetData in _pets:
 		labels.append(tr("ADMIN_OFFER_PET") % tr(pet.name_key))
-	var offer: OptionButton = _option(box, labels)
+	var sources: Array = []
+	sources.append_array(_items)
+	sources.append_array(_weapons)
+	sources.append_array(_pets)
+	var offer: OptionButton = _option(box, labels, sources)
 	var row: HBoxContainer = _row(box, "ADMIN_SHOP_SLOT")
 	var slot: SpinBox = _spin(row, 1, SHOP_SLOTS, 1)
 	_label(row, "ADMIN_TIER")
@@ -304,13 +308,13 @@ func _fill_owned() -> void:
 		return
 	_owned_weapons.clear()
 	for weapon: Weapon in player.weapon_slots.get_weapons():
-		_owned_weapons.add_item("%s (%s)" % [tr(weapon.data.name_key), TextFormat.tier_name(weapon.tier)])
+		_owned_weapons.add_icon_item(DataIcons.of(weapon.data), "%s (%s)" % [tr(weapon.data.name_key), TextFormat.tier_name(weapon.tier)])
 	_owned_items.clear()
 	for item: ItemData in GameState.items:
-		_owned_items.add_item(tr(item.name_key))
+		_owned_items.add_icon_item(DataIcons.of(item), tr(item.name_key))
 	_owned_pets.clear()
 	for pet: Pet in player.pet_slots.get_pets():
-		_owned_pets.add_item("%s (%s)" % [tr(pet.data.name_key), TextFormat.tier_name(pet.tier)])
+		_owned_pets.add_icon_item(DataIcons.of(pet.data), "%s (%s)" % [tr(pet.data.name_key), TextFormat.tier_name(pet.tier)])
 
 
 func _refresh_state() -> void:
@@ -352,13 +356,20 @@ func _hint(parent: Control, text: String) -> void:
 	parent.add_child(label)
 
 
-func _option(parent: Control, labels: Array) -> OptionButton:
+## Auswahlliste; mit `sources` (Resources in derselben Reihenfolge) zeigt jeder Eintrag das Bild der Resource.
+func _option(parent: Control, labels: Array, sources: Array = []) -> OptionButton:
 	var option: OptionButton = OptionButton.new()
 	option.add_theme_font_override("font", UiStyle.FONT)
 	option.add_theme_font_size_override("font_size", TEXT_SIZE)
+	option.add_theme_constant_override("icon_max_width", DataIcons.LIST_ICON_SIZE)
+	option.get_popup().add_theme_constant_override("icon_max_width", DataIcons.LIST_ICON_SIZE)
 	option.fit_to_longest_item = false
-	for label: String in labels:
-		option.add_item(label)
+	for index: int in labels.size():
+		var texture: Texture2D = DataIcons.of(sources[index]) if index < sources.size() else null
+		if texture != null:
+			option.add_icon_item(texture, labels[index])
+		else:
+			option.add_item(labels[index])
 	parent.add_child(option)
 	return option
 

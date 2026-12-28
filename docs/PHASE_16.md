@@ -603,3 +603,15 @@ Vampirbirne je Startwaffe (`--start-weapons`): siehe Startwaffen-Tabelle; alle d
 
 Über 90 / 60 / 35 % (keine mit einer in Teil 2 geänderten Waffe; alle außer zwei lagen schon vorher darüber und sind durch G1 gesunken): Boxer–Funkenfaust 87/68/45, Lavalampe–Blitzwerfer 89/68/39, Lavalampe–Voodoo-Nadel 91/65/33, Discokugel–Funkenpistole 78/63/27, Discokugel–Prisma 75/61/27, Lichterkette–Glasscherbe 87/62/33 (W1, 2 Punkte drüber), Blitzlicht–Funkenfaust 79/62/33, Kronleuchter–Kristallstab 81/63/26 (W6, 3 Punkte drüber), Kronleuchter–Blitzwerfer 85/69/38, Schwarzlicht–Voodoo-Nadel 85/63/31, Schwarzlicht–Blitzwerfer 83/61/33, Smartbulb–Funkenpistole 91/63/30, Smartbulb–Laserpointer 91/64/33. Restliche Fallen: Lampenhammer bei Boxer, Halogenstrahler, Blitzlicht (bewusst unter dem Ziel bis zum Nahkampf-Faktor), Lichterkette–Funkenpistole.
 
+### UI-Paket 3a/3b (28.12.2026)
+
+a) Bilder in allen Listen, immer aus der Resource (`DataIcons`, `scripts/core/data_icons.gd`: Charakter = Porträt, Item/Achievement = Icon, sonst Textur), gesperrt als schwarze Silhouette wie im Lexikon:
+- Lexikon (Raster und Details) und Achievements hatten schon zu jedem Eintrag ein Bild (geprüft: alle 201 Einträge der 8 Reiter), ebenso die Run-Statistik am Run-Ende.
+- Statistik-Bildschirm: Reiter Charaktere (gesperrte als Silhouette, Lieblingswaffe mit Bild), Waffen/Items, Gegner (inkl. Elites und Bosse); Run-Historie: Listen-Schaltflächen mit Charakter-Porträt, Details mit Charakter und Startwaffe, stärkste Quellen mit Bild. Umsetzung als BBCode-Bild in den Tabellenzellen (`StatTable` unverändert).
+- Admin-Menü: Auswahllisten für Charakter, Gegner, Waffen, Items, Begleiter, besessene Waffen/Items/Begleiter und Shop-Angebote mit Bild (höchstens 30 px).
+- Gegner haben wie im Lexikon keinen Sperrzustand.
+
+b) Shop: Kopfzeile im Stat-Panel mit Porträt und Name des eigenen Charakters; Tooltip bei Maus und Gamepad-Fokus (`TooltipText.character`) mit Stat-Modifikatoren und Besonderheiten über dieselben Textfunktionen wie das Lexikon (`TextFormat.describe_character_stats`, `character_special_lines`) und Fortschritt aufladender Effekte (Seelenglas, Kondensator: Kills bis zur Ladung). Passt in 1280 x 720 (Screenshots Irrlicht und Vampirbirne).
+
+Tests: `tests/unit/test_ui_icons.gd` (Bildquelle, Silhouette, jede Resource hat ein Bild, Statistik-Tabellen, Run-Historie, Tooltip-Inhalt inkl. Seelenglas, Kopfzeile fokussierbar).
+
