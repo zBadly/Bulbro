@@ -4,7 +4,7 @@
 
 Ohne Ordner landen die Figuren im Spiel (art/<art>/, z. B. art/enemies, art/items) samt Animationsbildern, mit
 Ordner unter <ordner>/<art>/. Charaktere, Waffen, Items sowie Begleiter und Bauten stehen in
-tools/figures_characters.py, figures_weapons.py, figures_items.py und figures_pets.py. Mit --parts zusätzlich je Teil eine eigene SVG (gleiche Größe,
+tools/figures_characters.py, figures_weapons.py, figures_items.py, figures_pets.py und figures_ui.py. Mit --parts zusätzlich je Teil eine eigene SVG (gleiche Größe,
 deckungsgleich), damit juice.gd später einzelne Teile animieren kann (Blinzeln, Wackeln).
 Licht kommt von oben links: Schattenseite unten rechts, Glanzlicht oben links.
 """
@@ -19,6 +19,7 @@ from figure_kit import INK, Figure, blob, ellipse_points, mirror
 import figures_characters
 import figures_items
 import figures_pets
+import figures_ui
 import figures_weapons
 
 # Gegner-Palette: dunkles Violett mit mehreren Tonwerten.
@@ -976,6 +977,7 @@ FIGURES = [standardbirne, schattenling, rammkaefer, russspucker, flackerer, mott
            brutsack, funkendieb, helmmotte, hetzer, russschuetze, schattenklotz, verstaerker, training_dummy,
            russmutter, schattenweber, finsternis] + figures_characters.CHARACTERS + figures_weapons.WEAPONS
 FIGURES += figures_items.ITEMS + figures_pets.PETS + figures_pets.STRUCTURES
+FIGURES += figures_ui.STATS + figures_ui.BADGES + figures_ui.SYMBOLS
 
 
 # Ablageort im Projekt je Figur (art/<ordner>/<name>.svg, Animationsbilder in art/<ordner>/anim/).
@@ -986,8 +988,13 @@ FOLDER_BY_MAKE = {make: "weapons" for make in figures_weapons.WEAPONS}
 FOLDER_BY_MAKE.update({make: "items" for make in figures_items.ITEMS})
 FOLDER_BY_MAKE.update({make: "pets" for make in figures_pets.PETS})
 FOLDER_BY_MAKE.update({make: "world" for make in figures_pets.STRUCTURES})
+FOLDER_BY_MAKE.update({make: "ui/stats" for make in figures_ui.STATS})
+FOLDER_BY_MAKE.update({make: "achievements" for make in figures_ui.BADGES})
+FOLDER_BY_MAKE.update({make: "ui" for make in figures_ui.SYMBOLS})
 # Ordner ohne Animation (reine Icons bzw. Waffen).
-STILL_FOLDERS = ("weapons", "items")
+STILL_FOLDERS = ("weapons", "items", "ui", "ui/stats", "achievements")
+# Ordner ohne eigene Resource je Grafik (Interface): nichts zu verknüpfen.
+UNLINKED_FOLDERS = ("ui", "ui/stats", "achievements")
 # Lidfarbe für Augen ohne eigenes Lid (Blinzel-Bild).
 BLINK_COLOR = {
     "schattenling": V_BASE, "rammkaefer": V_DARK, "russspucker": "#5A4680", "flackerer": "#6A4F9C",
@@ -1101,7 +1108,7 @@ def main(argv):
         target = os.path.join(folder, fig.name + ".svg")
         old_height = _svg_height(target)
         written = fig.write(target, os.path.join(folder, "parts") if parts else None, os.path.join(folder, "anim"))
-        if not out_dir:
+        if not out_dir and folder_name not in UNLINKED_FOLDERS:
             link(fig.name, folder_name, written, old_height)
         count += 1
     print("%d Figuren geschrieben" % count)

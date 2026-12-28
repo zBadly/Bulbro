@@ -160,4 +160,5 @@ Gegner und Charaktere werden nicht mehr von Hand als SVG geschrieben, sondern mi
 | Waffen | in `tools/figures_weapons.py`, 64er-Raster mit `scale` 0.75 = 48 x 48. Zeigt nach rechts, Griff links, Mitte ist der Drehpunkt; Glows innerhalb des Bildes (Tier-Kontur); kein Randlicht. |
 | Items | in `tools/figures_items.py`, 80er-Raster mit `scale` 0.8 = 64 x 64. Motiv mittig, ca. 6 Einheiten Rand; nur Interface, daher ohne Bodenschatten und Randlicht. |
 | Begleiter und Bauten | in `tools/figures_pets.py`, Texturgröße wie bisher (Koordinaten = Pixel / 0.75, `scale` 0.75), Füße am unteren Rand, Bodenschatten; Türme auf gemauertem Schaft; Blinzeln und Wackelbild über `anim_frames`/`blink_texture` in `PetData`/`StructureData`. |
+| UI | in `tools/figures_ui.py`: Stat-Icons und Erfolgs-Abzeichen 64 x 64 (Abzeichen auf runder Plakette `#3B3452`), Uhr 32, Schloss 40; Stat-Icons über `python tools/make_stat_icons.py`. |
 

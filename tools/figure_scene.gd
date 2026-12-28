@@ -5,6 +5,7 @@ extends Node
 ##   wave=8 enemies=schattenling:6,motte:8 character=standardbirne extra_wait=5 radius=430
 ##   weapons=funkenpistole,kabelpeitsche (Standard: WEAPONS)
 ##   pets=igel,funkenspatz (Begleiter, so viele wie Plätze) towers=lampenturm,heilturm (in einer Reihe über dem Spieler)
+##   screen=level_up: Level-up-Auswahl statt Gegnern -> <tag>_level_up.png
 ##   Shop-Bild statt Gegnern: items=kleiner_akku,lupe (Besitz) offers=tesla_spule,supernova (Angebote) -> <tag>_shop.png
 ## Ein Lauf zählt als Admin-Run (keine Freischaltungen/Statistiken).
 
@@ -18,7 +19,7 @@ const SHOT_TIMES: Array[float] = [0.5, 1.3]
 
 
 func _ready() -> void:
-	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5", "radius": str(RING_RADIUS), "weapons": ",".join(WEAPONS), "items": "", "offers": "", "pets": "", "towers": ""}
+	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5", "radius": str(RING_RADIUS), "weapons": ",".join(WEAPONS), "items": "", "offers": "", "pets": "", "towers": "", "screen": ""}
 	for arg: String in OS.get_cmdline_user_args():
 		if "=" in arg and not arg.begins_with("--"):
 			args[arg.get_slice("=", 0)] = arg.get_slice("=", 1)
@@ -49,6 +50,9 @@ func _ready() -> void:
 	for index in tower_ids.size():
 		var offset: Vector2 = Vector2((index - (tower_ids.size() - 1) * 0.5) * TOWER_STEP, TOWER_ROW_Y)
 		arena.get("towers").call("build", load("res://data/structures/%s.tres" % tower_ids[index]), 1, center + offset)
+	if args["screen"] == "level_up":
+		await _level_up_shot(args)
+		return
 	if args["items"] != "" or args["offers"] != "":
 		await _shop_shot(arena, player, args)
 		return
@@ -89,6 +93,18 @@ func _shop_shot(arena: Node, player: Node, args: Dictionary) -> void:
 	await _seconds(1.0)
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("%s/%s_shop.png" % [args["out"], args["tag"]])
+	get_tree().quit()
+
+
+func _level_up_shot(args: Dictionary) -> void:
+	GameState.level += 1
+	GameState.pending_level_ups = 1
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().paused = true
+	GameState.set_phase(GameState.Phase.LEVEL_UP)
+	await _seconds(1.0)
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/%s_level_up.png" % [args["out"], args["tag"]])
 	get_tree().quit()
 
 

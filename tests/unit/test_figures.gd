@@ -132,6 +132,17 @@ func test_redrawn_item_icons_keep_their_format() -> void:
 		assert_string_contains(svg, "make_figures.py", "%s: aus dem Baukasten erzeugt" % item.id)
 
 
+func test_redrawn_ui_icons_keep_their_format() -> void:
+	var sizes: Dictionary[String, Vector2] = {"res://art/ui/clock.svg": Vector2(32, 32), "res://art/ui/lock.svg": Vector2(40, 40)}
+	for folder: String in ["res://art/ui/stats", "res://art/achievements"]:
+		for file: String in DirAccess.get_files_at(folder):
+			if file.ends_with(".svg"):
+				sizes["%s/%s" % [folder, file]] = Vector2(64, 64)
+	for path: String in sizes:
+		assert_eq((load(path) as Texture2D).get_size(), sizes[path], "%s: Größe unverändert" % path)
+		assert_string_contains(FileAccess.get_file_as_string(path), "make_figures.py", "%s: aus dem Baukasten erzeugt" % path)
+
+
 func test_pets_and_structures_are_animated() -> void:
 	var animated: Array[Array] = []
 	for file: String in DirAccess.get_files_at("res://data/pets"):

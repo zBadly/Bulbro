@@ -35,6 +35,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 28.12.2026 | 4c | Gruppe 5a (alle 22 Waffen) im Spiel aktiv |
 | 28.12.2026 | 4c | Gruppe 5b (alle 58 Item-Icons) im Spiel aktiv |
 | 28.12.2026 | 4c | Gruppe 5c (5 Begleiter, 7 Türme/Bauten und Mine) im Spiel aktiv, mit Blinzeln/Wackeln |
+| 28.12.2026 | 4c | Gruppe 5d (16 Stat-Icons, 11 Erfolgs-Abzeichen, Uhr, Schloss) im Spiel aktiv; Stufe 4c abgeschlossen |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -799,3 +800,11 @@ Animation: `PetData` und `StructureData` haben jetzt `anim_frames` und `blink_te
 Baukasten/Generator: Ordner und Wackelbilder werden jetzt über die Erzeugerfunktion zugeordnet (`FOLDER_BY_MAKE`), weil Item-Icons und Bauten gleich heißen (flammenturm, frostturm, heilturm, stolperdraht); Waffen und Items bekommen nie Animationsbilder. Ausgabe in einen Ordner landet unter `<ordner>/<art>/`, `art/world` wird in `data/structures` verknüpft, die viewBox darf Kommazahlen haben. `tools/figure_scene.gd` kann Begleiter (`pets=`) und Türme (`towers=`) setzen.
 
 Bilder: `docs/art_study/gruppe5c_vorher_nachher.png` (je Zelle alt oben, neu unten), `gruppe5c_silhouetten.png`, `gruppe5c_szene_vorher.png` / `_nachher.png` (Welle 8, sieben Bauten, zwei Begleiter) und je `_zoom.png`.
+
+### Gruppe 5d: UI (28.12.2026)
+
+16 Stat-Icons (`art/ui/stats`), 11 Erfolgs-Abzeichen (`art/achievements`) sowie Uhr (Boss-Leiste) und Schloss (gesperrte Einträge) neu in `tools/figures_ui.py`, Größen unverändert. Motive wie bisher, jetzt mit Tusche-Kontur, Schattierung und Glanz; die Abzeichen auf einer gemeinsamen runden Plakette. `python tools/make_stat_icons.py` bleibt der Befehl für die Stat-Icons: Es zeichnet sie über den Baukasten und trägt sie wie bisher in `data/upgrades/*.tres` ein. Die Sortierpfeile (20 px) bleiben schlichte Dreiecke. `tools/figure_scene.gd` kann die Level-up-Auswahl fotografieren (`screen=level_up`).
+
+Bilder: `docs/art_study/gruppe5d_vorher_nachher.png` (je Zelle alt oben, neu unten), `gruppe5d_levelup_vorher.png` / `_nachher.png`, `gruppe5d_erfolge_vorher.png` / `_nachher.png`.
+
+Damit ist Stufe 4c abgeschlossen: Gegner, Elites, Boss, Charaktere, Porträts, Waffen, Items, Begleiter, Bauten und UI-Grafiken sind neu. Noch im alten Stil: Pickups (`art/pickups`), Effekte und Projektile (`art/fx`), Leuchtkristall und Boden (`art/world/crystal.svg`, `floor_tile.svg`); sie waren nicht Teil der freigegebenen Gruppen.

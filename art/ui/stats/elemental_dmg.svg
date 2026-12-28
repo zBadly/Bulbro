@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <path d="M36 6 L18 34 H30 L26 58 L46 28 H34 Z" fill="#E0A800"/>
-  <path d="M35 10 L21 32 H32 L29 50 L43 30 H31 Z" fill="#FFD43B"/>
-  <path d="M33 14 L26 26" stroke="#FFF4B8" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M36 6 L18 34 H30 L26 58 L46 28 H34 Z" fill="none" stroke="#2A1E2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 80 80">
+<!-- Erzeugt von tools/make_figures.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="elemental_dmg-g1"><stop offset="0" stop-color="#FFD43B" stop-opacity="0.55"/><stop offset="1" stop-color="#FFD43B" stop-opacity="0"/></radialGradient><clipPath id="elemental_dmg-c2"><path d="M44.6,7.8 L23.9,44.6 L37.7,44.6 L30.8,72.2 L56.1,33.1 L42.3,33.1 L49.2,7.8 Z"/></clipPath></defs>
+<g id="ink"><path d="M44.74,8.11 L23.62,44.47 L37.84,44.74 L31.12,71.97 L56.14,32.93 L42.43,32.86 L49.54,7.83 Z" fill="#1F1529" stroke="#1F1529" stroke-width="4.2" stroke-linejoin="round" transform="translate(0.55 0.85)"/><path d="M44.6,7.8 L23.9,44.6 L37.7,44.6 L30.8,72.2 L56.1,33.1 L42.3,33.1 L49.2,7.8 Z" fill="#1F1529" stroke="#1F1529" stroke-width="3.02" stroke-linejoin="round"/></g>
+<g id="icon"><ellipse cx="40" cy="40" rx="27.6" ry="32.2" fill="url(#elemental_dmg-g1)"/><path d="M44.6,7.8 L23.9,44.6 L37.7,44.6 L30.8,72.2 L56.1,33.1 L42.3,33.1 L49.2,7.8 Z" fill="#E0A800"/><g clip-path="url(#elemental_dmg-c2)"><path d="M44.6,7.8 L23.9,44.6 L37.7,44.6 L30.8,72.2 L56.1,33.1 L42.3,33.1 L49.2,7.8 Z" fill="#FFD43B" transform="translate(-1.38 -2.07)"/></g><path d="M44.6,7.8 L23.9,44.6 L37.7,44.6 L30.8,72.2 L56.1,33.1 L42.3,33.1 L49.2,7.8 Z" fill="none" stroke="#1F1529" stroke-width="0.9" stroke-linejoin="round"/></g>
 </svg>
