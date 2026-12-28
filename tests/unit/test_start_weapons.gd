@@ -22,7 +22,7 @@ const EXPECTED: Dictionary[StringName, Array] = {
 	&"schwarzlicht": [&"voodoo_nadel", &"blitzwerfer"],
 	&"gewaechshauslampe": [&"dornenranke", &"ast", &"heilstrahl"],
 	&"smartbulb": [&"funkenpistole", &"funkensieb", &"laserpointer"],
-	&"drohnenleuchte": [&"schraubenzieher", &"funkenpistole"],
+	&"drohnenleuchte": [&"schraubenzieher", &"batterie_schleuder"],
 	&"stroboskop": [&"laserpointer", &"prisma", &"taschenlampenstrahl"],
 	&"vampirbirne": [&"glasscherbe", &"kabelpeitsche", &"funkenfaust"],
 	&"spiegelkugel": [&"prisma", &"glasscherbe", &"laserpointer"],

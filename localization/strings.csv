@@ -212,12 +212,12 @@ SPANNUNG_2,Spannung 2,Tension 2
 SPANNUNG_3,Spannung 3,Tension 3
 SPANNUNG_4,Spannung 4,Tension 4
 SPANNUNG_5,Spannung 5,Tension 5
-SPANNUNG_0_DESC,Der normale Einstieg.,The standard experience.
-SPANNUNG_1_DESC,"Neue Gegnertypen, +6 % Gegner-HP, +8 % Gegnerschaden.","New enemy types, +6 % enemy HP, +8 % enemy damage."
-SPANNUNG_2_DESC,"Eine Elite- oder Hordewelle (Welle 11/12), +12 % HP, +16 % Schaden.","One elite or horde wave (wave 11/12), +12 % HP, +16 % damage."
-SPANNUNG_3_DESC,"Eine Elite- oder Hordewelle, +18 % HP, +24 % Schaden.","One elite or horde wave, +18 % HP, +24 % damage."
+SPANNUNG_0_DESC,"Der normale Einstieg, +8 % Gegnerschaden.","The standard experience, +8 % enemy damage."
+SPANNUNG_1_DESC,"Neue Gegnertypen, +6 % Gegner-HP, +14 % Gegnerschaden.","New enemy types, +6 % enemy HP, +14 % enemy damage."
+SPANNUNG_2_DESC,"Eine Elite- oder Hordewelle (Welle 11/12), +12 % HP, +20 % Schaden.","One elite or horde wave (wave 11/12), +12 % HP, +20 % damage."
+SPANNUNG_3_DESC,"Eine Elite- oder Hordewelle, +18 % HP, +26 % Schaden.","One elite or horde wave, +18 % HP, +26 % damage."
 SPANNUNG_4_DESC,"Drei Elite- oder Hordewellen, die letzte immer Elite, +24 % HP, +32 % Schaden.","Three elite or horde waves, the last always elite, +24 % HP, +32 % damage."
-SPANNUNG_5_DESC,"Wie Spannung 4, +30 % HP, +40 % Schaden und beide Bosse gleichzeitig.","Like tension 4, +30 % HP, +40 % damage and both bosses at once."
+SPANNUNG_5_DESC,"Wie Spannung 4, +30 % HP, +38 % Schaden und beide Bosse gleichzeitig.","Like tension 4, +30 % HP, +38 % damage and both bosses at once."
 MENU_TITLE,BULBRO,BULBRO
 MENU_SUBTITLE,Ein Arena-Roguelite voller Licht,An arena roguelite full of light
 MENU_START,Start,Start
@@ -1112,7 +1112,7 @@ HINT_STANDARDBIRNE_FUNKENPISTOLE,"Keine Charakter-Synergie: sicherer Fernkampf, 
 HINT_STANDARDBIRNE_GLASSCHERBE,"Keine Charakter-Synergie: 20 % Krit-Chance, Klinge-Set gibt Lebensraub.","No character synergy: 20% crit chance, Blade set grants life steal."
 HINT_STANDARDBIRNE_FUNKENFAUST,"Keine Charakter-Synergie: schnelle Schläge mit Rückstoß, Unbewaffnet-Set gibt Ausweichen.","No character synergy: fast punches with knockback, Unarmed set grants dodge."
 HINT_GLUEHFADEN_BOXER_FUNKENFAUST,"Profitiert von +50 % Unbewaffnet-Angriffstempo, Unbewaffnet-Set gibt noch mehr Ausweichen.","Benefits from +50% Unarmed attack speed, Unarmed set adds even more dodge."
-HINT_GLUEHFADEN_BOXER_LAMPENHAMMER,"Kein Unbewaffnet-Bonus und langsam (1,7 s). Dafür 200 % Nah-Skalierung, Stumpf-Set gibt Rüstung.","No Unarmed bonus and slow (1.7 s). In return 200% Melee scaling, Blunt set grants armor."
+HINT_GLUEHFADEN_BOXER_LAMPENHAMMER,"Kein Unbewaffnet-Bonus und langsam (1,36 s). Dafür 200 % Nah-Skalierung, Stumpf-Set gibt Rüstung.","No Unarmed bonus and slow (1.36 s). In return 200% Melee scaling, Blunt set grants armor."
 HINT_NEONROEHRE_GLASSCHERBE,"Profitiert von +100 Reichweite für Präzise-Waffen und +25 % Angriffstempo, dazu 20 % Krit-Chance.","Benefits from +100 range for Precise weapons and +25% attack speed, plus 20% crit chance."
 HINT_LED_SCHUETZE_FUNKENPISTOLE,"Profitiert von Fern-Modifikationen +50 % und +50 Reichweite, Schusswaffe-Set gibt mehr Reichweite.","Benefits from Ranged modifications +50% and +50 range, Gun set adds more range."
 HINT_LED_SCHUETZE_LASERPOINTER,"Profitiert von Fern-Modifikationen +50 %: sehr schnelle Schüsse, Präzise-Set gibt Krit-Chance.","Benefits from Ranged modifications +50%: very fast shots, Precise set grants crit chance."
@@ -1126,7 +1126,7 @@ HINT_DISCOKUGEL_FUNKENPISTOLE,"Keine Glück-Synergie und -25 % Angriffstempo: si
 HINT_DISCOKUGEL_PRISMA,Keine Glück-Synergie: 3 Projektile pro Schuss mildern die -25 % Angriffstempo.,No Luck synergy: 3 projectiles per shot soften the -25% attack speed.
 HINT_LICHTERKETTE_FUNKENPISTOLE,"Jede Waffe kostet 4 % Schaden. Pistolen bleiben auf Abstand, Schusswaffe-Set gibt Reichweite.","Every weapon costs 4% damage. Pistols keep their distance, Gun set grants range."
 HINT_LICHTERKETTE_GLASSCHERBE,"Jede Waffe kostet 4 % Schaden. 20 % Krit-Chance, Klinge-Set gibt Lebensraub.","Every weapon costs 4% damage. 20% crit chance, Blade set grants life steal."
-HINT_HALOGENSTRAHLER_LAMPENHAMMER,"+50 % Schaden auf einen harten, langsamen Treffer (1,7 s), Schwer-Set gibt noch mehr Schaden.","+50% damage on a hard, slow hit (1.7 s), Heavy set adds even more damage."
+HINT_HALOGENSTRAHLER_LAMPENHAMMER,"+50 % Schaden auf einen harten, langsamen Treffer (1,36 s), Schwer-Set gibt noch mehr Schaden.","+50% damage on a hard, slow hit (1.36 s), Heavy set adds even more damage."
 HINT_HALOGENSTRAHLER_LEUCHTRAKETE,+50 % Schaden auf Explosionen: trifft mehrere der 10 % zusätzlichen Gegner.,+50% damage on explosions: hits several of the 10% extra enemies.
 HINT_HALOGENSTRAHLER_TASCHENLAMPENSTRAHL,"+50 % Schaden, durchdringt alle Gegner in der Linie. Strom startet aber bei 0.","+50% damage, pierces every enemy in line. Elemental starts at 0 though."
 HINT_NACHTLICHT_HEILSTRAHL,"Heilt bei 10 % der Treffer, Medizinisch-Set gibt HP-Regeneration (+50 % durch den Charakter).","Heals on 10% of hits, Medical set grants HP regeneration (+50% from the character)."
@@ -1145,7 +1145,7 @@ HINT_SCHWARZLICHT_VOODOO_NADEL,"Schnell (0,65 s) und durchbohrt 2: verflucht vie
 HINT_GEWAECHSHAUSLAMPE_DORNENRANKE,"Festhalten (25 %) ergänzt die Lichtranken, Primitiv-Set gibt Max HP.","Rooting (25%) complements the light vines, Primitive set grants Max HP."
 HINT_GEWAECHSHAUSLAMPE_HEILSTRAHL,"Heilt bei 10 % der Treffer, Medizinisch-Set gibt HP-Regeneration. Keine Synergie mit Batterien.","Heals on 10% of hits, Medical set grants HP regeneration. No synergy with batteries."
 HINT_DROHNENLEUCHTE_SCHRAUBENZIEHER,"Baut jede Welle einen Lampenturm, der wie die Drohnen von +15 Technik profitiert.",Builds a Lamp Tower every wave that benefits from +15 Engineering like the drones.
-HINT_DROHNENLEUCHTE_FUNKENPISTOLE,Keine Technik-Synergie: Fernkampf auf Abstand neben den Drohnen.,No Engineering synergy: ranged weapon at a distance next to the drones.
+HINT_DROHNENLEUCHTE_BATTERIE_SCHLEUDER,"Keine Technik-Synergie: Fernkampf auf Abstand neben den Drohnen, durchschlägt einen Gegner.","No Engineering synergy: ranged weapon at a distance next to the drones, pierces one enemy."
 HINT_STROBOSKOP_LASERPOINTER,"Schnelle Schüsse nutzen die Einfrierzeit, 450 Grundreichweite fängt -30 Reichweite ab.","Fast shots use the freeze time, 450 base range absorbs -30 range."
 HINT_STROBOSKOP_PRISMA,"3 Projektile treffen eingefrorene Gruppen, -30 Reichweite gilt auch hier.","3 projectiles hit frozen groups, -30 range applies here too."
 HINT_STROBOSKOP_TASCHENLAMPENSTRAHL,Durchdringt eingefrorene Reihen. Strom startet aber bei 0.,Pierces frozen rows. Elemental starts at 0 though.

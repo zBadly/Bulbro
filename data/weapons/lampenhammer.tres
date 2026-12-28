@@ -6,11 +6,11 @@
 
 [sub_resource type="Resource" id="Resource_a1m5n"]
 script = ExtResource("3_eb3x5")
-base_damage = 30.0
+base_damage = 36.0
 scalings = Dictionary[StringName, float]({
 &"melee_dmg": 2.0
 })
-cooldown = 1.7
+cooldown = 1.36
 range = 175.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -19,11 +19,11 @@ price = 40
 
 [sub_resource type="Resource" id="Resource_n8goa"]
 script = ExtResource("3_eb3x5")
-base_damage = 45.0
+base_damage = 54.0
 scalings = Dictionary[StringName, float]({
 &"melee_dmg": 2.0
 })
-cooldown = 1.56
+cooldown = 1.25
 range = 175.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -32,11 +32,11 @@ price = 80
 
 [sub_resource type="Resource" id="Resource_7ioen"]
 script = ExtResource("3_eb3x5")
-base_damage = 66.0
+base_damage = 79.0
 scalings = Dictionary[StringName, float]({
 &"melee_dmg": 2.0
 })
-cooldown = 1.44
+cooldown = 1.16
 range = 175.0
 crit_chance = 0.03
 crit_multiplier = 2.0
@@ -45,11 +45,11 @@ price = 144
 
 [sub_resource type="Resource" id="Resource_hfkn3"]
 script = ExtResource("3_eb3x5")
-base_damage = 96.0
+base_damage = 115.0
 scalings = Dictionary[StringName, float]({
 &"melee_dmg": 2.0
 })
-cooldown = 1.33
+cooldown = 1.06
 range = 175.0
 crit_chance = 0.03
 crit_multiplier = 2.0

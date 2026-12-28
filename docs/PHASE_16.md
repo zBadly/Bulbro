@@ -581,5 +581,25 @@ Restliche Fallen (gerechnet ohne G1): Lampenhammer bei Boxer, Halogenstrahler un
 
 Nahkampf-Faktor bestätigen (Vorschlag für die 2 Runs des Spielers, beide Spannung 3): Glühfaden-Boxer mit Funkenfaust (reiner Nahkampf, Modell nach G1 etwa 79/36/24 für den Charakter) und Standardbirne mit Kabelpeitsche (nach W2: 79/42/14). Notieren: erreichte Welle, Todesursache, ob Sonderwelle 11/12.
 
-**STOPP:** Tabelle dem Spieler gezeigt, Umsetzung erst nach OK.
+Entscheidung des Spielers (28.12.): Variante mit dem kleinsten Abstand über alle drei Stufen, bei ähnlichem Ergebnis die einfachere Formel; Unterschiede unter 5 Punkten sind Rauschen. Gewählt: B (Grund +8, je Stufe +6: 8/14/20/26/32/38 %; Abstand 6 Punkte, E nur 4 Punkte besser auf S3 mit gestückelter Formel). Umgesetzt mit W2, W3, W5, D1 (Daten, Hinweis-Texte inkl. Lampenhammer 1,36 s, Spannungs-Beschreibungen, GDD, Tests).
+
+**Abschluss-Tabelle** (echte Daten, `--characters`, 150 Runs, S0 / S3 / S5; Schnitt **80 / 48 / 22 %**):
+
+| Charakter | Sieg | Charakter | Sieg |
+|---|---|---|---|
+| Standardbirne | 81 / 49 / 15 | Nachtlicht | 82 / 49 / 21 |
+| Glühfaden-Boxer | 77 / 43 / 21 | Blitzlicht | 79 / 51 / 19 |
+| Neonröhre | 79 / 44 / 19 | Kerze | 78 / 41 / 15 |
+| LED-Schütze | 81 / 48 / 19 | Irrlicht | 71 / 35 / 11 |
+| Lavalampe | 87 / 59 / 34 | Zündkerze | 75 / 39 / 21 |
+| Taschenlampe | 79 / 48 / 24 | Kronleuchter | 87 / 59 / 33 |
+| Discokugel | 83 / 55 / 36 | Schwarzlicht | 89 / 63 / 33 |
+| Lichterkette | 83 / 51 / 21 | Gewächshauslampe | 73 / 34 / 9 |
+| Halogenstrahler | 76 / 38 / 17 | Smartbulb | 87 / 60 / 31 |
+| Drohnenleuchte | 69 / 49 / 15 | Stroboskop | 83 / 45 / 21 |
+| Vampirbirne | 83 / 47 / 14 | Spiegelkugel | 83 / 50 / 25 |
+
+Vampirbirne je Startwaffe (`--start-weapons`): siehe Startwaffen-Tabelle; alle drei unter 90 / 60 / 35 %.
+
+Über 90 / 60 / 35 % (keine mit einer in Teil 2 geänderten Waffe; alle außer zwei lagen schon vorher darüber und sind durch G1 gesunken): Boxer–Funkenfaust 87/68/45, Lavalampe–Blitzwerfer 89/68/39, Lavalampe–Voodoo-Nadel 91/65/33, Discokugel–Funkenpistole 78/63/27, Discokugel–Prisma 75/61/27, Lichterkette–Glasscherbe 87/62/33 (W1, 2 Punkte drüber), Blitzlicht–Funkenfaust 79/62/33, Kronleuchter–Kristallstab 81/63/26 (W6, 3 Punkte drüber), Kronleuchter–Blitzwerfer 85/69/38, Schwarzlicht–Voodoo-Nadel 85/63/31, Schwarzlicht–Blitzwerfer 83/61/33, Smartbulb–Funkenpistole 91/63/30, Smartbulb–Laserpointer 91/64/33. Restliche Fallen: Lampenhammer bei Boxer, Halogenstrahler, Blitzlicht (bewusst unter dem Ziel bis zum Nahkampf-Faktor), Lichterkette–Funkenpistole.
 

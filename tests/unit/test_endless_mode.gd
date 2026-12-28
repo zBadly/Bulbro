@@ -147,6 +147,8 @@ func test_endless_boss_wave_spawns_all_bosses_with_cycle_bonus() -> void:
 		var expected_hp: float = boss.data.hp_for_wave(boss_wave) * EndlessRules.hp_factor(level) * EndlessRules.boss_hp_bonus(1)
 		assert_almost_eq(boss.max_hp, expected_hp, 0.5, "volle HP + Zyklus-Bonus")
 		var expected_damage: float = boss.data.damage_for_wave(boss_wave) * EndlessRules.damage_factor(level) * EndlessRules.boss_damage_bonus(1)
+		if GameState.difficulty != null:
+			expected_damage *= 1.0 + GameState.difficulty.enemy_damage_pct / CombatMath.PERCENT
 		assert_almost_eq(boss.damage, expected_damage, 0.01)
 	for boss: Enemy in bosses:
 		boss.die()

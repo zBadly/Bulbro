@@ -142,7 +142,7 @@ func test_difficulty_raises_enemy_hp() -> void:
 	enemy.setup(load("res://data/enemies/schattenling.tres"))
 	enemy.activate(1, Vector2(500, 0), p, Rect2(), p.rng)
 	assert_almost_eq(enemy.max_hp, 3.0 * 1.3, 0.001)
-	assert_almost_eq(enemy.damage, 0.75 * 1.4, 0.001)
+	assert_almost_eq(enemy.damage, 0.75 * 1.38, 0.001, "Spannung 5: +38 % Gegnerschaden (Phase 16)")
 	GameState.difficulty = null
 
 

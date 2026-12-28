@@ -19,7 +19,7 @@
 - Max. 100 Gegner gleichzeitig. Wird das überschritten, verschwindet ein zufälliger normaler Gegner ohne Drop.
 - Spawns in Gruppen. Vor jedem Spawn 1 s ein pulsierendes rotes X am Boden. Nie näher als 200 px am Spieler (Startwert).
 - Gegner-HP und -Schaden = Basiswert + Zuwachs pro Welle nach Welle 1 (linear). Tempo skaliert nicht.
-- Spannung (Schwierigkeit) 0-5: Spannung 2-3 = eine Elite-/Horde-Welle (Welle 11 oder 12); Spannung 4-5 = drei (11/12, 14/15, 17/18; die letzte ist immer Elite). Zufall: 25 % Horde (doppelte Gruppengröße), 75 % Elite. Höhere Spannung = mehr Gegnertypen, je Stufe +6 % Gegner-HP und +8 % Gegnerschaden (Spannung 5: +30 % / +40 %).
+- Spannung (Schwierigkeit) 0-5: Spannung 2-3 = eine Elite-/Horde-Welle (Welle 11 oder 12); Spannung 4-5 = drei (11/12, 14/15, 17/18; die letzte ist immer Elite). Zufall: 25 % Horde (doppelte Gruppengröße), 75 % Elite. Höhere Spannung = mehr Gegnertypen, je Stufe +6 % Gegner-HP; Gegnerschaden +8 % auf Spannung 0 und +6 % je weitere Stufe (Spannung 5: +30 % HP / +38 % Schaden).
 - Wellendefinitionen (welche Gegner, Gruppengröße, Intervall) als WaveData-Resources.
 - Endlos-Modus nach dem Sieg: 60-s-Wellen, Gegner-HP, -Schaden, -Tempo und Spawn-Dichte wachsen pro Welle (Zinseszins), die Aufladung wird schwächer. Alle 10 Wellen (30, 40, …) erscheinen alle Bosse gleichzeitig, mit jedem Zyklus stärker; die Welle endet mit ihrem Tod. In Welle 25, 35, … wartet eine Elite- oder Hordewelle. Das Gegnerlimit bleibt bei 100. Werte in `EndlessConfig`.
 
@@ -105,9 +105,9 @@ Waffenliste (Tier-I-Werte, alle Startwerte):
 | Funkenfaust | Nah, Stoß | Unbewaffnet | 8 (100 % Nah) | 0,78 s | 150 | Rückstoß 15 | 15 |
 | Glasscherbe | Nah, Stoß | Klinge, Präzise | 9 (80 % Nah) | 0,80 s | 150 | Krit x2,5, Basis-Krit 20 % | 20 |
 | Ast | Nah, Stoß | Primitiv | 10 (100 % Nah) | 1,20 s | 175 | +1 Schaden pro weiterem Ast | 15 |
-| Kabelpeitsche | Nah, Schwung | Präzise | 10 (100 % Nah) | 1,10 s | 200 | trifft im Bogen | 25 |
-| Lampenhammer | Nah, Schwung | Stumpf, Schwer | 30 (200 % Nah) | 2,20 s | 175 | Rückstoß 30 | 40 |
-| Schraubenzieher | Nah, Schwung | Werkzeug | 12 (100 % Nah) | 1,70 s | 175 | baut einen Lampenturm | 25 |
+| Kabelpeitsche | Nah, Schwung | Präzise | 16 (100 % Nah) | 0,94 s | 200 | trifft im Bogen | 25 |
+| Lampenhammer | Nah, Schwung | Stumpf, Schwer | 36 (200 % Nah) | 1,36 s | 175 | Rückstoß 30 | 40 |
+| Schraubenzieher | Nah, Schwung | Werkzeug | 14 (100 % Nah) | 1,45 s | 175 | baut einen Lampenturm | 25 |
 | Lötkolben | Nah, Stoß | Elementar, Werkzeug | 9 (100 % Strom, 100 % Technik) | 1,20 s | 160 | Überspannung (Brand) | 30 |
 | Funkensieb | Nah, Stoß | Support | 11 (50 % Nah) | 1,00 s | 150 | 15 % Chance +1 Funke bei Kill | 20 |
 | Funkenpistole | Fern | Schusswaffe | 12 (100 % Fern) | 1,20 s | 400 | Durchschlag 1 | 25 |
@@ -209,7 +209,7 @@ Format: Name | Stats und Eigenschaften | Startwaffe(n) | Freischaltung.
 16. Schwarzlicht (Fluchwirker) | Treffer verfluchen Gegner 4 s: 3 Schaden/s pro Stapel, +15 % erlittener Schaden pro Stapel, bis 3 Stapel; kann nicht kritisch treffen, -2 Rüstung | Wahl: Voodoo-Nadel, Blitzwerfer | 300 Kills mit der Voodoo-Nadel (gesamt)
 17. Gewächshauslampe (Druide) | Alle 12 s wächst eine Lichtranke, die Gegner 1,5 s festhält (max. 5); Leuchtkristalle doppelt so häufig; Batterien heilen doppelt (+3); -15 % Angriffstempo | Wahl: Dornenranke, Ast, Heilstrahl | 50 Leuchtkristalle zerstört (gesamt)
 18. Smartbulb (Händler) | +30 % Funken aus Kills, -15 % Shoppreise, +1 Gratis-Reroll pro Shop; -20 % XP | Wahl: Funkenpistole, Funkensieb, Laserpointer | 5.000 Funken gesammelt (gesamt)
-19. Drohnenleuchte (Drohnenpilot) | 3 kreisende Licht-Drohnen (6 +100 % Technik, alle 0,6 s), +1 Drohne auf Level 5, 10 und 15, +15 Technik; nur 5 Waffenslots | Wahl: Schraubenzieher, Funkenpistole | Run mit 5 stehenden Lampentürmen beenden (Sieg oder Niederlage)
+19. Drohnenleuchte (Drohnenpilot) | 3 kreisende Licht-Drohnen (6 +100 % Technik, alle 0,6 s), +1 Drohne auf Level 5, 10 und 15, +15 Technik; nur 5 Waffenslots | Wahl: Schraubenzieher, Batterie-Schleuder | Run mit 5 stehenden Lampentürmen beenden (Sieg oder Niederlage)
 20. Stroboskop (Zeitmagier) | Alle 6 s friert ein Lichtblitz alle Gegner auf dem Bildschirm 1,5 s ein (Elites/Bosse halb so lang); -30 Reichweite, -2 Rüstung | Wahl: Laserpointer, Prisma, Taschenlampenstrahl | Welle 15 erreichen, ohne ein Item mit Ausweichen zu nehmen
 21. Vampirbirne (Blutsauger) | +12 % Lebensraub, Präzise-Waffen +10 % Angriffstempo, Lebensraub-Limit verdoppelt, Heilung über Max HP wird zu Schaden am nächsten Gegner; verliert 1 HP pro 4 s (nie unter 1), HP-Regen wirkungslos | Wahl: Glasscherbe, Kabelpeitsche, Funkenfaust | 200 HP durch Lebensraub in einem Run geheilt
 22. Spiegelkugel (Doppelgänger) | Ein Spiegelbild folgt mit Abstand und feuert Kopien aller Waffen mit 40 % Schaden (kein Lebensraub); -20 % Max HP | Wahl: Prisma, Glasscherbe, Laserpointer | Eine Welle mit 6 gleichen Waffen (beliebiges Tier) beenden
