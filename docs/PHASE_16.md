@@ -26,6 +26,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 27.12.2026 | 4a | Verteidigung mit zwei Bots gemessen, Historie abgeglichen, Balancing-Tabelle vorgelegt und freigegeben |
 | 27.12.2026 | 4a | Balancing umgesetzt; warte auf die 4 Runs des Spielers |
 | 28.12.2026 | 4a | Runs ausgewertet, Verteidigung „Mensch“ eingeordnet, Simulator-Sonderwellen korrigiert, Vorschläge #2 und offene Punkte vorgelegt |
+| 28.12.2026 | 3 | Stilstudie (4 Varianten), Werkzeugwahl (Python-Stilfilter), Prototyp Vorher/Nachher; wartet auf OK |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -615,3 +616,41 @@ b) Shop: Kopfzeile im Stat-Panel mit Porträt und Name des eigenen Charakters; T
 
 Tests: `tests/unit/test_ui_icons.gd` (Bildquelle, Silhouette, jede Resource hat ein Bild, Statistik-Tabellen, Run-Historie, Tooltip-Inhalt inkl. Seelenglas, Kopfzeile fokussierbar).
 
+
+## Stufe 3: Grafik (28.12.2026, wartet auf OK)
+
+### Stilstudie
+
+Ausgangslage: Alle 200+ SVGs sind von Hand geschrieben und sehr einheitlich (Kontur `#2A1E2E` als eigene Ebene, Strich 3/4 px, keine `style`-Attribute, keine Filter). Nur `particle_dot`, `particle_shard`, `splat` und `floor_tile` haben keine Kontur. Heute wirkt der Stil sauber, aber dünn und „vektorig“: Alle Linien sind gleich stark, im Gewimmel verschwimmen die violetten Gegner auf dem dunklen Boden, und die Gegnerprojektile sind klein.
+
+Vier Varianten, automatisch aus den vorhandenen Dateien erzeugt (Board `docs/art_study/stilstudie.png`, 2-fach auf dem abgedunkelten Arenaboden; Zeilen von oben nach unten):
+
+| Variante | Idee | Eindruck |
+|---|---|---|
+| Heute | unverändert | sauber, aber dünne, gleich starke Linien |
+| A „Kräftige Kontur“ | dunkle Silhouette unter der Figur, nach unten rechts versetzt (Schattenseite dicker), Innenlinien 15 % dünner: Linienhierarchie wie bei Tusche | deutlich „gezeichneter“, Figuren stehen fester auf dem Boden |
+| B „Skizze“ | A + Konturen leicht neben der Farbe (Versatz/Drehung je Datei fest) | handgemacht, bei 1× aber kaum sichtbar und bei kleinen Motiven unruhig |
+| C „Sticker“ | A + farbiger Außenrand in der Rollen-Akzentfarbe (Spieler/Waffen creme) | beste Lesbarkeit: Heiler grün, Buffer rot, Fernkampf orange, Sprinter türkis, Schwarm lavendel, Nahkampf ohne Rand |
+
+### Werkzeugwahl
+
+| Werkzeug | Vorteile | Nachteile | Urteil |
+|---|---|---|---|
+| **Python-Stilfilter `tools/art_style.py`** + Nachzeichnen von Hand | wirkt auf alle 200+ Dateien gleich, deterministisch, Farbe/Form bleiben, nur Standardbibliothek; Schlüsselmotive danach gezielt von Hand verbessern | echte Strichvariation (an- und abschwellende Linien) nur durch Nachzeichnen | **Empfehlung** |
+| Godot-Outline-Shader | ein Shader für alles, zur Laufzeit umschaltbar | gleichmäßig dicker Rand ohne Handzeichnungs-Gefühl, kostet Leistung bei 200+ Gegnern, Portraits/UI nicht abgedeckt | nein |
+| Alles neu zeichnen (Inkscape/Krita) | volle Kontrolle | Wochen Arbeit für 200+ Grafiken, Stil driftet zwischen Gruppen | nur für Schlüsselmotive |
+| KI-Bildgenerierung | schnell | Rasterbilder statt SVG, uneinheitlich, Herkunft unklar | ausgeschlossen |
+
+### Prototyp mit Vorher/Nachher
+
+`docs/art_study/vorher_nachher.png` (Ausschnitt), volle Bilder `arena_vorher.png` / `arena_nachher.png`: gleiche Szene (Welle 4, fester Seed, Standardbirne), im Nachher alle Sprites zur Laufzeit gegen die Filter-Ausgabe getauscht (keine Datenänderung):
+- Spieler, Waffen, Charaktere: Variante C mit cremefarbenem Rand; Gegner mit Rolle: C in der Akzentfarbe aus ART_STYLE.md; übrige Gegner, Effekte und Pickups: A.
+- Lesbarkeit (#5 aus Stufe 1): Randdunkelheit heller (`darkness_color` 0,64 → 0,80, Rand gemessen etwa 25 % heller), Gegnerprojektile 35 % größer mit orangefarbenem Rand.
+
+### Vorschlag für 4c (nach OK)
+
+1. Filter fest in den Grafikablauf: Quell-SVGs bleiben, `tools/art_style.py --dir` schreibt den Stil; Rolle und Randfarbe pro Gegner aus einer kleinen Tabelle im Werkzeug (bzw. aus `EnemyData`), damit neue Gegner automatisch passen.
+2. Gruppen: Spieler/Charaktere/Porträts → Gegner/Elites/Bosse → Waffen/Projektile/Effekte → Items/Pickups/Begleiter/Türme → UI- und Stat-Icons (`tools/make_stat_icons.py` im neuen Stil) → Boden. Je Gruppe Screenshot-Abgleich und Nachzeichnen der Motive, bei denen der Filter nicht trägt (z. B. Kolbengolem, sehr dünne Waffen).
+3. `darkness_color` 0,80 und Projektilgröße in die Daten (`arena_config.tres`, Gegner-`.tres`), ART_STYLE.md um Linienhierarchie und Rand-Regel ergänzen.
+
+**STOPP:** Stilstudie, Werkzeugwahl und Prototyp dem Spieler gezeigt; Umsetzung (4c) erst nach OK und Wahl der Variante.
