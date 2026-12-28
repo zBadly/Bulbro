@@ -7,6 +7,9 @@ extends Resource
 @export var id: StringName
 @export var name_key: String = ""
 @export var texture: Texture2D
+## Leichte Animation (FigureAnimator): Zusatzbilder im Wechsel mit texture, Blinzel-Bild mit geschlossenen Augen.
+@export var anim_frames: Array[Texture2D] = []
+@export var blink_texture: Texture2D
 ## Werte je Tier (Index 0 = Tier I).
 @export var tiers: Array[PetTierStats] = []
 @export var behavior: PetBehavior

@@ -21,6 +21,7 @@ var _cooldown_left: float = 0.0
 var _aura: TowerAura
 var _beam_to: Vector2 = Vector2.ZERO
 var _beam_left: float = 0.0
+var _animator: FigureAnimator = FigureAnimator.new()
 
 @onready var _visual: Node2D = $Visual
 @onready var _sprite: Sprite2D = $Visual/Sprite
@@ -36,6 +37,7 @@ func setup(p_data: StructureData, p_tier: int, p_player: Player) -> void:
 func _ready() -> void:
 	_sprite.texture = data.texture
 	_sprite.offset = Vector2(0.0, -data.texture.get_height() * 0.5)
+	_animator.setup(data.texture, data.anim_frames, data.blink_texture)
 	_muzzle.position = Vector2(0.0, -data.texture.get_height() * 0.8)
 	Juice.spawn_pop(_visual).finished.connect(func() -> void: Juice.idle_bob(_visual), CONNECT_ONE_SHOT)
 	if data.kind == StructureData.Kind.FROST or data.kind == StructureData.Kind.HEAL:
@@ -67,6 +69,11 @@ func get_damage() -> int:
 
 func get_aura_radius() -> float:
 	return data.aura(player.stats)
+
+
+func _process(delta: float) -> void:
+	if _animator.is_animated():
+		_sprite.texture = _animator.advance(delta)
 
 
 func _physics_process(delta: float) -> void:

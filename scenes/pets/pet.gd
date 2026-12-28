@@ -17,6 +17,7 @@ var slot_index: int = 0
 var state: Dictionary = {}
 
 var _time: float = 0.0
+var _animator: FigureAnimator = FigureAnimator.new()
 
 @onready var visual: Node2D = $Visual
 @onready var sprite: Sprite2D = $Visual/Sprite
@@ -33,6 +34,7 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	sprite.texture = data.texture
 	sprite.offset = Vector2(0.0, -data.texture.get_height() * 0.5)
+	_animator.setup(data.texture, data.anim_frames, data.blink_texture)
 	global_position = rest_point()
 	data.behavior.start(self)
 
@@ -57,6 +59,11 @@ func rest_point() -> Vector2:
 		return global_position
 	var offsets: Array[Vector2] = CONFIG.follow_offsets
 	return player.global_position + (offsets[slot_index % offsets.size()] if not offsets.is_empty() else Vector2.ZERO)
+
+
+func _process(delta: float) -> void:
+	if _animator.is_animated():
+		sprite.texture = _animator.advance(delta)
 
 
 func _physics_process(delta: float) -> void:

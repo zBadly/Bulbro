@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" path="res://art/world/stolperdraht.svg" id="2_tex"]
 [ext_resource type="Script" path="res://scripts/data/effects/explosion_action.gd" id="3_expl"]
 [ext_resource type="Texture2D" path="res://art/world/mine.svg" id="4_mine"]
+[ext_resource type="Texture2D" path="res://art/world/anim/stolperdraht_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/world/anim/mine_wobble.svg" id="fig_mine_wobble"]
 
 [sub_resource type="Resource" id="Resource_mine"]
 script = ExtResource("3_expl")
@@ -19,9 +21,11 @@ id = &"stolperdraht"
 kind = 5
 name_key = "STRUCTURE_STOLPERDRAHT"
 texture = ExtResource("2_tex")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
 tier_cooldowns = Array[float]([6.0])
 mine = SubResource("Resource_mine")
 mine_texture = ExtResource("4_mine")
+mine_anim_frames = Array[Texture2D]([ExtResource("fig_mine_wobble")])
 mine_spread = 110.0
 mine_arm_time = 0.6
 mine_trigger_radius = 30.0

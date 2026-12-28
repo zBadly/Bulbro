@@ -12,6 +12,7 @@ var player: Player
 var _armed_in: float = 0.0
 var _check_left: float = 0.0
 var _sprite: Sprite2D
+var _animator: FigureAnimator = FigureAnimator.new()
 
 
 func setup(p_data: StructureData, p_player: Player) -> void:
@@ -23,9 +24,15 @@ func setup(p_data: StructureData, p_player: Player) -> void:
 func _ready() -> void:
 	_sprite = Sprite2D.new()
 	_sprite.texture = data.mine_texture
+	_animator.setup(data.mine_texture, data.mine_anim_frames, null)
 	_sprite.modulate.a = 0.6
 	add_child(_sprite)
 	Juice.spawn_pop(_sprite)
+
+
+func _process(delta: float) -> void:
+	if is_armed() and _animator.is_animated():
+		_sprite.texture = _animator.advance(delta)
 
 
 func is_armed() -> bool:

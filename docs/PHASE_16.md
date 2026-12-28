@@ -34,6 +34,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 28.12.2026 | 4c | Gruppe 4 (21 Charaktere + Kronleuchter-Kristalle, Porträts) im Spiel aktiv; Kontur-Fehler im Baukasten behoben |
 | 28.12.2026 | 4c | Gruppe 5a (alle 22 Waffen) im Spiel aktiv |
 | 28.12.2026 | 4c | Gruppe 5b (alle 58 Item-Icons) im Spiel aktiv |
+| 28.12.2026 | 4c | Gruppe 5c (5 Begleiter, 7 Türme/Bauten und Mine) im Spiel aktiv, mit Blinzeln/Wackeln |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -788,3 +789,13 @@ Neu je Waffe u. a.: Ast mit Seitentrieb und Blättern, Schleuder mit Lederschlau
 Alle 58 Item-Icons neu in `tools/figures_items.py` (Ordner `art/items`). 80er-Raster mit `scale` 0.8 = 64 x 64 wie bisher, Konturstärke wie bei den Waffen; Resources unverändert. Jedes Icon behält Motiv und Hauptfarbe, bekommt Schattierung, Glanz und Details (z. B. Gewinderillen an Fassungen, Mauerwerk an den Turm-Items, Würfel in Schrägansicht, Glühwürmchen im Glas, Atom mit drei Bahnen, Schwungrad mit Speichen, Sparschwein mit Münze). Gemeinsame Bausteine: Batterie, Blitz, Herz, Schild, Turmschaft, Fassung, Münze, Flamme. Silhouetten: Hochspannungsschild, Panzerglas und Recyclingschild teilen die Schildform und unterscheiden sich über Farbe und Symbol; das reicht für reine Interface-Icons.
 
 `tools/figure_scene.gd` kann jetzt auch ein Shop-Bild machen (`items=` Besitz, `offers=` Angebote). Bilder: `docs/art_study/gruppe5b_vorher_nachher_1..2.png` (je Zelle alt oben, neu unten), `gruppe5b_silhouetten.png`, `gruppe5b_shop_vorher.png` / `_nachher.png`.
+
+### Gruppe 5c: Begleiter und Türme (28.12.2026)
+
+Alle 5 Begleiter (`art/pets`) und alle Bauten (`art/world`: Lampen-, Flammen-, Frost- und Heilturm, Drohne, Lichtranke, Stolperdraht, Mine) neu in `tools/figures_pets.py`. Texturgrößen unverändert (Sprite-Offset, Mündung und Körpermitte hängen an der Höhe); gezeichnet in Pixel / 0.75 mit `scale` 0.75, Bodenschatten, kein Randlicht. Die Türme stehen jetzt auf einem gemauerten Schaft mit Metallplattform (wie die Turm-Items), die Begleiter bekommen Bulbro-Gesichter bzw. Augen mit Pupille.
+
+Animation: `PetData` und `StructureData` haben jetzt `anim_frames` und `blink_texture`, `pet.gd` und `structure.gd` spielen sie mit dem `FigureAnimator` ab; die Mine bekommt `StructureData.mine_anim_frames` (pulsierendes Licht, erst wenn scharf). Wackelbilder: Spatzenflügel, Igelstacheln, Käferflügel, Mini-Birne, Schildkrötenkopf, Lampenglow, Flamme, Frostfunkeln, Heilkreuz, Rotoren, Ranken, Alarmlicht. Gesichter blinzeln.
+
+Baukasten/Generator: Ordner und Wackelbilder werden jetzt über die Erzeugerfunktion zugeordnet (`FOLDER_BY_MAKE`), weil Item-Icons und Bauten gleich heißen (flammenturm, frostturm, heilturm, stolperdraht); Waffen und Items bekommen nie Animationsbilder. Ausgabe in einen Ordner landet unter `<ordner>/<art>/`, `art/world` wird in `data/structures` verknüpft, die viewBox darf Kommazahlen haben. `tools/figure_scene.gd` kann Begleiter (`pets=`) und Türme (`towers=`) setzen.
+
+Bilder: `docs/art_study/gruppe5c_vorher_nachher.png` (je Zelle alt oben, neu unten), `gruppe5c_silhouetten.png`, `gruppe5c_szene_vorher.png` / `_nachher.png` (Welle 8, sieben Bauten, zwei Begleiter) und je `_zoom.png`.

@@ -132,6 +132,26 @@ func test_redrawn_item_icons_keep_their_format() -> void:
 		assert_string_contains(svg, "make_figures.py", "%s: aus dem Baukasten erzeugt" % item.id)
 
 
+func test_pets_and_structures_are_animated() -> void:
+	var animated: Array[Array] = []
+	for file: String in DirAccess.get_files_at("res://data/pets"):
+		if file.ends_with(".tres"):
+			var pet: PetData = load("res://data/pets/" + file) as PetData
+			assert_not_null(pet.blink_texture, "%s blinzelt" % pet.id)
+			animated.append([pet.id, pet.texture, pet.anim_frames])
+	for file: String in DirAccess.get_files_at("res://data/structures"):
+		if file.ends_with(".tres"):
+			var structure: StructureData = load("res://data/structures/" + file) as StructureData
+			animated.append([structure.id, structure.texture, structure.anim_frames])
+			if structure.mine_texture != null:
+				animated.append([&"mine", structure.mine_texture, structure.mine_anim_frames])
+	for entry: Array in animated:
+		var frames: Array[Texture2D] = entry[2]
+		assert_false(frames.is_empty(), "%s bewegt sich" % entry[0])
+		for frame: Texture2D in frames:
+			assert_eq(frame.get_size(), (entry[1] as Texture2D).get_size(), "%s: Wackelbild deckungsgleich" % entry[0])
+
+
 func test_player_is_drawn_above_enemies_and_below_projectiles() -> void:
 	var enemy: Node2D = ENEMY_SCENE.instantiate()
 	var projectile: Node2D = load("res://scenes/projectiles/enemy_projectile.tscn").instantiate()

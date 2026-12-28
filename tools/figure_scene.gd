@@ -4,6 +4,7 @@ extends Node
 ## godot --path . res://tools/figure_scene.tscn -- --mute --save=user://shot_figures.json out=<ordner> tag=<name>
 ##   wave=8 enemies=schattenling:6,motte:8 character=standardbirne extra_wait=5 radius=430
 ##   weapons=funkenpistole,kabelpeitsche (Standard: WEAPONS)
+##   pets=igel,funkenspatz (Begleiter, so viele wie Plätze) towers=lampenturm,heilturm (in einer Reihe über dem Spieler)
 ##   Shop-Bild statt Gegnern: items=kleiner_akku,lupe (Besitz) offers=tesla_spule,supernova (Angebote) -> <tag>_shop.png
 ## Ein Lauf zählt als Admin-Run (keine Freischaltungen/Statistiken).
 
@@ -11,11 +12,13 @@ const MAIN_SCENE: String = "res://scenes/world/main.tscn"
 const WEAPONS: Array[String] = ["funkenpistole", "kabelpeitsche", "glasscherbe", "lampenhammer"]
 const RING_RADIUS: float = 430.0
 const RING_STEP: float = 80.0
+const TOWER_STEP: float = 110.0
+const TOWER_ROW_Y: float = -170.0
 const SHOT_TIMES: Array[float] = [0.5, 1.3]
 
 
 func _ready() -> void:
-	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5", "radius": str(RING_RADIUS), "weapons": ",".join(WEAPONS), "items": "", "offers": ""}
+	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5", "radius": str(RING_RADIUS), "weapons": ",".join(WEAPONS), "items": "", "offers": "", "pets": "", "towers": ""}
 	for arg: String in OS.get_cmdline_user_args():
 		if "=" in arg and not arg.begins_with("--"):
 			args[arg.get_slice("=", 0)] = arg.get_slice("=", 1)
@@ -34,9 +37,18 @@ func _ready() -> void:
 	for path: String in String(args["weapons"]).split(",", false):
 		slots.call("add_weapon", load("res://data/weapons/%s.tres" % path), 1)
 	slots.process_mode = Node.PROCESS_MODE_DISABLED
+	var pet_slots: Node = player.get("pet_slots")
+	for id: String in String(args["pets"]).split(",", false):
+		if not pet_slots.call("is_full"):
+			pet_slots.call("add_pet", load("res://data/pets/%s.tres" % id), 1)
 	var manager: Node = arena.get("wave_manager")
 	var center: Vector2 = (player as Node2D).global_position
 	manager.call("admin_jump_to_wave", int(args["wave"]))
+	await _seconds(0.5)
+	var tower_ids: PackedStringArray = String(args["towers"]).split(",", false)
+	for index in tower_ids.size():
+		var offset: Vector2 = Vector2((index - (tower_ids.size() - 1) * 0.5) * TOWER_STEP, TOWER_ROW_Y)
+		arena.get("towers").call("build", load("res://data/structures/%s.tres" % tower_ids[index]), 1, center + offset)
 	if args["items"] != "" or args["offers"] != "":
 		await _shop_shot(arena, player, args)
 		return

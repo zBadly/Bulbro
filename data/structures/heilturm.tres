@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/data/structure_data.gd" id="1_struct"]
 [ext_resource type="Texture2D" path="res://art/world/heilturm.svg" id="2_tex"]
+[ext_resource type="Texture2D" path="res://art/world/anim/heilturm_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/world/anim/heilturm_wobble.svg" id="fig_wobble"]
 
 [resource]
 script = ExtResource("1_struct")
@@ -9,6 +11,8 @@ id = &"heilturm"
 kind = 4
 name_key = "STRUCTURE_HEILTURM"
 texture = ExtResource("2_tex")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 tier_cooldowns = Array[float]([5.0])
 aura_radius = 130.0
 aura_radius_per_engineering = 0.5

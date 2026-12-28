@@ -2,8 +2,9 @@
 
   python tools/make_figures.py [namen ...] [ausgabe-ordner] [--parts]
 
-Ohne Ordner landen die Figuren im Spiel (art/enemies, art/characters) samt Animationsbildern. Die Charaktere
-stehen in tools/figures_characters.py. Mit --parts zusätzlich je Teil eine eigene SVG (gleiche Größe,
+Ohne Ordner landen die Figuren im Spiel (art/<art>/, z. B. art/enemies, art/items) samt Animationsbildern, mit
+Ordner unter <ordner>/<art>/. Charaktere, Waffen, Items sowie Begleiter und Bauten stehen in
+tools/figures_characters.py, figures_weapons.py, figures_items.py und figures_pets.py. Mit --parts zusätzlich je Teil eine eigene SVG (gleiche Größe,
 deckungsgleich), damit juice.gd später einzelne Teile animieren kann (Blinzeln, Wackeln).
 Licht kommt von oben links: Schattenseite unten rechts, Glanzlicht oben links.
 """
@@ -17,6 +18,7 @@ import sys
 from figure_kit import INK, Figure, blob, ellipse_points, mirror
 import figures_characters
 import figures_items
+import figures_pets
 import figures_weapons
 
 # Gegner-Palette: dunkles Violett mit mehreren Tonwerten.
@@ -972,14 +974,20 @@ def finsternis():
 
 FIGURES = [standardbirne, schattenling, rammkaefer, russspucker, flackerer, motte, kolbengolem, dimmer,
            brutsack, funkendieb, helmmotte, hetzer, russschuetze, schattenklotz, verstaerker, training_dummy,
-           russmutter, schattenweber, finsternis] + figures_characters.CHARACTERS + figures_weapons.WEAPONS + figures_items.ITEMS
+           russmutter, schattenweber, finsternis] + figures_characters.CHARACTERS + figures_weapons.WEAPONS
+FIGURES += figures_items.ITEMS + figures_pets.PETS + figures_pets.STRUCTURES
 
 
 # Ablageort im Projekt je Figur (art/<ordner>/<name>.svg, Animationsbilder in art/<ordner>/anim/).
 FOLDER = {"standardbirne": "characters"}
 FOLDER.update({make.__name__: "characters" for make in figures_characters.CHARACTERS})
-FOLDER.update({make.__name__: "weapons" for make in figures_weapons.WEAPONS})
-FOLDER.update({make.__name__: "items" for make in figures_items.ITEMS})
+# Waffen, Items, Begleiter und Bauten nach Erzeugerfunktion, weil Item-Icons und Bauten gleich heißen (flammenturm ...).
+FOLDER_BY_MAKE = {make: "weapons" for make in figures_weapons.WEAPONS}
+FOLDER_BY_MAKE.update({make: "items" for make in figures_items.ITEMS})
+FOLDER_BY_MAKE.update({make: "pets" for make in figures_pets.PETS})
+FOLDER_BY_MAKE.update({make: "world" for make in figures_pets.STRUCTURES})
+# Ordner ohne Animation (reine Icons bzw. Waffen).
+STILL_FOLDERS = ("weapons", "items")
 # Lidfarbe für Augen ohne eigenes Lid (Blinzel-Bild).
 BLINK_COLOR = {
     "schattenling": V_BASE, "rammkaefer": V_DARK, "russspucker": "#5A4680", "flackerer": "#6A4F9C",
@@ -1008,16 +1016,21 @@ WOBBLE = {
     "finsternis": {"arms": "translate(130 124) scale(1.04 0.97) translate(-130 -124)", "crown": "translate(0 -1.5)"},
 }
 WOBBLE.update(figures_characters.WOBBLE)
+WOBBLE.update(figures_pets.WOBBLE)
 
 
 def build(make):
     fig = make()
     fig.blink_color = BLINK_COLOR.get(fig.name)
-    fig.wobble = WOBBLE.get(fig.name, {})
+    fig.wobble = {} if folder_of(make, fig) in STILL_FOLDERS else WOBBLE.get(fig.name, {})
     if fig.name == "standardbirne":
         fig.add_blink("face", 27, 28, 5.8, 8, "#FFE27A")
         fig.add_blink("face", 45, 28, 5.8, 8, "#FFE27A")
     return fig
+
+
+def folder_of(make, fig):
+    return FOLDER_BY_MAKE.get(make) or FOLDER.get(fig.name, "enemies")
 
 
 def _svg_height(path):
@@ -1028,9 +1041,13 @@ def _svg_height(path):
     return float(match.group(1)) if match else None
 
 
+# Resource-Ordner, wenn er vom Grafik-Ordner abweicht (art/world -> data/structures).
+DATA_FOLDER = {"world": "structures"}
+
+
 def link(name, folder, written, old_height):
     """Trägt Animationsbilder und (bei Gegnern einmalig) die bisherige Hitbox-Höhe in die Resource ein."""
-    tres = os.path.join("data", folder, name + ".tres")
+    tres = os.path.join("data", DATA_FOLDER.get(folder, folder), name + ".tres")
     if not os.path.exists(tres):
         print("  ohne Resource: %s" % tres)
         return
@@ -1079,8 +1096,8 @@ def main(argv):
         fig = build(make)
         if only and fig.name not in only:
             continue
-        folder_name = FOLDER.get(fig.name, "enemies")
-        folder = out_dir or os.path.join("art", folder_name)
+        folder_name = folder_of(make, fig)
+        folder = os.path.join(out_dir or "art", folder_name)
         target = os.path.join(folder, fig.name + ".svg")
         old_height = _svg_height(target)
         written = fig.write(target, os.path.join(folder, "parts") if parts else None, os.path.join(folder, "anim"))

@@ -3,12 +3,16 @@
 [ext_resource type="Script" path="res://scripts/data/structure_data.gd" id="1_struct"]
 [ext_resource type="Texture2D" path="res://art/world/drohne.svg" id="2_tex"]
 [ext_resource type="Texture2D" path="res://art/fx/projectile_spark.svg" id="3_proj"]
+[ext_resource type="Texture2D" path="res://art/world/anim/drohne_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/world/anim/drohne_wobble.svg" id="fig_wobble"]
 
 [resource]
 script = ExtResource("1_struct")
 id = &"drohne"
 name_key = "STRUCTURE_DROHNE"
 texture = ExtResource("2_tex")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 base_damage = 6.0
 scalings = Dictionary[StringName, float]({
 &"engineering": 1.0

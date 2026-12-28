@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/data/structure_data.gd" id="1_struct"]
 [ext_resource type="Texture2D" path="res://art/world/flammenturm.svg" id="2_tex"]
+[ext_resource type="Texture2D" path="res://art/world/anim/flammenturm_wobble.svg" id="fig_wobble"]
 
 [resource]
 script = ExtResource("1_struct")
@@ -9,6 +10,7 @@ id = &"flammenturm"
 kind = 2
 name_key = "STRUCTURE_FLAMMENTURM"
 texture = ExtResource("2_tex")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
 base_damage = 1.8
 scalings = Dictionary[StringName, float]({
 &"engineering": 0.5

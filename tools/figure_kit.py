@@ -387,10 +387,10 @@ class Figure:
         text = "".join(body)
         defs = [d for d in self.defs if 'id="%s"' % d.split('id="', 1)[1].split('"', 1)[0] and
                 "#%s)" % d.split('id="', 1)[1].split('"', 1)[0] in text]
-        return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 %d %d %d">\n'
+        return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 %s %s %s">\n'
                 '<!-- Erzeugt von tools/make_figures.py, nicht von Hand bearbeiten -->\n<defs>%s</defs>\n%s\n</svg>\n'
-                % (round(self.width * self.scale), round((self.height + self.top) * self.scale), -self.top, self.width,
-                   self.height + self.top,
+                % (round(self.width * self.scale), round((self.height + self.top) * self.scale), f(-self.top), f(self.width),
+                   f(self.height + self.top),
                    "".join(defs), "\n".join(body)))
 
     def write(self, path, parts_dir=None, anim_dir=None):

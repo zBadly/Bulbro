@@ -20,6 +20,9 @@ const PERCENT: float = 100.0
 @export var kind: Kind = Kind.TURRET
 @export var name_key: String = ""
 @export var texture: Texture2D
+## Leichte Animation (FigureAnimator): Zusatzbilder im Wechsel mit texture, Blinzel-Bild mit geschlossenen Augen.
+@export var anim_frames: Array[Texture2D] = []
+@export var blink_texture: Texture2D
 @export var base_damage: float = 0.0
 @export var scalings: Dictionary[StringName, float] = {}
 ## Abklingzeit pro Tier der bauenden Waffe (Index 0 = Tier I); höheres Tier = schneller.
@@ -61,6 +64,8 @@ const PERCENT: float = 100.0
 @export_group("Mine")
 @export var mine: ExplosionAction
 @export var mine_texture: Texture2D
+## Wackelbild der scharfen Mine (pulsierendes Licht, FigureAnimator).
+@export var mine_anim_frames: Array[Texture2D] = []
 ## Minen landen zufällig bis zu diesem Abstand (px) um den Turm.
 @export var mine_spread: float = 0.0
 ## Scharf nach dieser Zeit (s), dann löst ein Gegner im Radius `mine_trigger_radius` sie aus.
