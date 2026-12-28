@@ -548,7 +548,7 @@ Entscheidung des Spielers (28.12.): T1 und T2 umgesetzt (Lötkolben +100 % Techn
 | W6 | Kristallstab Schaden | 12/18/26/38 | 15/23/33/48 | Lavalampe 77/40/14 -> 86/50/18, Kronleuchter 80/59/21 -> 88/64/26, Neonröhre 75/35/13 -> 87/47/20 |
 | W7 | Blitzwerfer Abklingzeit (optional) | 0,70/0,64/0,60/0,55 s | 0,80/0,74/0,68/0,62 s | Lavalampe 92/78/47 -> 91/71/38, Kronleuchter 90/75/45 -> 87/73/37, Schwarzlicht 88/73/35 -> 86/63/33, Zündkerze 82/51/27 -> 79/45/20 |
 | L1 | Lavalampe Startwaffen | Lötkolben, Blitzwerfer, Voodoo-Nadel, Kristallstab | Feuerzeugwerfer statt Lötkolben | 57/22/5 -> 87/57/27 (Lötkolben 150 % Strom brächte nur 69/33/12 und hebt die Taschenlampe über 60 % S3) |
-| V1 | Vampirbirne | – | Präzise-Waffen +15 % -> +10 % Angriffstempo (Klassenbonus wie Neonröhre) | Glasscherbe 53/4/1 -> 89/47/14, Kabelpeitsche 35/1/0 -> 91/59/19, Funkenfaust 87/53/11 (unverändert) |
+| V1 | Vampirbirne | – | Präzise-Waffen +10 % Angriffstempo (Klassenbonus wie bei der Neonröhre) | Glasscherbe 53/4/1 -> 89/47/14, Kabelpeitsche 35/1/0 -> 91/59/19, Funkenfaust 87/53/11 (unverändert) |
 
 Vampirbirne: S0 und S3 im Ziel, keine Startwaffe über 90 / 60 / 35 % (Kabelpeitsche S0 91 % knapp). Die Funkenfaust ragt nicht mehr heraus, eine Sonderlösung ist nicht nötig. S5 bleibt mit 11–19 % unter 25 %; +5 Max HP zusätzlich brächte 16–23 %, hebt aber die Kabelpeitsche auf 66 % S3. Varianten: Präzise +20 % Angriffstempo 92/62/25 bzw. 93/73/29 (zu viel), Rüstung +2 statt Klassenbonus hebt vor allem die Funkenfaust (91/63/25).
 
