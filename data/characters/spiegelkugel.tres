@@ -11,6 +11,8 @@
 [ext_resource type="Resource" path="res://data/weapons/laserpointer.tres" id="10_56jmh"]
 [ext_resource type="Texture2D" path="res://art/characters/spiegelkugel.svg" id="11_rsku1"]
 [ext_resource type="Texture2D" path="res://art/portraits/spiegelkugel.svg" id="p_portrait"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/spiegelkugel_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/spiegelkugel_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_uarna"]
 script = ExtResource("2_3hxj5")
@@ -31,6 +33,8 @@ script = ExtResource("5_4kqrf")
 id = &"spiegelkugel"
 name_key = "CHAR_SPIEGELKUGEL"
 texture = ExtResource("11_rsku1")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_56jmh")]([SubResource("Resource_uarna"), SubResource("Resource_ojloj")])
 starting_weapons = Array[ExtResource("6_avyyo")]([ExtResource("8_56jmh"), ExtResource("7_0vydt"), ExtResource("10_56jmh")])

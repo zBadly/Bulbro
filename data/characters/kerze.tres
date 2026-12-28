@@ -10,6 +10,8 @@
 [ext_resource type="Resource" path="res://data/weapons/batterie_schleuder.tres" id="8_uegwu"]
 [ext_resource type="Resource" path="res://data/weapons/dornenranke.tres" id="9_mqsc0"]
 [ext_resource type="Texture2D" path="res://art/portraits/kerze.svg" id="p_portrait"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/kerze_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/kerze_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_n7vwf"]
 script = ExtResource("2_qkcoe")
@@ -35,6 +37,8 @@ script = ExtResource("4_mqsc0")
 id = &"kerze"
 name_key = "CHAR_KERZE"
 texture = ExtResource("7_x4dop")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_kia3w")]([SubResource("Resource_rm355")])
 starting_weapons = Array[ExtResource("5_ipdas")]([ExtResource("6_rnf4g"), ExtResource("8_uegwu"), ExtResource("9_mqsc0")])

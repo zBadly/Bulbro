@@ -12,6 +12,8 @@
 [ext_resource type="Resource" path="res://data/weapons/laserpointer.tres" id="11_lk6ux"]
 [ext_resource type="Texture2D" path="res://art/characters/discokugel.svg" id="12_3353g"]
 [ext_resource type="Texture2D" path="res://art/portraits/discokugel.svg" id="p_portrait"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/discokugel_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/discokugel_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_lu578"]
 script = ExtResource("2_4kun0")
@@ -59,6 +61,8 @@ script = ExtResource("6_jm61q")
 id = &"discokugel"
 name_key = "CHAR_DISCOKUGEL"
 texture = ExtResource("12_3353g")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_lk6ux")]([SubResource("Resource_vl3yb"), SubResource("Resource_lia6a"), SubResource("Resource_3wkn3")])
 starting_weapons = Array[ExtResource("7_nelm7")]([ExtResource("8_b6u11"), ExtResource("10_lk6ux"), ExtResource("11_lk6ux")])

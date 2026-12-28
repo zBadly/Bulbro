@@ -31,6 +31,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 28.12.2026 | 4c | Freigabe; Gruppe 1 (8 Prototyp-Figuren) im Spiel aktiv, Blinzeln/Wackeln, Spieler über den Gegnern, Hitboxen unverändert |
 | 28.12.2026 | 4c | Gruppe 2 (7 normale Gegner + Trainings-Dummy) im Spiel aktiv |
 | 28.12.2026 | 4c | Gruppe 3 (Elites Rußmutter, Schattenweber und Boss Die Finsternis) im Spiel aktiv; alle Gegner neu |
+| 28.12.2026 | 4c | Gruppe 4 (21 Charaktere + Kronleuchter-Kristalle, Porträts) im Spiel aktiv; Kontur-Fehler im Baukasten behoben |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -739,4 +740,36 @@ Silhouetten-Test aller bisher neu gezeichneten Gegner: `docs/art_study/gruppe2_s
 | Die Finsternis (Boss) | riesige Schattenkugel mit Dornenkrone, vier gekrallten Armen, Sternenfunkeln im Körper, viele Nebenaugen | rote Augen und Rachen, eigenes dunkleres Randlicht |
 
 Silhouetten-Test aller 17 Gegner: `docs/art_study/gruppe3_silhouetten.png` (alle Typen unterscheidbar; Dimmer mit Tentakeln unten, Finsternis mit Armen und Krone oben). Vorher/Nachher `gruppe3_vorher_nachher.png`, Spielszene Welle 15 `gruppe3_szene_vorher.png` / `gruppe3_szene_nachher.png`. Wackeln: Rauch und Rußkinder, Beine und Faden, Arme und Krone; alle blinzeln. Hitboxen unverändert (75 / 70 / 115). `tools/figure_scene.gd` kann den Ring-Radius setzen (`radius=`).
+
+### Gruppe 4: Charaktere und Porträts (28.12.2026)
+
+Alle 21 übrigen Charaktere neu in `tools/figures_characters.py` (eingebunden in `make_figures.py`), Porträts mit `make_portraits.py` neu erzeugt. Jede Figur behält Grundform und Farbe von früher und bekommt Details und ein Accessoire:
+
+| Charakter | Neu |
+|---|---|
+| Blitzlicht | Aufsteckblitz mit geripptem Blitzfenster, Griff mit Rillen und Kontroll-LED, Blitzschuh, leuchtender Blitz |
+| Discokugel | Kachelraster, bunte Lichtflecken, Aufhängeöse, Funkelsterne |
+| Drohnenleuchte | Rotor auf dem Kopf, Fliegerbrille mit Lederband |
+| Gewächshauslampe | Blätter am Sockel, Keimling oben, Ranke statt Glühwendel |
+| Glühfaden-Boxer | Stirnband mit Enden, Glühfaden-Schnauzer, grimmiger Blick, Boxhandschuhe |
+| Halogenstrahler | Gehäuse, Leuchtscheibe mit Gitter, Bügel auf Standfuß, Lichtstrahlen |
+| Irrlicht | Flammenzungen, heller Kern, schwebende Flämmchen |
+| Kerze | Laufnasen, Docht, Messingteller mit Griff |
+| Kronleuchter | Glaskugel im Goldrahmen mit Edelsteinband, Kette, zwei Kerzenarme, Spitze; Kristalle als Schwingteil |
+| Lavalampe | Metallfuß und Kappe, Wachsblasen (wandern im Wackelbild) |
+| LED-Schütze | Kuppel mit Reflektor-Napf, Kragen, gebogenes Anodenbein, Zielfernrohr-Monokel |
+| Lichterkette | Fassung, Kabel zu blauer und grüner Nachbarbirne, Glühwendel |
+| Nachtlicht | Mondsichel mit Kratern, Schlafmütze, müde Augen, „Zz“, Steckerfuß |
+| Neonröhre | Metallkappen mit Stiften, Elektroden, Summ-Striche |
+| Schwarzlicht | Gehäuse mit Schrauben, fluoreszierender Staub |
+| Smartbulb | WLAN-Zeichen, Antenne mit LED, Platine statt Wendel, Brille, Regenbogen-Ring |
+| Spiegelkugel | Facetten in Eis- und Fliedertönen, Funkeln, Ständer |
+| Stroboskop | Bildschirm-Gesicht, Blitz-Aufkleber, Knöpfe, Bügel, Strahlen |
+| Taschenlampe | Lichtkegel, Linse, Griffrillen, roter Knopf |
+| Vampirbirne | Umhang mit rotem Futter und Stehkragen, Eckzähne, finstere Lider |
+| Zündkerze | Anschlussmutter, gerippter Isolator, Sechskant, Gewinde, Elektrode, Funken |
+
+Alle blinzeln und haben ein Wackelbild (Rotor, Blätter, Flamme, Umhang, Funken ...). Silhouetten-Test `docs/art_study/gruppe4_silhouetten.png` (Smartbulb bekam die Antenne, damit sie sich von Bulbro abhebt), Vorher/Nachher `gruppe4_vorher_nachher_1..3.png`, Charakterauswahl `gruppe4_auswahl_vorher.png` / `gruppe4_auswahl_nachher.png`, Spielszene Kronleuchter Welle 8 `gruppe4_szene_vorher.png` / `gruppe4_szene_nachher.png`.
+
+Baukasten-Fehler behoben: Der `clip-path` saß auf dem verschobenen Grundfarben-Pfad und wanderte laut SVG-Regel mit; dadurch ragte die Grundfarbe oben links um den Versatz über die Kontur (bei Glaskolben deutlich sichtbar). Jetzt sitzt der Clip auf einer umschließenden Gruppe. Alle Gegner und Bulbro wurden damit neu erzeugt (sauberere Konturen, Randlicht unverändert), Vergleich `gruppe4_kontur_fix.png`. Tests: alle Charaktere blinzeln und bewegen sich, Schwingteile sind deckungsgleich.
 

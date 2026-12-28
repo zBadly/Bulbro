@@ -164,8 +164,10 @@ class Part:
             clip = self._clip(d)
         if shadow:
             self.items.append('<path d="%s" fill="%s"%s/>' % (d, shadow, extra))
-            self.items.append('<path d="%s" fill="%s" transform="translate(%s %s)" clip-path="url(#%s)"%s/>'
-                              % (d, base, f(-shift[0]), f(-shift[1]), clip, extra))
+            # Clip auf der Gruppe, nicht auf dem verschobenen Pfad: sonst wandert der Clip mit und die Grundfarbe
+            # ragt oben links über die Kontur hinaus.
+            self.items.append('<g clip-path="url(#%s)"><path d="%s" fill="%s" transform="translate(%s %s)"%s/></g>'
+                              % (clip, d, base, f(-shift[0]), f(-shift[1]), extra))
         else:
             self.items.append('<path d="%s" fill="%s"%s/>' % (d, base, extra))
         for pts, color in (light or []):

@@ -13,6 +13,8 @@
 [ext_resource type="Resource" path="res://data/weapons/ast.tres" id="11_3ui34"]
 [ext_resource type="Resource" path="res://data/weapons/heilstrahl.tres" id="12_anirj"]
 [ext_resource type="Texture2D" path="res://art/portraits/gewaechshauslampe.svg" id="p_portrait"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/gewaechshauslampe_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/gewaechshauslampe_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_1x3h6"]
 script = ExtResource("2_mtffj")
@@ -48,6 +50,8 @@ script = ExtResource("7_wfv0v")
 id = &"gewaechshauslampe"
 name_key = "CHAR_GEWAECHSHAUSLAMPE"
 texture = ExtResource("10_go43i")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_n88yd")]([SubResource("Resource_3n168"), SubResource("Resource_w5onn")])
 starting_weapons = Array[ExtResource("8_jowux")]([ExtResource("9_n3o4t"), ExtResource("11_3ui34"), ExtResource("12_anirj")])

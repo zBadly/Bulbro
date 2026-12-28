@@ -11,6 +11,8 @@
 [ext_resource type="Resource" path="res://data/weapons/taschenlampenstrahl.tres" id="9_hisj3"]
 [ext_resource type="Resource" path="res://data/weapons/kristallstab.tres" id="10_uhryv"]
 [ext_resource type="Texture2D" path="res://art/portraits/neonroehre.svg" id="p_portrait"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/neonroehre_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/neonroehre_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_3kgnn"]
 script = ExtResource("2_a4hcf")
@@ -47,6 +49,8 @@ script = ExtResource("5_uhryv")
 id = &"neonroehre"
 name_key = "CHAR_NEONROEHRE"
 texture = ExtResource("8_u47bu")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_p857a")]([SubResource("Resource_3kgnn"), SubResource("Resource_qd1ih")])
 starting_weapons = Array[ExtResource("6_rft8l")]([ExtResource("7_6yh84"), ExtResource("9_hisj3"), ExtResource("10_uhryv")])

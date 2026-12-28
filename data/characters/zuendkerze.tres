@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://art/characters/zuendkerze.svg" id="10_rflb1"]
 [ext_resource type="Resource" path="res://data/weapons/blitzwerfer.tres" id="11_qdfns"]
 [ext_resource type="Texture2D" path="res://art/portraits/zuendkerze.svg" id="p_portrait"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/zuendkerze_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/zuendkerze_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_1hve0"]
 script = ExtResource("2_3jadm")
@@ -70,6 +72,8 @@ script = ExtResource("7_wl084")
 id = &"zuendkerze"
 name_key = "CHAR_ZUENDKERZE"
 texture = ExtResource("10_rflb1")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_00ip1")]([SubResource("Resource_1hve0"), SubResource("Resource_ms8f1"), SubResource("Resource_3wxa5"), SubResource("Resource_wih35")])
 starting_weapons = Array[ExtResource("8_x7dti")]([ExtResource("9_hedey"), ExtResource("11_qdfns")])

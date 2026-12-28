@@ -12,6 +12,8 @@
 [ext_resource type="Resource" path="res://data/weapons/lampenhammer.tres" id="11_ugfeh"]
 [ext_resource type="Texture2D" path="res://art/characters/blitzlicht.svg" id="12_wpe7u"]
 [ext_resource type="Texture2D" path="res://art/portraits/blitzlicht.svg" id="p_portrait"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/blitzlicht_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/blitzlicht_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_t6oi3"]
 script = ExtResource("2_6vwwq")
@@ -47,6 +49,8 @@ script = ExtResource("6_cach6")
 id = &"blitzlicht"
 name_key = "CHAR_BLITZLICHT"
 texture = ExtResource("12_wpe7u")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_ugfeh")]([SubResource("Resource_qnp05"), SubResource("Resource_iuhxl"), SubResource("Resource_cgvtu")])
 starting_weapons = Array[ExtResource("7_4ksy0")]([ExtResource("11_iq5cr"), ExtResource("9_fm1ko"), ExtResource("11_ugfeh")])

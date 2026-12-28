@@ -156,4 +156,5 @@ Gegner und Charaktere werden nicht mehr von Hand als SVG geschrieben, sondern mi
 | Größe | normale Gegner 15 % größer als früher (`ENEMY_SCALE`), Heiler 40 % (`HEALER_SCALE`); Hitboxen bleiben. |
 | Teile | jede Figur aus benannten Teilen (`body`, `eyes`, `mouth`, `arms`, `tentacles`, `wings` ...); daraus entstehen das Blinzel-Bild (Augen zu) und das Wackel-Bild (Teile leicht verschoben), abgespielt von `FigureAnimator` (Werte in `figure_anim_config.tres`). |
 | Spieler | wird immer über den Gegnern gezeichnet (`player_z_index` in `arena_config.tres`), unter den Projektilen. |
+| Charaktere | in `tools/figures_characters.py`, Format 72 x 96 (Füße bei y 92, `top` für Platz nach oben). Bulbro-Gesicht (dunkle Kulleraugen mit zwei Glanzpunkten, Wangen), sichtbarer Glühfaden oder Leuchtkörper, Glasreflexe, je ein eigenes Accessoire; kein Randlicht. Schwingteile (`kronleuchter_kristalle`) im selben Format ohne Kopfraum, damit `swing_pivot` gilt. |
 

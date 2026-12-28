@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" path="res://art/portraits/schwarzlicht.svg" id="p_portrait"]
 [ext_resource type="Script" path="res://scripts/data/stat_effect.gd" id="r2_eff"]
 [ext_resource type="Script" path="res://scripts/data/stat_modifier.gd" id="r2_mod"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/schwarzlicht_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/schwarzlicht_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_ghnhi"]
 script = ExtResource("2_xmywn")
@@ -37,6 +39,8 @@ script = ExtResource("4_ap3it")
 id = &"schwarzlicht"
 name_key = "CHAR_SCHWARZLICHT"
 texture = ExtResource("7_q3p68")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_1cme1")]([SubResource("Resource_ghnhi"), SubResource("Resource_76kjj"), SubResource("Resource_r2stats")])
 starting_weapons = Array[ExtResource("5_fxtoj")]([ExtResource("6_u6ig4"), ExtResource("10_fxtoj")])

@@ -10,6 +10,8 @@
 [ext_resource type="Resource" path="res://data/weapons/taschenlampenstrahl.tres" id="9_5qrqq"]
 [ext_resource type="Texture2D" path="res://art/characters/halogenstrahler.svg" id="10_tsyof"]
 [ext_resource type="Texture2D" path="res://art/portraits/halogenstrahler.svg" id="p_portrait"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/halogenstrahler_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/halogenstrahler_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_7w353"]
 script = ExtResource("2_j8esa")
@@ -35,6 +37,8 @@ script = ExtResource("4_o3j6g")
 id = &"halogenstrahler"
 name_key = "CHAR_HALOGENSTRAHLER"
 texture = ExtResource("10_tsyof")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_3hch0")]([SubResource("Resource_6ystl")])
 starting_weapons = Array[ExtResource("5_mtdsl")]([ExtResource("7_3hch0"), ExtResource("8_j8esa"), ExtResource("9_5qrqq")])

@@ -12,6 +12,8 @@
 [ext_resource type="Resource" path="res://data/weapons/prisma.tres" id="10_njhqx"]
 [ext_resource type="Resource" path="res://data/weapons/taschenlampenstrahl.tres" id="11_nt877"]
 [ext_resource type="Texture2D" path="res://art/portraits/stroboskop.svg" id="p_portrait"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/stroboskop_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/stroboskop_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_u5lbw"]
 script = ExtResource("2_l6bv2")
@@ -41,6 +43,8 @@ script = ExtResource("6_sghux")
 id = &"stroboskop"
 name_key = "CHAR_STROBOSKOP"
 texture = ExtResource("9_orehe")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_a2rug")]([SubResource("Resource_blnhp"), SubResource("Resource_dxai3")])
 starting_weapons = Array[ExtResource("7_1rfk2")]([ExtResource("8_hdnn5"), ExtResource("10_njhqx"), ExtResource("11_nt877")])

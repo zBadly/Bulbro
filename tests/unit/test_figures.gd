@@ -33,6 +33,14 @@ func _all_enemies() -> Array[EnemyData]:
 	return out
 
 
+func _all_characters() -> Array[CharacterData]:
+	var out: Array[CharacterData] = []
+	for file: String in DirAccess.get_files_at("res://data/characters"):
+		if file.ends_with(".tres"):
+			out.append(load("res://data/characters/" + file) as CharacterData)
+	return out
+
+
 func test_animator_cycles_frames_and_blinks() -> void:
 	var base: Texture2D = PlaceholderTexture2D.new()
 	var extra: Texture2D = PlaceholderTexture2D.new()
@@ -76,10 +84,9 @@ func test_redrawn_enemies_keep_their_hitbox() -> void:
 
 
 func test_animation_frames_match_the_base_texture() -> void:
-	var characters: Array[CharacterData] = [load("res://data/characters/standardbirne.tres")]
 	var sources: Array[Resource] = []
 	sources.append_array(_all_enemies())
-	sources.append_array(characters)
+	sources.append_array(_all_characters())
 	for data: Resource in sources:
 		var base: Texture2D = data.get("texture")
 		var frames: Array[Texture2D] = data.get("anim_frames")
@@ -94,8 +101,15 @@ func test_redrawn_figures_are_animated() -> void:
 	for id: String in OLD_HIT_HEIGHTS:
 		var data: EnemyData = load("res://data/enemies/%s.tres" % id)
 		assert_true(not data.anim_frames.is_empty() or data.blink_texture != null, "%s animiert" % id)
-	var bulbro: CharacterData = load("res://data/characters/standardbirne.tres")
-	assert_not_null(bulbro.blink_texture, "Bulbro blinzelt")
+	for character: CharacterData in _all_characters():
+		assert_not_null(character.blink_texture, "%s blinzelt" % character.id)
+		assert_false(character.anim_frames.is_empty(), "%s bewegt sich" % character.id)
+
+
+func test_swing_parts_match_the_character_texture() -> void:
+	for character: CharacterData in _all_characters():
+		if character.swing_texture != null:
+			assert_eq(character.swing_texture.get_size(), character.texture.get_size(), "%s: Schwingteil deckungsgleich" % character.id)
 
 
 func test_player_is_drawn_above_enemies_and_below_projectiles() -> void:

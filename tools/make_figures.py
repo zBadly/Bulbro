@@ -1,8 +1,9 @@
 """Erzeugt die neu gestalteten Figuren (Phase 16, Stufe 3) als SVG mit dem Baukasten tools/figure_kit.py.
 
-  python tools/make_figures.py [ausgabe-ordner] [--parts]
+  python tools/make_figures.py [namen ...] [ausgabe-ordner] [--parts]
 
-Standard-Ausgabe: art/proto/figures (Prototyp). Mit --parts zusätzlich je Teil eine eigene SVG (gleiche Größe,
+Ohne Ordner landen die Figuren im Spiel (art/enemies, art/characters) samt Animationsbildern. Die Charaktere
+stehen in tools/figures_characters.py. Mit --parts zusätzlich je Teil eine eigene SVG (gleiche Größe,
 deckungsgleich), damit juice.gd später einzelne Teile animieren kann (Blinzeln, Wackeln).
 Licht kommt von oben links: Schattenseite unten rechts, Glanzlicht oben links.
 """
@@ -14,6 +15,7 @@ import re
 import sys
 
 from figure_kit import INK, Figure, blob, ellipse_points, mirror
+import figures_characters
 
 # Gegner-Palette: dunkles Violett mit mehreren Tonwerten.
 V_DEEP = "#1F1530"
@@ -968,11 +970,12 @@ def finsternis():
 
 FIGURES = [standardbirne, schattenling, rammkaefer, russspucker, flackerer, motte, kolbengolem, dimmer,
            brutsack, funkendieb, helmmotte, hetzer, russschuetze, schattenklotz, verstaerker, training_dummy,
-           russmutter, schattenweber, finsternis]
+           russmutter, schattenweber, finsternis] + figures_characters.CHARACTERS
 
 
 # Ablageort im Projekt je Figur (art/<ordner>/<name>.svg, Animationsbilder in art/<ordner>/anim/).
 FOLDER = {"standardbirne": "characters"}
+FOLDER.update({make.__name__: "characters" for make in figures_characters.CHARACTERS})
 # Lidfarbe für Augen ohne eigenes Lid (Blinzel-Bild).
 BLINK_COLOR = {
     "schattenling": V_BASE, "rammkaefer": V_DARK, "russspucker": "#5A4680", "flackerer": "#6A4F9C",
@@ -1000,6 +1003,7 @@ WOBBLE = {
     "schattenweber": {"legs": "translate(0 -1.4)", "thread": "rotate(4 130 46)"},
     "finsternis": {"arms": "translate(130 124) scale(1.04 0.97) translate(-130 -124)", "crown": "translate(0 -1.5)"},
 }
+WOBBLE.update(figures_characters.WOBBLE)
 
 
 def build(make):

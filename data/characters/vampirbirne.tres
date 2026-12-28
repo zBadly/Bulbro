@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://data/weapons/kabelpeitsche.tres" id="12_wjyen"]
 [ext_resource type="Resource" path="res://data/weapons/funkenfaust.tres" id="13_m6ons"]
 [ext_resource type="Texture2D" path="res://art/portraits/vampirbirne.svg" id="p_portrait"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/vampirbirne_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/vampirbirne_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_wmhv6"]
 script = ExtResource("2_i2rh7")
@@ -51,6 +53,8 @@ script = ExtResource("8_03pbt")
 id = &"vampirbirne"
 name_key = "CHAR_VAMPIRBIRNE"
 texture = ExtResource("11_76rpx")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_5kurn")]([SubResource("Resource_pia5b"), SubResource("Resource_precas"), SubResource("Resource_7dqnh"), SubResource("Resource_1snqy"), SubResource("Resource_xbjms"), SubResource("Resource_syvjv")])
 starting_weapons = Array[ExtResource("9_qy6x3")]([ExtResource("10_0mbp1"), ExtResource("12_wjyen"), ExtResource("13_m6ons")])

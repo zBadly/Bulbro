@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" path="res://art/characters/irrlicht.svg" id="8_58en7"]
 [ext_resource type="Resource" path="res://data/weapons/gluehwuermchen_stab.tres" id="9_adbdm"]
 [ext_resource type="Texture2D" path="res://art/portraits/irrlicht.svg" id="p_portrait"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/irrlicht_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/irrlicht_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_v3ti3"]
 script = ExtResource("2_67054")
@@ -49,6 +51,8 @@ script = ExtResource("5_14vd0")
 id = &"irrlicht"
 name_key = "CHAR_IRRLICHT"
 texture = ExtResource("8_58en7")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
 portrait = ExtResource("p_portrait")
 effects = Array[ExtResource("1_3hk3f")]([SubResource("Resource_v3ti3"), SubResource("Resource_an3be"), SubResource("Resource_f5rrs")])
 starting_weapons = Array[ExtResource("6_a04ml")]([ExtResource("7_s2rmh"), ExtResource("9_adbdm")])
