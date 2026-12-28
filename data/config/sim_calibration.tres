@@ -7,6 +7,8 @@ script = ExtResource("1_6oqef")
 waves = Array[int]([3, 8, 13, 18])
 burn = PackedFloat32Array(0.1, 0.09, 0.16, 0.15)
 burning_kill = PackedFloat32Array(0.58, 0.23, 0.17, 0.17)
+burn_immediate = PackedFloat32Array(0.12, 0.15, 0.22, 0.235)
+burning_kill_immediate = PackedFloat32Array(0.81, 0.37, 0.31, 0.34)
 targets = Dictionary[StringName, PackedFloat32Array]({
 &"ast": PackedFloat32Array(1.18, 0.97, 0.9, 1.09),
 &"batterie_schleuder": PackedFloat32Array(0.7, 0.69, 0.75, 0.79),

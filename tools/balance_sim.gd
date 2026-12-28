@@ -20,6 +20,8 @@ extends Node
 ##   ... -- --start-weapons [--runs 150]          -> Siegquote je Charakter und Startwaffe auf Spannung 0 und 3, Fallen
 ##                                                    (mehr als 15 Punkte unter der besten Startwaffe); ändert nichts
 ##   ... -- 0 --try kerze max_hp:4 armor:2       -> Buff-Varianten (stat:delta[:f|p|g]) auf Spannung 0 und 3 testen
+##   ... -- --burn-variants [--runs 100]          -> Brand-Mechanik (BurnRules-Varianten) gegen alle Brand-Quellen:
+##                                                    Siegquote S0/S3/S5, Brand- und Explosionsanteil (ändert nichts)
 ##   ... -- 0 --trace <charakter-id>               -> ein Run Welle für Welle (Schaden, Treffer, Heilung, HP)
 ##   ... -- 0 --endless [--runs 100] [hp_growth=0.12 ...] -> erreichte Endlos-Welle je Charakter (Median = Ø Build,
 ##                                                     90. Perzentil = starker Build); key=value setzt EndlessConfig-Werte
@@ -97,6 +99,35 @@ const PAIRS_FLAG: String = "--pairs"
 const PAIR_LEVELS: Array[int] = [0, 3, 5]
 const PAIR_RUNS: int = 150
 const ENDLESS_FLAG: String = "--endless"
+## Brand-Mechanik (Phase 16): Varianten aus BurnRules gegen alle Brand-Quellen, Siegquote und Brand-Anteil je Spannung.
+const BURN_VARIANTS_FLAG: String = "--burn-variants"
+const BURN_RUNS: int = 100
+const BURN_LEVELS: Array[int] = [0, 3, 5]
+## Name -> CombatConfig-Werte (leer = heutige Mechanik)
+const BURN_VARIANTS: Dictionary[String, Dictionary] = {
+	"heute": {},
+	"a Tick sofort": {"burn_first_tick_immediate": true},
+	"b 0,5 s": {"burn_tick_split": 2},
+	"c Springen": {"burn_jump_on_death": true},
+	"a+b": {"burn_first_tick_immediate": true, "burn_tick_split": 2},
+	"a+c": {"burn_first_tick_immediate": true, "burn_jump_on_death": true},
+	"b+c": {"burn_tick_split": 2, "burn_jump_on_death": true},
+}
+## Fälle: Beschriftung, Charakter, Startwaffe ("" = zufällig wie im Spiel), Items [Pfad, Wellen]
+const BURN_CASES: Array[Array] = [
+	["Zündkerze (Charakter, zufällige Startwaffe)", "zuendkerze", "", []],
+	["Zündkerze + Feuerzeugwerfer", "zuendkerze", "feuerzeugwerfer", []],
+	["Zündkerze + Blitzwerfer", "zuendkerze", "blitzwerfer", []],
+	["Feuerzeugwerfer (Standardbirne)", "standardbirne", "feuerzeugwerfer", []],
+	["Lötkolben (Lavalampe)", "lavalampe", "loetkolben", []],
+	["Lötkolben (Taschenlampe)", "taschenlampe", "loetkolben", []],
+	["Flammenturm x3 (Standardbirne + Funkenpistole)", "standardbirne", "funkenpistole", ["res://data/items/flammenturm.tres", [5, 8, 11]]],
+	["Flammenturm x3 (Taschenlampe)", "taschenlampe", "", ["res://data/items/flammenturm.tres", [5, 8, 11]]],
+	["Zündspule (Zündkerze + Feuerzeugwerfer)", "zuendkerze", "feuerzeugwerfer", ["res://data/items/zuendspule.tres", [6]]],
+	["Zündspule (Standardbirne + Feuerzeugwerfer)", "standardbirne", "feuerzeugwerfer", ["res://data/items/zuendspule.tres", [6]]],
+	["Kronleuchter (Feuerball ohne Brand)", "kronleuchter", "", []],
+]
+const BURN_SHARE_KEYS: PackedStringArray = ["Brand", "Bei Kill"]
 ## Perzentile für "durchschnittlicher" und "starker" Build unter den Siegern.
 const AVERAGE_PERCENTILE: float = 0.5
 const STRONG_PERCENTILE: float = 0.9
@@ -142,6 +173,8 @@ func _ready() -> void:
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 		rng.seed = SEED
 		print(sim.simulate_run(character, difficulty, rng, {"trace": true, "endless": ENDLESS_FLAG in args}))
+	elif BURN_VARIANTS_FLAG in args:
+		await _burn_variants(runs if runs_index >= 0 else BURN_RUNS)
 	elif PAIRS_FLAG in args:
 		await _pairs(args.slice(args.find(PAIRS_FLAG) + 1), runs if runs_index >= 0 else PAIR_RUNS)
 	elif ENDLESS_FLAG in args:
@@ -397,6 +430,7 @@ func _pairs(specs: PackedStringArray, runs: int) -> void:
 	var header: PackedStringArray = ["Charakter", "Startwaffe"]
 	for level: int in PAIR_LEVELS:
 		header.append("S%d Sieg / Ø Welle" % level)
+	header.append("Brand / Explosion (S3)")
 	print("| %s |" % " | ".join(header))
 	print("|%s" % "---|".repeat(header.size()))
 	for spec: String in specs:
@@ -405,11 +439,51 @@ func _pairs(specs: PackedStringArray, runs: int) -> void:
 		var character: CharacterData = load("res://data/characters/%s.tres" % spec.get_slice(":", 0))
 		var weapon: WeaponData = load("res://data/weapons/%s.tres" % spec.get_slice(":", 1))
 		var cells: PackedStringArray = [tr(character.name_key), tr(weapon.name_key)]
+		var shares: Dictionary = {}
 		for level: int in PAIR_LEVELS:
 			var result: Dictionary = sim.run_many(character, load(DIFFICULTY_PATH % level), runs, SEED, {"weapon": weapon})
 			await get_tree().process_frame
 			cells.append("%d %% / %.1f" % [roundi(result["win_rate"] * 100.0), result["avg_wave"]])
+			if level == 3:
+				shares = result["shares"]
+		cells.append("%d %% / %d %%" % [roundi(_share(shares, BURN_SHARE_KEYS[0]) * 100.0), roundi(_share(shares, BURN_SHARE_KEYS[1]) * 100.0)])
 		print("| %s |" % " | ".join(cells))
+
+
+## Je Fall und Variante: Siegquote je Spannung, Anteil Brand und Explosion bei Kill am Schaden (Spannung 3).
+func _burn_variants(runs: int) -> void:
+	var started: int = Time.get_ticks_msec()
+	var sim: CharacterSim = CharacterSim.new(self)
+	print("BULBRO Brand-Mechanik – %d Runs je Fall, Spannung %s; Anteile am Schaden auf Spannung 3" % [
+		runs, " / ".join(BURN_LEVELS.map(func(l: int) -> String: return str(l)))])
+	print("| Fall | Variante | Sieg S0 / S3 / S5 | Ø Welle S3 | Brand-Anteil | Explosion bei Kill |")
+	print("|---|---|---|---|---|---|")
+	for case: Array in BURN_CASES:
+		var character: CharacterData = load("res://data/characters/%s.tres" % case[1])
+		var options: Dictionary = {}
+		if not String(case[2]).is_empty():
+			options["weapon"] = load("res://data/weapons/%s.tres" % case[2])
+		if not (case[3] as Array).is_empty():
+			var bought: Array = []
+			for wave: int in case[3][1]:
+				bought.append([load(case[3][0]), wave])
+			options["items"] = bought
+		for name: String in BURN_VARIANTS:
+			BurnRules.use_variant(BURN_VARIANTS[name])
+			var wins: PackedStringArray = []
+			var shares: Dictionary = {}
+			var wave_s3: float = 0.0
+			for level: int in BURN_LEVELS:
+				var result: Dictionary = sim.run_many(character, load(DIFFICULTY_PATH % level), runs, SEED, options)
+				await get_tree().process_frame
+				wins.append("%d" % roundi(result["win_rate"] * 100.0))
+				if level == 3:
+					shares = result["shares"]
+					wave_s3 = result["avg_wave"]
+			print("| %s | %s | %s %% | %.1f | %d %% | %d %% |" % [case[0], name, " / ".join(wins), wave_s3,
+				roundi(_share(shares, BURN_SHARE_KEYS[0]) * 100.0), roundi(_share(shares, BURN_SHARE_KEYS[1]) * 100.0)])
+	BurnRules.use_variant({})
+	print("Laufzeit: %d s" % ((Time.get_ticks_msec() - started) / 1000))
 
 
 func _score(result: Dictionary) -> float:

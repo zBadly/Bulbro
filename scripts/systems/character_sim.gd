@@ -53,6 +53,13 @@ const ALIVE_BASE: float = 25.0
 const SPLIT_HIT_SHARE: float = 0.5
 ## Jeder Punkt Brandausbreitung erhöht die Zahl brennender Gegner um diesen Anteil.
 const BURN_SPREAD_FACTOR: float = 0.5
+## Brand-Überspringen beim Tod: Chance, dass ein nicht brennender Gegner im Ausbreitungsradius steht (Schätzung,
+## mit sim_check -- burn nachmessen)
+const BURN_JUMP_CHANCE: float = 0.7
+## Schritte der Suche nach der Restlebensdauer (geometrische Bisektion)
+const BURN_LIFETIME_STEPS: int = 30
+const BURN_LIFETIME_MIN: float = 0.01
+const BURN_LIFETIME_MAX: float = 100.0
 const EXPLOSION_TARGETS: float = 2.5
 const NOVA_TARGETS: float = 3.0
 const CHAIN_HIT_SHARE: float = 0.8
@@ -694,7 +701,7 @@ func _offense(player: Player, state: Dictionary, spawn_rate: float) -> Dictionar
 		if not weapon.data.is_melee():
 			range_relief += clampf(float(model["range_gain"]) * RANGED_RANGE_HIT_RELIEF, -RANGE_EFFECT_MAX, RANGE_EFFECT_MAX) / weapon_count
 		if t.burn_damage > 0.0 and t.burn_ticks > 0:
-			burn_sources.append(Vector3(rate * targets * t.burn_chance, t.burn_damage * burn_mult, t.burn_ticks))
+			burn_sources.append(Vector3(rate * targets * t.burn_chance, t.burn_tick(stats) * burn_mult, t.burn_ticks))
 		weapon_dps += per_hit * rate * targets
 		if first_dps < 0.0:
 			first_dps = per_hit * rate * targets
@@ -767,15 +774,25 @@ func _offense(player: Player, state: Dictionary, spawn_rate: float) -> Dictionar
 		var tick: float = tick_sum / maxf(applications, 0.001)
 		var ticks: float = ticks_sum / maxf(applications, 0.001)
 		var spread: float = 1.0 + BURN_SPREAD_FACTOR * maxf(0.0, stats.get_stat(Stats.BURN_SPREAD))
-		burning_share = minf(1.0, applications * ticks * COMBAT.burn_interval * spread / alive)
+		var interval: float = BurnRules.config.burn_interval / CombatMath.burn_speed_factor(stats.get_stat(Stats.BURN_SPEED_PCT))
+		burning_share = minf(1.0, applications * ticks * interval * spread / alive)
 		# Gemessen (sim_check -- burn): in echten Wellen töten Direkttreffer viele Gegner vor dem ersten Tick.
+		# Der Faktor der Messung (heutige Mechanik) ergibt die Restlebensdauer angezündeter Gegner; daraus rechnet
+		# burn_survival die aktuelle Mechanik (BurnRules: erster Tick, Teil-Ticks, Überspringen).
 		# Der Bosskampf (single) bleibt ungekürzt: am großen Ziel tickt Brand voll.
 		var wave_number: int = int(state.get("wave", 0))
 		var table: SimCalibration = calibration()
-		var burn_factor: float = table.factor_for(table.burn, wave_number) if table != null else 1.0
-		_add(parts, "Brand", alive * burning_share * tick / COMBAT.burn_interval * burn_factor)
-		burning_share *= table.factor_for(table.burning_kill, wave_number) if table != null else 1.0
-		single += tick / COMBAT.burn_interval * minf(1.0, attacks_per_second * ticks * COMBAT.burn_interval)
+		var measured: float = table.factor_for(table.burn, wave_number) if table != null else 1.0
+		var kill_factor: float = table.factor_for(table.burning_kill, wave_number) if table != null else 1.0
+		var measured_immediate: float = 0.0
+		var kill_ratio: float = 1.0
+		if table != null and table.has_values(table.burn_immediate) and table.has_values(table.burning_kill_immediate):
+			measured_immediate = table.factor_for(table.burn_immediate, wave_number)
+			kill_ratio = table.factor_for(table.burning_kill_immediate, wave_number) / maxf(kill_factor, 0.001)
+		var survival: Dictionary = burn_survival(measured, measured_immediate, kill_ratio, ticks, interval)
+		_add(parts, "Brand", alive * burning_share * tick / interval * float(survival["ticks"]))
+		burning_share *= kill_factor * float(survival["deaths"])
+		single += tick / interval * minf(1.0, attacks_per_second * ticks * interval)
 	for entry: TriggerEntry in player.triggers:
 		var effect: ItemEffect = entry.effect
 		if effect is ReanimateEffect:
@@ -849,6 +866,90 @@ func _offense(player: Player, state: Dictionary, spawn_rate: float) -> Dictionar
 	return {"total": total, "single": single, "parts": parts, "hits": hits_per_second, "freeze": clampf(freeze_share, 0.0, 0.9),
 		"slow": clampf(slow_share, 0.0, 0.9), "stop": clampf(root_stop * ROOT_HIT_STOP_SHARE / alive, 0.0, 0.9), "heal": heal_rate,
 		"range_relief": range_relief}
+
+
+## Brand-Überlebensmodell: Ein angezündeter Gegner lebt im Mittel noch `lifetime` Sekunden (exponentiell verteilt).
+## Liefert für eine Mechanik den Anteil der Ticks, die wirklich ankommen, und die erwarteten Tode im Brand je Anzündung.
+## `jump`: Chance, dass der Rest beim Tod auf einen Nachbarn überspringt (der wieder neu anfängt).
+static func burn_outcome(lifetime: float, ticks: int, interval: float, first_immediate: bool, split: int, jump: float) -> Dictionary:
+	var sub_ticks: int = maxi(1, ticks * maxi(1, split))
+	var step: float = interval / maxi(1, split)
+	var delay: float = 0.0 if first_immediate else step
+	# alive_at[j]: lebt bis zum Teil-Tick j (1-basiert); alive_at[0] = 1
+	var alive_at: PackedFloat32Array = [1.0]
+	for j: int in range(1, sub_ticks + 1):
+		alive_at.append(exp(-(delay + (j - 1) * step) / maxf(lifetime, 0.001)))
+	var realized: PackedFloat32Array = [0.0]
+	var deaths: PackedFloat32Array = [0.0]
+	for m: int in range(1, sub_ticks + 1):
+		var ticks_sum: float = 0.0
+		var death_sum: float = 1.0 - alive_at[m]
+		for j: int in range(1, m + 1):
+			ticks_sum += alive_at[j]
+		for j: int in range(1, m):
+			var die_here: float = alive_at[j] - alive_at[j + 1]
+			ticks_sum += jump * die_here * realized[m - j]
+			death_sum += jump * die_here * deaths[m - j]
+		# Tod vor dem ersten Tick: der ganze Brand springt weiter (Selbstbezug aufgelöst)
+		var self_share: float = jump * (1.0 - alive_at[1])
+		realized.append(ticks_sum / maxf(1.0 - self_share, 0.001))
+		deaths.append(death_sum / maxf(1.0 - self_share, 0.001))
+	return {"ticks": realized[sub_ticks] / sub_ticks, "deaths": deaths[sub_ticks]}
+
+
+## Brand aus zwei Messungen (sim_check -- burn): `measured` = Anteil der Ticks, die heute ankommen (Tick nach
+## burn_interval), `measured_immediate` = Anteil mit erstem Tick sofort (0 = nicht gemessen). Daraus: Anteil der
+## Anzündungen, deren Gegner schon am anzündenden Treffer stirbt (dann kommt nichts an), und Restlebensdauer der übrigen.
+## Ergebnis für die aktuelle Mechanik (BurnRules): ticks = Anteil der Ticks, deaths = Faktor auf die Tode im Brand
+## gegenüber heute. `kill_ratio` = gemessene Explosionen bei Kill mit Tick sofort / heute (das Modell sieht nicht, dass
+## sofortige Ticks selbst töten), wird bei Tick sofort angewendet.
+static func burn_survival(measured: float, measured_immediate: float, kill_ratio: float, ticks: float, interval: float) -> Dictionary:
+	var n: int = maxi(1, roundi(ticks))
+	var rules: CombatConfig = BurnRules.config
+	var jump: float = BURN_JUMP_CHANCE if rules.burn_jump_on_death else 0.0
+	# Gemessen wurde mit dem Tick-Abstand der Daten und ohne Brandtempo
+	var measured_interval: float = BurnRules.CONFIG.burn_interval
+	var lifetime: float = BURN_LIFETIME_MAX
+	var keep: float = 1.0
+	if measured_immediate > 0.0 and measured > 0.0:
+		# Verhältnis sofort / heute fällt mit der Lebensdauer: Bisektion auf das gemessene Verhältnis
+		var ratio: float = measured_immediate / measured
+		var low: float = BURN_LIFETIME_MIN
+		var high: float = BURN_LIFETIME_MAX
+		for _i: int in BURN_LIFETIME_STEPS:
+			var mid: float = sqrt(low * high)
+			if _burn_ratio(mid, n, measured_interval) > ratio:
+				low = mid
+			else:
+				high = mid
+		lifetime = sqrt(low * high)
+		keep = minf(1.0, measured / maxf(float(burn_outcome(lifetime, n, measured_interval, false, 1, 0.0)["ticks"]), 0.001))
+	elif measured < 0.999:
+		# Nur die heutige Messung: alles über die Lebensdauer erklären
+		var low: float = BURN_LIFETIME_MIN
+		var high: float = BURN_LIFETIME_MAX
+		for _i: int in BURN_LIFETIME_STEPS:
+			var mid: float = sqrt(low * high)
+			if float(burn_outcome(mid, n, measured_interval, false, 1, 0.0)["ticks"]) < measured:
+				low = mid
+			else:
+				high = mid
+		lifetime = sqrt(low * high)
+	var base: Dictionary = burn_outcome(lifetime, n, measured_interval, false, 1, 0.0)
+	if measured_immediate <= 0.0:
+		# Heutige Mechanik trifft die Messung genau (auch bei measured = 1, wo die Lebensdauer an der Grenze liegt)
+		keep = measured / maxf(float(base["ticks"]), 0.001)
+	var now: Dictionary = burn_outcome(lifetime, n, interval, rules.burn_first_tick_immediate, rules.burn_tick_split, jump)
+	var deaths: float = float(now["deaths"]) / maxf(float(base["deaths"]), 0.001)
+	if rules.burn_first_tick_immediate:
+		var immediate: Dictionary = burn_outcome(lifetime, n, measured_interval, true, 1, 0.0)
+		deaths *= kill_ratio / maxf(float(immediate["deaths"]) / maxf(float(base["deaths"]), 0.001), 0.001)
+	return {"ticks": keep * float(now["ticks"]), "deaths": deaths, "lifetime": lifetime, "keep": keep}
+
+
+static func _burn_ratio(lifetime: float, ticks: int, interval: float) -> float:
+	var today: float = burn_outcome(lifetime, ticks, interval, false, 1, 0.0)["ticks"]
+	return float(burn_outcome(lifetime, ticks, interval, true, 1, 0.0)["ticks"]) / maxf(today, 0.000001)
 
 
 ## Modell einer Waffe: erwarteter Schaden je Treffer (mit Krit und Nahkampf-Reichweite), Angriffe pro Sekunde und

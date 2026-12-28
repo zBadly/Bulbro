@@ -17,6 +17,15 @@ extends Resource
 @export var burn: PackedFloat32Array = []
 ## Effekte bei Tod eines brennenden Gegners (Zündkerze-Explosion): echt / Modell je Welle in `waves`.
 @export var burning_kill: PackedFloat32Array = []
+## Dieselben Messungen mit erstem Tick sofort (burn_first_tick_immediate): echter Anteil der Ticks, die ankommen, und
+## Faktor der Explosion bei Kill. Mit `burn` zusammen trennt das den Anteil der Gegner, die am anzündenden Treffer
+## sterben, von der Restlebensdauer der übrigen (CharacterSim.burn_survival).
+@export var burn_immediate: PackedFloat32Array = []
+@export var burning_kill_immediate: PackedFloat32Array = []
+
+
+func has_values(values: PackedFloat32Array) -> bool:
+	return not waves.is_empty() and values.size() == waves.size()
 
 
 func has_defense(bot: StringName) -> bool:

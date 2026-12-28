@@ -185,7 +185,7 @@ func _roll_damage() -> DamageInfo:
 	if _bonus_factor > 1.0:
 		info.bonus_origin = _bonus_origin
 		info.bonus_share = 1.0 - 1.0 / _bonus_factor
-	info.burn_damage = t.burn_damage
+	info.burn_damage = t.burn_tick(s)
 	info.burn_ticks = t.burn_ticks
 	info.burn_chance = t.burn_chance
 	info.root_chance = t.root_chance

@@ -52,6 +52,8 @@ var _last_hit: DamageInfo
 var _burn_damage: float = 0.0
 var _burn_ticks_left: int = 0
 var _burn_timer: float = 0.0
+## Rundungsrest der Teil-Ticks (CombatConfig.burn_tick_split)
+var _burn_carry: float = 0.0
 var _burn_source: Player
 ## Herkunft von Brand und Fluch (Run-Statistik).
 var _burn_origin: StringName = &""
@@ -222,6 +224,7 @@ func die() -> void:
 		_hp_bar.hide()
 	if is_burning():
 		Events.burning_enemy_killed.emit(global_position)
+		_jump_burn()
 	if is_cursed():
 		GameState.run_stats.cursed_kills += 1
 	if data.is_boss:
@@ -354,14 +357,33 @@ func nearest_ally() -> Enemy:
 
 
 ## Überspannung: Brandschaden über Zeit. Ein stärkerer oder längerer Brand ersetzt den alten.
+## Werte in Einheiten der Daten (Schaden je Tick, Ticks); intern in Teil-Ticks (CombatConfig.burn_tick_split).
 func apply_burn(damage_per_tick: float, ticks: int, source: Player, origin: StringName = &"") -> void:
-	if not _alive or ticks <= 0:
+	var split: int = BurnRules.split()
+	_set_burn(damage_per_tick / split, ticks * split, source, origin, true)
+
+
+## Brand in Teil-Tick-Einheiten setzen (Ausbreitung und Überspringen geben ihren Rest so weiter).
+## `direct`: direktes Anzünden (Treffer, Turm, Effekt). Nur dann tickt der erste Tick sofort
+## (burn_first_tick_immediate); Ausbreitung und Überspringen warten, sonst läuft ein Flächenbrand in einem Frame
+## durch die ganze Gruppe.
+func _set_burn(sub_damage: float, sub_ticks: int, source: Player, origin: StringName, direct: bool = false) -> void:
+	if not _alive or sub_ticks <= 0:
 		return
-	_burn_damage = maxf(_burn_damage if _burn_ticks_left > 0 else 0.0, damage_per_tick)
-	_burn_ticks_left = maxi(_burn_ticks_left, ticks)
+	var was_burning: bool = _burn_ticks_left > 0
+	_burn_damage = maxf(_burn_damage if was_burning else 0.0, sub_damage)
+	_burn_ticks_left = maxi(_burn_ticks_left, sub_ticks)
 	_burn_source = source
 	_burn_origin = origin
+	if not was_burning:
+		_burn_carry = 0.0
+		if direct and BurnRules.config.burn_first_tick_immediate:
+			# Nächster Frame tickt (nicht direkt hier: apply_burn läuft mitten in der Trefferverarbeitung)
+			_burn_timer = BurnRules.sub_interval()
+		elif BurnRules.config.burn_first_tick_immediate:
+			_burn_timer = 0.0
 	_update_tint()
+
 
 
 func is_burning() -> bool:
@@ -373,14 +395,23 @@ func _update_burn(delta: float) -> void:
 		return
 	var speed_pct: float = _burn_source.stats.get_stat(Stats.BURN_SPEED_PCT) if is_instance_valid(_burn_source) else 0.0
 	_burn_timer += delta * CombatMath.burn_speed_factor(speed_pct)
-	if _burn_timer < COMBAT.burn_interval:
+	var interval: float = BurnRules.sub_interval()
+	if _burn_timer < interval:
 		return
-	_burn_timer -= COMBAT.burn_interval
+	_burn_timer -= interval
 	_burn_ticks_left -= 1
 	if _burn_ticks_left <= 0:
 		_update_tint()
-	_spread_burn()
-	var info: DamageInfo = DamageInfo.create(maxi(CombatMath.MIN_DAMAGE, roundi(_burn_damage)), false, 0.0, null, _burn_origin)
+	# Ausbreitung einmal je ganzem Tick der Daten, auch bei Teil-Ticks
+	if _burn_ticks_left % BurnRules.split() == 0:
+		_spread_burn()
+	var amount: int = maxi(CombatMath.MIN_DAMAGE, roundi(_burn_damage))
+	if BurnRules.split() > 1:
+		# Teil-Ticks: Rundungsrest mitzählen, damit der Gesamtschaden gleich bleibt
+		var exact: float = _burn_damage + _burn_carry
+		amount = maxi(CombatMath.MIN_DAMAGE, roundi(exact))
+		_burn_carry = exact - amount
+	var info: DamageInfo = DamageInfo.create(amount, false, 0.0, null, _burn_origin)
 	info.is_burn = true
 	take_damage(info)
 
@@ -399,8 +430,27 @@ func _spread_burn() -> void:
 		if other == null or other == self or other.is_burning():
 			continue
 		if other.global_position.distance_to(global_position) <= COMBAT.burn_spread_radius:
-			other.apply_burn(_burn_damage, _burn_ticks_left + 1, _burn_source, _burn_origin)
+			other._set_burn(_burn_damage, _burn_ticks_left + BurnRules.split(), _burn_source, _burn_origin)
 			spread -= 1
+
+
+## Überspringen beim Tod (CombatConfig.burn_jump_on_death): der Rest geht an den nächsten nicht brennenden Gegner
+## im Ausbreitungsradius.
+func _jump_burn() -> void:
+	if not BurnRules.config.burn_jump_on_death or _burn_ticks_left <= 0:
+		return
+	var best: Enemy = null
+	var best_distance: float = COMBAT.burn_spread_radius
+	for target: Damageable in Hits.alive_targets(get_tree()):
+		var other: Enemy = target as Enemy
+		if other == null or other == self or not other.is_alive() or other.is_burning():
+			continue
+		var distance: float = other.global_position.distance_to(global_position)
+		if distance <= best_distance:
+			best = other
+			best_distance = distance
+	if best != null:
+		best._set_burn(_burn_damage, _burn_ticks_left, _burn_source, _burn_origin)
 
 
 # --- Status: Fluch, Verlangsamen, Einfrieren, Festhalten ---

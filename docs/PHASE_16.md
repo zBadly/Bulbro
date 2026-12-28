@@ -475,4 +475,22 @@ Kontrollmessung mit den eingetragenen Faktoren (Restfaktor = Spiel / Modell, Med
 - Je Build bleibt eine große Streuung, die ein Faktor je Welle nicht abbilden kann: Wie viel Brand tickt, hängt davon ab, wie schnell der Build tötet. Turm-Builds (Flammenturm brennt, tötet aber langsam): Modell ×1,3–2,2 zu niedrig. Zündkerze/Feuerzeugwerfer: 0,4–1,2 (Explosion 0,6–1,7), also passend. Zündkerze/Blitzwerfer: 0,03–0,2 (Explosion fast 0), Modell zu hoch.
 - Für die Mechanik-Varianten heißt das: Ergebnisse für Turm- und Blitz-Builds mit dieser Unsicherheit lesen und die vielversprechendste Variante im echten Spiel nachmessen.
 
-Nächster Schritt: Brand-Mechanik prüfen (ENTWICKLUNG.md „Nächste Sitzung“, Schritt 1).
+### Brand-Mechanik: Varianten und Vorschlag (28.12.2026, wartet auf OK)
+
+Auftrag: zuerst die Mechanik selbst prüfen, dann Werte; Ziel Brand-Charaktere 80 / 45 / 25 %, Brand als spürbarer Teil des Schadens.
+
+Umgesetzt (alles standardmäßig aus, Spiel unverändert):
+- `CombatConfig`: `burn_first_tick_immediate` (a), `burn_tick_split` (b, Teil-Ticks bei gleichem Gesamtschaden, Rundungsrest wird mitgezählt), `burn_jump_on_death` (c, Rest springt auf den nächsten nicht brennenden Gegner im Ausbreitungsradius). Zugriff über `BurnRules.config`, damit Mess- und Simulator-Läufe Varianten setzen können (`--set res://data/config/combat_config.tres:burn_first_tick_immediate=true`).
+- Bei a tickt nur direktes Anzünden sofort; Ausbreitung und Überspringen warten. Erste Messung ohne diese Regel: Zündkerze-Ausbreitung (2) lief als Flächenbrand in wenigen Frames durch die ganze Gruppe (Brand in Welle 18 x9).
+- `WeaponTierStats.burn_scalings` (Brand der Waffen mit Stat-Skalierung wie beim Flammenturm, leer = fester Wert).
+- Simulator: Überlebensmodell für angezündete Gegner (`CharacterSim.burn_outcome`, `burn_survival`). Aus den Messungen heute (`burn`) und mit a (`burn_immediate`, `burning_kill_immediate`) trennt es den Anteil der Anzündungen, deren Gegner am anzündenden Treffer stirbt (70–85 %), von der Restlebensdauer der übrigen (etwa 2,5–5 s). Beide Messungen gibt es genau wieder.
+- `balance_sim -- --burn-variants` (Varianten x Brand-Quellen), Paar-Modus mit Brand-/Explosionsanteil, `--set` für Dictionary-Einträge, bool und StringName.
+
+Ergebnisse:
+- Simulator, Variante allein (Spannung 3, Brand / Explosion): Zündkerze heute 10 / 7 %, a 13 / 12 %, b 11 / 7 %, c 15 / 11 %. Andere Quellen +1–2 Punkte. Die Mechanik allein reicht nicht: Die meisten angezündeten Gegner sterben am Treffer selbst.
+- Gemessen a (Spannung 3, Welle 18): Zündkerze/Feuerzeugwerfer Brand 36 -> 86, Explosion 66 -> 97; Blitzwerfer 3 -> 21; Feuerzeugwerfer ohne Zündkerze 5 -> 18; Flammenturm kaum.
+- Warum die Zündkerze zu stark ist (heute 91 / 77 / 58 %): Sie tötet 2–3x schneller als nötig, Druck liegt dann am Minimum, sie wird kaum getroffen. Kleine Schadensänderungen bewegen die Siegquote nicht; Grundschaden ist ab der Run-Mitte unwichtig, weil der Schaden mit Elementar skaliert und der Waffen-Brand fest ist.
+- Vorschlag (a + Feuerzeugwerfer Brand +0,3 Elementar je Tick, Direkt 0,4 -> 0,3 Elementar + Zündkerze Schaden -50 %), im echten Spiel nachgemessen (Spannung 3): Zündkerze/Feuerzeugwerfer Brand 23 % / Explosion 12 % (Welle 13), 20 % / 12 % (Welle 18); Modell dort ±30 % genau, beim Blitzwerfer Brand 2x zu hoch.
+- Simulator mit Vorschlag: Zündkerze 83 / 44 / 31 % (Feuerzeugwerfer 83 / 58 / 30, Blitzwerfer 78 / 37 / 21), Standardbirne/Feuerzeugwerfer 91 / 82 / 53 %, Lötkolben, Flammenturm unverändert, Zündspule mit Zündkerze 83 / 61 / 32 %, Kronleuchter unverändert (Feuerball ist eine Explosion ohne Brand).
+
+Nächster Schritt: Vorschlag vorgelegt, auf OK des Spielers warten (dann Daten, Texte, Lexikon, Tests).

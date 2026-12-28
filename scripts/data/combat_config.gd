@@ -26,6 +26,14 @@ extends Resource
 @export var burn_interval: float = 0.0
 ## Radius, in dem sich Brand auf andere Gegner ausbreitet (Stat burn_spread = Anzahl).
 @export var burn_spread_radius: float = 0.0
+## Erster Tick sofort beim Anzünden (nur wenn der Gegner noch nicht brennt) statt nach burn_interval.
+@export var burn_first_tick_immediate: bool = false
+## Teil-Ticks: jeder Tick der Daten wird in so viele Ticks im Abstand burn_interval / Anzahl geteilt,
+## Schaden je Teil-Tick entsprechend kleiner (Rest wird mitgezählt). Gesamtschaden und Dauer bleiben gleich.
+@export_range(1, 8) var burn_tick_split: int = 1
+## Stirbt ein brennender Gegner, springt der restliche Brand auf den nächsten nicht brennenden Gegner
+## im Ausbreitungsradius (burn_spread_radius) über.
+@export var burn_jump_on_death: bool = false
 ## Farbton brennender Gegner (Alpha = Stärke der Tönung).
 @export var burn_tint: Color = Color.WHITE
 @export var homing_retarget_interval: float = 0.0

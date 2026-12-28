@@ -91,9 +91,23 @@ static func apply_overrides(specs: PackedStringArray) -> void:
 		var target: Variant = load(path)
 		for part: String in chain.slice(0, chain.size() - 1):
 			target = target[int(part)] if target is Array else (target as Object).get(part)
+		if target is Dictionary:
+			# Dictionary-Eintrag (z. B. scalings.elemental_dmg): neu anlegen, falls er fehlt
+			var dict: Dictionary = target
+			var dict_key: StringName = StringName(chain[chain.size() - 1])
+			var before: float = float(dict.get(dict_key, 0.0))
+			dict[dict_key] = float(spec.get_slice("=", 1))
+			print("Override: %s %s: %s -> %s" % [path.get_file(), ".".join(chain), str(before), str(dict[dict_key])])
+			continue
 		var key: String = chain[chain.size() - 1]
 		var old: Variant = target[int(key)] if target is Array else (target as Object).get(key)
-		var value: Variant = int(text) if old is int else float(text)
+		var value: Variant = float(text)
+		if old is bool:
+			value = text == "true" or text == "1"
+		elif old is int:
+			value = int(text)
+		elif old is StringName:
+			value = StringName(text)
 		if target is Array:
 			target[int(key)] = value
 		else:

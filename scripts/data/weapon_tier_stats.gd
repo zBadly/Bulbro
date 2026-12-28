@@ -22,6 +22,8 @@ extends Resource
 ## Brand (Überspannung): Schaden pro Tick und Anzahl Ticks.
 @export var burn_damage: float = 0.0
 @export var burn_ticks: int = 0
+## Skalierung des Brandschadens je Tick mit Stats (wie beim Flammenturm); leer = fester Wert.
+@export var burn_scalings: Dictionary[StringName, float] = {}
 ## Chance pro Treffer, dass der Brand zündet (1 = immer).
 @export_range(0.0, 1.0) var burn_chance: float = 1.0
 ## Ketten-Blitz: springt nach dem Treffer auf so viele weitere Ziele.
@@ -41,3 +43,8 @@ extends Resource
 ## Zersplittern beim Treffer (Kristallstab): Anzahl Splitter und deren Schaden in % des Treffers.
 @export var split_count: int = 0
 @export var split_damage_pct: float = 0.0
+
+
+## Brandschaden je Tick vor Brandschaden-%: fester Wert plus Skalierung.
+func burn_tick(stats: StatSystem) -> float:
+	return burn_damage + CombatMath.scaling_bonus(burn_scalings, stats) if burn_damage > 0.0 else 0.0
