@@ -399,7 +399,7 @@ class Figure:
         with open(path, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(self._svg(self.parts, True))
         written = [path]
-        if anim_dir:
+        if anim_dir and (self.blinks or self.wobble):
             os.makedirs(anim_dir, exist_ok=True)
             if self.blinks:
                 target = os.path.join(anim_dir, "%s_blink.svg" % self.name)

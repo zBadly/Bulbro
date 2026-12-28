@@ -16,6 +16,7 @@ import sys
 
 from figure_kit import INK, Figure, blob, ellipse_points, mirror
 import figures_characters
+import figures_weapons
 
 # Gegner-Palette: dunkles Violett mit mehreren Tonwerten.
 V_DEEP = "#1F1530"
@@ -970,12 +971,13 @@ def finsternis():
 
 FIGURES = [standardbirne, schattenling, rammkaefer, russspucker, flackerer, motte, kolbengolem, dimmer,
            brutsack, funkendieb, helmmotte, hetzer, russschuetze, schattenklotz, verstaerker, training_dummy,
-           russmutter, schattenweber, finsternis] + figures_characters.CHARACTERS
+           russmutter, schattenweber, finsternis] + figures_characters.CHARACTERS + figures_weapons.WEAPONS
 
 
 # Ablageort im Projekt je Figur (art/<ordner>/<name>.svg, Animationsbilder in art/<ordner>/anim/).
 FOLDER = {"standardbirne": "characters"}
 FOLDER.update({make.__name__: "characters" for make in figures_characters.CHARACTERS})
+FOLDER.update({make.__name__: "weapons" for make in figures_weapons.WEAPONS})
 # Lidfarbe für Augen ohne eigenes Lid (Blinzel-Bild).
 BLINK_COLOR = {
     "schattenling": V_BASE, "rammkaefer": V_DARK, "russspucker": "#5A4680", "flackerer": "#6A4F9C",

@@ -32,6 +32,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 28.12.2026 | 4c | Gruppe 2 (7 normale Gegner + Trainings-Dummy) im Spiel aktiv |
 | 28.12.2026 | 4c | Gruppe 3 (Elites Rußmutter, Schattenweber und Boss Die Finsternis) im Spiel aktiv; alle Gegner neu |
 | 28.12.2026 | 4c | Gruppe 4 (21 Charaktere + Kronleuchter-Kristalle, Porträts) im Spiel aktiv; Kontur-Fehler im Baukasten behoben |
+| 28.12.2026 | 4c | Gruppe 5a (alle 22 Waffen) im Spiel aktiv |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -773,3 +774,10 @@ Alle blinzeln und haben ein Wackelbild (Rotor, Blätter, Flamme, Umhang, Funken 
 
 Baukasten-Fehler behoben: Der `clip-path` saß auf dem verschobenen Grundfarben-Pfad und wanderte laut SVG-Regel mit; dadurch ragte die Grundfarbe oben links um den Versatz über die Kontur (bei Glaskolben deutlich sichtbar). Jetzt sitzt der Clip auf einer umschließenden Gruppe. Alle Gegner und Bulbro wurden damit neu erzeugt (sauberere Konturen, Randlicht unverändert), Vergleich `gruppe4_kontur_fix.png`. Tests: alle Charaktere blinzeln und bewegen sich, Schwingteile sind deckungsgleich.
 
+### Gruppe 5a: Waffen (28.12.2026)
+
+Gruppe 5 ist aufgeteilt: 5a Waffen, 5b Items, 5c Begleiter und Türme, 5d UI (Stat-Icons). Alle 22 Waffen neu in `tools/figures_weapons.py` (eingebunden in `make_figures.py`, Ordner `art/weapons`). Gezeichnet auf einem 64er-Raster und mit `scale` 0.75 als 48 x 48 ausgegeben: Format, Drehpunkt (Mitte), Ausrichtung (nach rechts, Ast und Glasscherbe schräg wie bisher) und damit alle Resources bleiben unverändert. Gleicher Stil wie die Figuren (Tusche-Silhouette, Schattensichel, Glanz, kleiner Glow an leuchtenden Teilen), kein Randlicht. Glows bleiben innerhalb des Bildes, damit die Tier-Kontur (`outline.gdshader`) nicht an abgeschnittenen Kanten hängt. Keine Animation: Waffen drehen, schwingen und rucken bereits; ein eigener Animator lohnt sich hier nicht.
+
+Neu je Waffe u. a.: Ast mit Seitentrieb und Blättern, Schleuder mit Lederschlaufe und Batterie, Blitzwerfer mit Kupferspulen und Blitzkugel, Dornenranke mit Dornen und Leuchtknospe, Feuerzeug mit Reibrad und Flamme, Boxhandschuh mit Manschette, Funkenpistole mit Finne und Holzgriff, Sieb mit glimmenden Löchern, Glasscherbe mit Facetten und Wicklung, Glühwürmchen-Stab mit Glühwürmchen, Heilstrahler mit grünem Kreuz, Kabelpeitsche mit Stecker, Kristallstab mit Fassung, Lampenhammer mit Gewindekopf und Glaskolben, Laserpointer mit Clip und Punkt, Leuchtpistole mit Rakete, Lötkolben mit Kabel und glühender Spitze, Prisma mit Regenbogen, Schraubenzieher mit Rillengriff, Seelenlaterne mit Seelenflamme, Taschenlampe mit Reflektor, Voodoo-Nadel mit rotem Faden.
+
+`tools/figure_scene.gd` hat dafür das Argument `weapons=` bekommen. Bilder: `docs/art_study/gruppe5a_vorher_nachher_1..3.png`, `gruppe5a_silhouetten.png`, `gruppe5a_szene_vorher.png` / `_nachher.png` (Welle 8, sechs Waffen) und je `_zoom.png` (Ausschnitt 2x).

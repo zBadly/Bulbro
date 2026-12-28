@@ -112,6 +112,16 @@ func test_swing_parts_match_the_character_texture() -> void:
 			assert_eq(character.swing_texture.get_size(), character.texture.get_size(), "%s: Schwingteil deckungsgleich" % character.id)
 
 
+func test_redrawn_weapons_keep_their_format() -> void:
+	for file: String in DirAccess.get_files_at("res://data/weapons"):
+		if not file.ends_with(".tres"):
+			continue
+		var weapon: WeaponData = load("res://data/weapons/" + file) as WeaponData
+		assert_eq(weapon.texture.get_size(), Vector2(48, 48), "%s: Waffe bleibt 48 x 48" % weapon.id)
+		var svg: String = FileAccess.get_file_as_string(weapon.texture.resource_path)
+		assert_string_contains(svg, "make_figures.py", "%s: aus dem Baukasten erzeugt" % weapon.id)
+
+
 func test_player_is_drawn_above_enemies_and_below_projectiles() -> void:
 	var enemy: Node2D = ENEMY_SCENE.instantiate()
 	var projectile: Node2D = load("res://scenes/projectiles/enemy_projectile.tscn").instantiate()

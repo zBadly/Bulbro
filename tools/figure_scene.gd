@@ -3,6 +3,7 @@ extends Node
 ## im Ring um den Spieler und speichert Screenshots in echter Größe. Waffen feuern nicht, der Spieler ist unverwundbar.
 ## godot --path . res://tools/figure_scene.tscn -- --mute --save=user://shot_figures.json out=<ordner> tag=<name>
 ##   wave=8 enemies=schattenling:6,motte:8 character=standardbirne extra_wait=5 radius=430
+##   weapons=funkenpistole,kabelpeitsche (Standard: WEAPONS)
 ## Ein Lauf zählt als Admin-Run (keine Freischaltungen/Statistiken).
 
 const MAIN_SCENE: String = "res://scenes/world/main.tscn"
@@ -13,7 +14,7 @@ const SHOT_TIMES: Array[float] = [0.5, 1.3]
 
 
 func _ready() -> void:
-	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5", "radius": str(RING_RADIUS)}
+	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5", "radius": str(RING_RADIUS), "weapons": ",".join(WEAPONS)}
 	for arg: String in OS.get_cmdline_user_args():
 		if "=" in arg and not arg.begins_with("--"):
 			args[arg.get_slice("=", 0)] = arg.get_slice("=", 1)
@@ -29,7 +30,7 @@ func _ready() -> void:
 	GameState.admin.used = true
 	GameState.admin.infinite_hp = true
 	var slots: Node = player.get("weapon_slots")
-	for path: String in WEAPONS:
+	for path: String in String(args["weapons"]).split(",", false):
 		slots.call("add_weapon", load("res://data/weapons/%s.tres" % path), 1)
 	slots.process_mode = Node.PROCESS_MODE_DISABLED
 	var manager: Node = arena.get("wave_manager")
