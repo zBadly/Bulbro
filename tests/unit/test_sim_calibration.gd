@@ -70,6 +70,8 @@ func test_burn_part_scales_with_calibration() -> void:
 	var old: PackedFloat32Array = table.burn
 	var old_immediate: PackedFloat32Array = table.burn_immediate
 	table.burn_immediate = PackedFloat32Array()
+	# Linear im gemessenen Faktor nur mit der Mechanik der Messung (Tick nach burn_interval)
+	BurnRules.use_variant({"burn_first_tick_immediate": false})
 	table.burn = PackedFloat32Array([1.0, 1.0, 1.0, 1.0])
 	var state: Dictionary = {"wave": 8, "density": 1.0, "kills": 0.0}
 	var full: float = float(sim.call("_offense", player, state, 3.0)["parts"].get("Brand", 0.0))
@@ -77,5 +79,6 @@ func test_burn_part_scales_with_calibration() -> void:
 	var half: float = float(sim.call("_offense", player, state, 3.0)["parts"].get("Brand", 0.0))
 	table.burn = old
 	table.burn_immediate = old_immediate
+	BurnRules.use_variant({})
 	assert_gt(full, 0.0, "Feuerzeugwerfer erzeugt Brand")
 	assert_almost_eq(half, full * 0.5, 0.01)

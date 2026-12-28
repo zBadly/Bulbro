@@ -20,6 +20,9 @@ spread_deg = 30.0
 price = 35
 burn_damage = 2.0
 burn_ticks = 3
+burn_scalings = Dictionary[StringName, float]({
+&"elemental_dmg": 0.3
+})
 burn_chance = 0.2
 
 [sub_resource type="Resource" id="Resource_i6mrq"]
@@ -37,6 +40,9 @@ spread_deg = 30.0
 price = 70
 burn_damage = 3.0
 burn_ticks = 3
+burn_scalings = Dictionary[StringName, float]({
+&"elemental_dmg": 0.3
+})
 burn_chance = 0.2
 
 [sub_resource type="Resource" id="Resource_uxd7a"]
@@ -54,6 +60,9 @@ spread_deg = 30.0
 price = 126
 burn_damage = 4.0
 burn_ticks = 3
+burn_scalings = Dictionary[StringName, float]({
+&"elemental_dmg": 0.3
+})
 burn_chance = 0.2
 
 [sub_resource type="Resource" id="Resource_tilyv"]
@@ -71,6 +80,9 @@ spread_deg = 30.0
 price = 228
 burn_damage = 6.0
 burn_ticks = 3
+burn_scalings = Dictionary[StringName, float]({
+&"elemental_dmg": 0.3
+})
 burn_chance = 0.2
 
 [resource]

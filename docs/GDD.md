@@ -120,7 +120,7 @@ Waffenliste (Tier-I-Werte, alle Startwerte):
 | Heilstrahl | Fern | Medizinisch | 8 (80 % Fern) | 1,00 s | 400 | 10 % Chance +1 HP pro Treffer | 30 |
 | Glühwürmchen-Stab | Fern | Ätherisch | 12 (100 % Strom) | 1,20 s | 350 | zielsuchend | 30 |
 | Seelenlaterne | Fern | Elementar, Ätherisch | 11 (100 % Strom) | 1,10 s | 350 | zielsuchende Seelenkugel; Kills geben +1 Seele (Seelenglas) | 30 |
-| Feuerzeugwerfer | Fern | Elementar | 2 (40 % Strom) | 0,25 s | 200 | Flammenkegel, unbegrenzter Durchschlag, 20 % Brandchance pro Treffer | 35 |
+| Feuerzeugwerfer | Fern | Elementar | 2 (40 % Strom) | 0,25 s | 200 | Flammenkegel, unbegrenzter Durchschlag, 20 % Brandchance pro Treffer (Brand 2 +30 % Strom je Tick) | 35 |
 | Kristallstab | Fern | Elementar, Präzise | 10 (100 % Strom) | 1,00 s | 400 | zersplittert beim Treffer in 3 Splitter (je 30 % Schaden) | 30 |
 | Voodoo-Nadel | Fern | Ätherisch | 5 (70 % Strom) | 0,65 s | 380 | Durchschlag 2 | 25 |
 | Dornenranke | Nah, Schwung | Primitiv, Medizinisch | 12 (100 % Nah + 50 % Strom) | 1,30 s | 200 | 25 % Chance, Gegner 0,5 s festzuhalten | 25 |
@@ -220,7 +220,7 @@ Freischaltungen (ChallengeData unter data/challenges): Run-Bedingungen speichern
 
 Achievements (Phase 15, Paket 9; AchievementData unter data/achievements, erweitert ChallengeData): 45 Stück in 11 Kategorien, Schwierigkeit leicht/mittel/schwer (Rahmen Bronze/Silber/Gold), Fortschritt und Datum, Popup beim Erreichen (gestapelt). Admin-Runs zählen nicht. Hauptmenü "Statistiken" (Allgemein, Charaktere, Waffen/Items, Gegner, Run-Historie, Achievements) und Lexikon-Reiter "Achievements". Beim ersten Start wird einmalig gutgeschrieben, was sich aus dem Spielstand ableiten lässt.
 
-Status-Effekte: Brand (Schaden pro Tick, breitet sich mit Brandausbreitung aus), Fluch (stapelbar, Schaden über Zeit und mehr erlittener Schaden), Verlangsamen/Einfrieren/Festhalten (eingefrorene Gegner laufen, schießen und treffen nicht; Elites/Bosse halten Status nur halb so lange; nach dem Festhalten kurze Schutzzeit), Verbündete (Schattengeister: unverwundbar, von Gegnern ignoriert, zählen nicht zum Gegnerlimit).
+Status-Effekte: Brand (Schaden pro Tick, erster Tick sofort beim direkten Anzünden, angesteckte Gegner erst nach dem Tick-Abstand; breitet sich mit Brandausbreitung aus; Waffen-Brand kann mit Stats skalieren), Fluch (stapelbar, Schaden über Zeit und mehr erlittener Schaden), Verlangsamen/Einfrieren/Festhalten (eingefrorene Gegner laufen, schießen und treffen nicht; Elites/Bosse halten Status nur halb so lange; nach dem Festhalten kurze Schutzzeit), Verbündete (Schattengeister: unverwundbar, von Gegnern ignoriert, zählen nicht zum Gegnerlimit).
 
 ## 11. Gegner
 Format: Name | Verhalten | HP (+pro Welle) | Tempo | Schaden (+pro Welle) | Funken | ab Welle. Schaden seit Phase 16 x0,75 (vorher z. B. Schattenling 1 (+0,6)); Treffer werden gerundet, mindestens 1.

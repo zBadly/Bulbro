@@ -146,9 +146,9 @@ static func weapon_special_lines(weapon: WeaponData, tier: int) -> PackedStringA
 	if tier_stats.projectile_count > 1:
 		lines.append(t("WEAPON_PROJECTILES") % tier_stats.projectile_count)
 	if tier_stats.burn_ticks > 0 and tier_stats.burn_chance < 1.0:
-		lines.append(t("WEAPON_BURN_CHANCE") % [roundi(tier_stats.burn_chance * 100.0), number(tier_stats.burn_damage), tier_stats.burn_ticks])
+		lines.append(t("WEAPON_BURN_CHANCE") % [roundi(tier_stats.burn_chance * 100.0), EffectAction.damage_text(tier_stats.burn_damage, tier_stats.burn_scalings), tier_stats.burn_ticks])
 	elif tier_stats.burn_ticks > 0:
-		lines.append(t("WEAPON_BURN") % [number(tier_stats.burn_damage), tier_stats.burn_ticks])
+		lines.append(t("WEAPON_BURN") % [EffectAction.damage_text(tier_stats.burn_damage, tier_stats.burn_scalings), tier_stats.burn_ticks])
 	if tier_stats.split_count > 0:
 		lines.append(t("WEAPON_SPLIT") % [tier_stats.split_count, roundi(tier_stats.split_damage_pct)])
 	if tier_stats.root_chance > 0.0:

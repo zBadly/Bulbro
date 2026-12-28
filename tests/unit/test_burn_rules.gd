@@ -34,10 +34,14 @@ func _enemy(hp: float, at: Vector2) -> Enemy:
 	return enemy
 
 
-func test_default_is_todays_mechanic() -> void:
-	assert_false(BurnRules.config.burn_first_tick_immediate)
+func test_default_mechanic() -> void:
+	assert_true(BurnRules.config.burn_first_tick_immediate, "Phase 16: erster Tick sofort")
 	assert_eq(BurnRules.split(), 1)
 	assert_false(BurnRules.config.burn_jump_on_death)
+
+
+func test_delayed_first_tick_without_immediate() -> void:
+	BurnRules.use_variant({"burn_first_tick_immediate": false})
 	var enemy: Enemy = _enemy(100.0, Vector2(400, 0))
 	enemy.apply_burn(4.0, 3, _player)
 	enemy.call("_update_burn", 0.01)
@@ -68,7 +72,7 @@ func test_spread_does_not_tick_immediately() -> void:
 
 
 func test_tick_split_keeps_total_damage_and_duration() -> void:
-	BurnRules.use_variant({"burn_tick_split": 2})
+	BurnRules.use_variant({"burn_tick_split": 2, "burn_first_tick_immediate": false})
 	var enemy: Enemy = _enemy(100.0, Vector2(400, 0))
 	enemy.apply_burn(3.0, 3, _player)
 	var half: float = BurnRules.sub_interval()
@@ -97,6 +101,7 @@ func test_burn_jumps_to_nearest_on_death() -> void:
 
 
 func test_no_jump_by_default() -> void:
+	assert_false(BurnRules.config.burn_jump_on_death)
 	var dying: Enemy = _enemy(1.0, Vector2(400, 0))
 	var near: Enemy = _enemy(100.0, Vector2(420, 0))
 	dying.apply_burn(5.0, 3, _player)
@@ -105,6 +110,7 @@ func test_no_jump_by_default() -> void:
 
 
 func test_survival_model_reproduces_measurement_today() -> void:
+	BurnRules.use_variant({"burn_first_tick_immediate": false})
 	var result: Dictionary = CharacterSim.burn_survival(0.12, 0.0, 1.0, 3.0, BurnRules.CONFIG.burn_interval)
 	assert_almost_eq(float(result["ticks"]), 0.12, 0.002, "heutige Mechanik = Messung")
 	assert_almost_eq(float(result["deaths"]), 1.0, 0.001)
@@ -112,12 +118,13 @@ func test_survival_model_reproduces_measurement_today() -> void:
 
 func test_survival_model_orders_variants() -> void:
 	var interval: float = BurnRules.CONFIG.burn_interval
+	BurnRules.use_variant({"burn_first_tick_immediate": false})
 	var today: float = CharacterSim.burn_survival(0.12, 0.0, 1.0, 3.0, interval)["ticks"]
 	BurnRules.use_variant({"burn_first_tick_immediate": true})
 	var immediate: Dictionary = CharacterSim.burn_survival(0.12, 0.0, 1.0, 3.0, interval)
-	BurnRules.use_variant({"burn_tick_split": 2})
+	BurnRules.use_variant({"burn_tick_split": 2, "burn_first_tick_immediate": false})
 	var split: float = CharacterSim.burn_survival(0.12, 0.0, 1.0, 3.0, interval)["ticks"]
-	BurnRules.use_variant({"burn_jump_on_death": true})
+	BurnRules.use_variant({"burn_jump_on_death": true, "burn_first_tick_immediate": false})
 	var jump: Dictionary = CharacterSim.burn_survival(0.12, 0.0, 1.0, 3.0, interval)
 	assert_gt(float(immediate["ticks"]), split, "sofort > Teil-Ticks")
 	assert_gt(split, today)
@@ -129,6 +136,7 @@ func test_survival_model_orders_variants() -> void:
 ## Zwei Messungen (heute und Tick sofort): Modell trifft beide, ein Teil stirbt am anzündenden Treffer.
 func test_two_measurements_are_reproduced() -> void:
 	var interval: float = BurnRules.CONFIG.burn_interval
+	BurnRules.use_variant({"burn_first_tick_immediate": false})
 	var today: Dictionary = CharacterSim.burn_survival(0.15, 0.22, 1.8, 3.0, interval)
 	assert_almost_eq(float(today["ticks"]), 0.15, 0.003)
 	assert_almost_eq(float(today["deaths"]), 1.0, 0.001)
@@ -144,3 +152,12 @@ func test_long_lifetime_realizes_all_ticks() -> void:
 	assert_almost_eq(float(outcome["ticks"]), 1.0, 0.01)
 	var instant: Dictionary = CharacterSim.burn_outcome(0.001, 3, 1.0, true, 1, 0.0)
 	assert_almost_eq(float(instant["ticks"]), 1.0 / 3.0, 0.01, "sofort-Tick kommt immer an")
+
+
+func test_weapon_burn_scales_with_stats() -> void:
+	var tier: WeaponTierStats = (load("res://data/weapons/feuerzeugwerfer.tres") as WeaponData).get_tier(1)
+	assert_almost_eq(tier.burn_tick(_player.stats), tier.burn_damage + CombatMath.scaling_bonus(tier.burn_scalings, _player.stats), 0.001)
+	_player.stats.add_modifier(StatModifier.create(Stats.ELEMENTAL_DMG, 10.0))
+	assert_gt(tier.burn_tick(_player.stats), tier.burn_damage, "Feuerzeugwerfer-Brand wächst mit Strom")
+	var lines: String = " ".join(TextFormat.weapon_special_lines(load("res://data/weapons/feuerzeugwerfer.tres"), 1))
+	assert_string_contains(lines, "30 %", "Tooltip nennt die Brand-Skalierung")
