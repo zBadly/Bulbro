@@ -558,3 +558,28 @@ Charaktere (Zufalls-Startwaffe, 100 Runs; vorher = Stand vor T1/T2): Standardbir
 
 **STOPP:** Tabelle dem Spieler gezeigt, Umsetzung erst nach OK.
 
+### Startwaffen-Runde Teil 2 und globaler Hebel (28.12.2026, wartet auf OK)
+
+Kleinere Schritte für Nahkampf (keine Kombination über 90 / 60 / 35 %, lieber leicht unter dem Ziel), Drohnenleuchte, danach Schnitt aller Charaktere und globaler Hebel. Werte nach Tier-Faustregel.
+
+| Nr. | Bereich | alt | neu | Wirkung (S0 / S3 / S5) |
+|---|---|---|---|---|
+| W2 | Kabelpeitsche Schaden / Abklingzeit | 10/15/22/32, 1,10 s | 16/24/35/51, 0,94/0,86/0,80/0,73 s | Standardbirne 56/8/1 -> 79/42/14, Vampirbirne 35/1/0 -> 89/51/16 |
+| W3 | Lampenhammer Schaden / Abklingzeit | 30/45/66/96, 1,70 s | 36/54/79/115, 1,36/1,25/1,16/1,06 s | Boxer 27/1/0 -> 78/14/1, Halogenstrahler 43/2/0 -> 85/23/1, Blitzlicht 57/7/0 -> 89/34/6 |
+| W5 | Schraubenzieher Schaden / Abklingzeit | 12/18/26/38, 1,70 s | 14/21/31/45, 1,45/1,33/1,23/1,13 s | Taschenlampe 76/47/9 -> 79/50/17, Drohnenleuchte 66/29/5 -> 72/36/7 |
+| D1 | Drohnenleuchte Startwaffen | Schraubenzieher, Funkenpistole | Batterie-Schleuder statt Funkenpistole | 95/76/47 -> 84/53/21; Schraubenzieher keine Falle mehr |
+| G1 | Gegnerschaden je Spannung | 0/8/16/24/32/40 % | 8/16/24/32/35/38 % | Schnitt 85/50/21 -> 81/46/25 (gerechnet S0, S3, S5; S1, S2, S4 dazwischen) |
+
+Geprüft und verworfen:
+- Lampenhammer x1,3 / Abklingzeit x0,75: S0 93 % bei Halogenstrahler und Blitzlicht. Höhere Nahkampf-Skalierung (2,5 / 3,0) wirkt kaum, weil der Hammer früh stark und spät schwach ist.
+- Drohnenleuchte mit Funkenpistole und Malus (Fern-Modifikationen -50/-100 %, Schaden -10 %, Fernkampf -3, Angriffstempo -10 %): bestenfalls 92/63/30, über der Grenze. Ihre Stärke sind die Drohnen. Laserpointer, Prisma und Taschenlampenstrahl als Tausch sind ebenfalls zu stark (92–96 % S0).
+- Globaler Hebel: gleichmäßig +8 auf allen Stufen (81/46/19) senkt S5 unter das Ziel. Grundwert +8 mit +6 je Stufe (81/50/25), +10/+5 (80/51/26) und +12/+4 (79/52/28) lassen S3 zu leicht. Darum G1: bis S3 +8 je Stufe, danach +3.
+
+Charaktere mit allem (W2, W3, W5, D1, G1), S0 / S3 / S5: Standardbirne 80/47/18, Boxer 79/36/24, Neonröhre 78/43/22, LED-Schütze 84/43/22, Lavalampe 87/56/40, Taschenlampe 83/52/25, Discokugel 83/51/43, Lichterkette 86/55/22, Halogenstrahler 78/34/19, Nachtlicht 83/48/22, Blitzlicht 80/48/24, Kerze 78/40/19, Irrlicht 75/32/14, Zündkerze 77/38/24, Kronleuchter 87/56/41, Schwarzlicht 88/58/41, Gewächshauslampe 75/33/8, Smartbulb 87/55/34, Drohnenleuchte 74/48/13, Stroboskop 83/44/22, Vampirbirne 82/43/18, Spiegelkugel 82/50/28.
+
+Restliche Fallen (gerechnet ohne G1): Lampenhammer bei Boxer, Halogenstrahler und Blitzlicht (bewusst unter dem Ziel, Nahkampf-Faktor offen), Lavalampe–Kristallstab, Lichterkette–Funkenpistole. Über 90/60/35 lagen ohne G1 nur Kombinationen, die diese Runde nicht ändert (Boxer–Funkenfaust 91/71/43, Smartbulb–Funkenpistole/Laserpointer, Lavalampe–Blitzwerfer/Voodoo-Nadel, Kronleuchter, Schwarzlicht, Discokugel); mit G1 sinken sie. Danach auffällig: S5 stark bei Discokugel, Kronleuchter, Schwarzlicht, Lavalampe (40–43 %), schwach bei Gewächshauslampe (8 %), Drohnenleuchte (13 %), Irrlicht (14 %).
+
+Nahkampf-Faktor bestätigen (Vorschlag für die 2 Runs des Spielers, beide Spannung 3): Glühfaden-Boxer mit Funkenfaust (reiner Nahkampf, Modell nach G1 etwa 79/36/24 für den Charakter) und Standardbirne mit Kabelpeitsche (nach W2: 79/42/14). Notieren: erreichte Welle, Todesursache, ob Sonderwelle 11/12.
+
+**STOPP:** Tabelle dem Spieler gezeigt, Umsetzung erst nach OK.
+
