@@ -9,6 +9,8 @@
 [ext_resource type="Script" path="res://scripts/data/behaviors/phased_data.gd" id="7_d7o63"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="8_y2dbr"]
 [ext_resource type="Texture2D" path="res://art/enemies/russmutter.svg" id="9_tge21"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/russmutter_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/russmutter_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_l1qur"]
 script = ExtResource("4_rh8qt")
@@ -61,6 +63,9 @@ lore_text = "LORE_ENEMY_RUSSMUTTER"
 id = &"russmutter"
 name_key = "ENEMY_RUSSMUTTER"
 texture = ExtResource("9_tge21")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 75.0
 collision_radius = 60.0
 base_hp = 1.0
 hp_per_wave = 600.0

@@ -30,6 +30,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 28.12.2026 | 3 | Neuer Ansatz: Figuren-Generator, 8 Prototyp-Figuren, Szenen Welle 8 und Boss; hellere Randdunkelheit und größere Gegnerprojektile übernommen |
 | 28.12.2026 | 4c | Freigabe; Gruppe 1 (8 Prototyp-Figuren) im Spiel aktiv, Blinzeln/Wackeln, Spieler über den Gegnern, Hitboxen unverändert |
 | 28.12.2026 | 4c | Gruppe 2 (7 normale Gegner + Trainings-Dummy) im Spiel aktiv |
+| 28.12.2026 | 4c | Gruppe 3 (Elites Rußmutter, Schattenweber und Boss Die Finsternis) im Spiel aktiv; alle Gegner neu |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -728,4 +729,14 @@ Freigabe des Spielers (28.12.2026): restliche Figuren in Gruppen (übrige Gegner
 | Trainings-Dummy | Strohsack am Pfahl mit Querholz, Strohbüscheln, Kreuz- und Knopfauge, Flicken | Zielscheibe (bleibt 56 x 72 px wie in der Szene festgelegt) |
 
 Silhouetten-Test aller bisher neu gezeichneten Gegner: `docs/art_study/gruppe2_silhouetten.png` (Rußschütze danach mit spitzeren, hochgezogenen Flügeln und längerem Rohr, damit er sich von der Motte abhebt). Vorher/Nachher `gruppe2_vorher_nachher.png`, Spielszene Welle 12 `gruppe2_szene_vorher.png` / `gruppe2_szene_nachher.png`. Alle mit Blinzeln und Wackeln (Flügel, Schwanz, Beine, Zipfel, Schallwellen), Hitboxen unverändert.
+
+### Gruppe 3: Elites und Boss (28.12.2026)
+
+| Figur | Silhouette und Details | Rollenfarbe |
+|---|---|---|
+| Rußmutter (Elite) | massiger Ofenleib mit drei rauchenden Schornsteinen, Schürze mit Ofenklappe, Krallenhände, drei kleine Rußkinder auf den Schultern | glühendes Zahnmaul, Glutrisse |
+| Schattenweber (Elite) | Spinne mit acht langen Gliederbeinen, Netzmuster auf dem Hinterleib, Augentraube, Giftzähne, Faden mit Kokon | Lavendel-Augen, grüner Gifttropfen |
+| Die Finsternis (Boss) | riesige Schattenkugel mit Dornenkrone, vier gekrallten Armen, Sternenfunkeln im Körper, viele Nebenaugen | rote Augen und Rachen, eigenes dunkleres Randlicht |
+
+Silhouetten-Test aller 17 Gegner: `docs/art_study/gruppe3_silhouetten.png` (alle Typen unterscheidbar; Dimmer mit Tentakeln unten, Finsternis mit Armen und Krone oben). Vorher/Nachher `gruppe3_vorher_nachher.png`, Spielszene Welle 15 `gruppe3_szene_vorher.png` / `gruppe3_szene_nachher.png`. Wackeln: Rauch und Rußkinder, Beine und Faden, Arme und Krone; alle blinzeln. Hitboxen unverändert (75 / 70 / 115). `tools/figure_scene.gd` kann den Ring-Radius setzen (`radius=`).
 

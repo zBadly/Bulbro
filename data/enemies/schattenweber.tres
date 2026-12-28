@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://scripts/data/behaviors/phased_data.gd" id="5_cuj1i"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="6_2ugut"]
 [ext_resource type="Texture2D" path="res://art/enemies/schattenweber.svg" id="7_hflks"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/schattenweber_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/schattenweber_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_xmgxe"]
 script = ExtResource("4_4red8")
@@ -55,6 +57,9 @@ lore_text = "LORE_ENEMY_SCHATTENWEBER"
 id = &"schattenweber"
 name_key = "ENEMY_SCHATTENWEBER"
 texture = ExtResource("7_hflks")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 70.0
 collision_radius = 52.0
 base_hp = 1.0
 hp_per_wave = 600.0

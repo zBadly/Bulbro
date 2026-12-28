@@ -791,8 +791,184 @@ def training_dummy():
     return fig
 
 
+WEB_GLOW = "#D9A8FF"
+VOID = "#2A1D40"
+VOID_SHADE = "#170F26"
+VOID_LIGHT = "#44306A"
+BLOOD = "#FF5C6A"
+
+
+def _star(cx, cy, r, color):
+    return ('<path d="M%s,%s L%s,%s L%s,%s L%s,%s L%s,%s L%s,%s L%s,%s L%s,%s Z" fill="%s"/>'
+            % (f2(cx), f2(cy - r), f2(cx + r * 0.25), f2(cy - r * 0.25), f2(cx + r), f2(cy), f2(cx + r * 0.25), f2(cy + r * 0.25),
+               f2(cx), f2(cy + r), f2(cx - r * 0.25), f2(cy + r * 0.25), f2(cx - r), f2(cy), f2(cx - r * 0.25), f2(cy - r * 0.25), color))
+
+
+def russmutter():
+    """Elite: Ofen-Matrone mit drei Schornsteinen als Krone, Schürze, Ofengitter-Maul, drei Augen und Rußkindern."""
+    fig = Figure("russmutter", 160, 160, seed=163, top=16, rim=RIM, rim_offset=(2.2, 4.4), no_rim=NO_RIM + ("#5E5048",))
+    rng = fig.rng
+    fig.ground_shadow(80, 155, 56, 7)
+    smoke = fig.part("smoke")
+    for cx, cy, r in ((36, -2, 7), (80, -8, 8), (126, -2, 7), (46, -10, 5), (90, -14, 5.5)):
+        smoke.shape(blob(cx, cy, r, r * 0.85, rng, 10, 0.1), "#4A4152", "#3B3443", shift=(1, 1.2), edge=1.2, rim=False,
+                    light=[(ellipse_points(cx - r * 0.3, cy - r * 0.35, r * 0.4, r * 0.25, 8), "#6A6274")])
+    feet = fig.part("feet")
+    for x in (58, 102):
+        feet.shape(blob(x, 152, 13, 6, rng, 10, 0.05), V_DARK, V_DEEP, shift=(1.4, 1.4))
+    chimneys = fig.part("chimneys")
+    for base_x, top_x, top_y in ((50, 38, 8), (80, 80, 2), (110, 124, 8)):
+        dx = top_x - base_x
+        chimneys.shape([(base_x - 8, 42), (top_x - 7, top_y), (top_x + 7, top_y), (base_x + 8, 42)], METAL_SHADE, "#43474D",
+                       kind="polygon", shift=(2, 0), light=[(ellipse_points((base_x + top_x) / 2 - 3, (42 + top_y) / 2, 1.8, 12, 8, -dx * 0.8), METAL)],
+                       details=['<path d="M%s,%s L%s,%s" stroke="%s" stroke-width="1.2"/>' % (base_x - 8 + dx * 0.4, 42 - (42 - top_y) * 0.4, base_x + 8 + dx * 0.4, 42 - (42 - top_y) * 0.4, INK)])
+        chimneys.shape(blob(top_x, top_y, 10, 3.6, rng, 12, 0.03), METAL, METAL_SHADE, shift=(1, 1.2),
+                       light=[(ellipse_points(top_x - 4, top_y - 1, 3.4, 1, 8), METAL_LIGHT)])
+        chimneys.glow(top_x, top_y, 9, 5, ORANGE, 0.85)
+        chimneys.raw('<ellipse cx="%s" cy="%s" rx="7" ry="2" fill="#1A1016"/><ellipse cx="%s" cy="%s" rx="4" ry="1.2" fill="%s"/>' % (top_x, top_y, top_x + 0.6, top_y + 0.2, ORANGE))
+    arms = fig.part("arms")
+    for flip in (False, True):
+        def m(pts):
+            return mirror(pts, 80) if flip else pts
+        arms.limb(m([(26, 88), (10, 110), (10, 134)]), [14, 10, 8], "#5A4680", "#382A58",
+                  light=[(m(ellipse_points(16, 100, 2.4, 7, 8, 35)), "#7460A0")])
+        for dx, dy in ((-7, 8), (-1, 11), (5, 9)):
+            arms.limb(m([(10, 134), (10 + dx * 0.6, 134 + dy * 0.6), (10 + dx, 134 + dy)]), [3.8, 2.8, 0.7], BONE, BONE_SHADE, steps=3)
+    body = fig.part("body")
+    outline = [(80, 30), (104, 34), (124, 48), (138, 72), (144, 100), (140, 126), (126, 143), (104, 152), (80, 154),
+               (56, 152), (34, 143), (20, 126), (16, 100), (22, 72), (36, 48), (56, 34)]
+    body.shape(outline, "#5A4680", "#382A58", shift=(5, 5.5), light=[(blob(56, 62, 22, 15, rng, 10, 0.05), "#7460A0")],
+               gloss=[ellipse_points(48, 54, 7, 3, 8, -30)],
+               details=['<ellipse cx="128" cy="84" rx="6" ry="9" fill="%s" opacity="0.6"/>' % SOOT])
+    body.glow(124, 112, 12, 14, ORANGE, 0.5)
+    body.stroke([(126, 100), (121, 108), (127, 114), (122, 122)], [2.4, 2.2, 1.8, 0.5], ORANGE)
+    body.stroke([(30, 104), (35, 110), (31, 116)], [2, 1.6, 0.4], ORANGE)
+    apron = fig.part("apron")
+    apron.shape([(48, 108), (112, 108), (120, 146), (80, 152), (40, 146)], "#5E5048", "#3E342E", kind="polygon", shift=(2, 2),
+                light=[([(50, 109), (110, 109), (110, 112), (50, 112)], "#7A6A5E")],
+                details=['<ellipse cx="62" cy="132" rx="7" ry="4" fill="%s" opacity="0.8"/>' % SOOT,
+                         '<path d="M90,124 h14 v12 h-14 Z" fill="#4E423A" stroke="%s" stroke-width="0.9"/>' % INK,
+                         '<path d="M92,124 l2,-2 M98,124 l1,-2" stroke="%s" stroke-width="0.8"/>' % INK,
+                         '<path d="M70,140 l4,3 M74,140 l-4,3" stroke="%s" stroke-width="0.8"/>' % INK])
+    apron.stroke([(48, 108), (40, 96), (36, 82)], [2.6, 2.4, 2.2], "#3E342E")
+    apron.stroke([(112, 108), (120, 96), (124, 82)], [2.6, 2.4, 2.2], "#3E342E")
+    mouth = fig.part("mouth")
+    mouth.glow(80, 92, 30, 16, ORANGE, 0.8)
+    mouth.mouth([(56, 86), (80, 89), (104, 86), (102, 100), (80, 104), (58, 100)], inner="#4A1206", teeth_top=6, teeth_bottom=5,
+                fangs=True, tooth_size=1.1, edge=1.6)
+    mouth.raw('<ellipse cx="80" cy="96" rx="15" ry="4.6" fill="%s"/><ellipse cx="80" cy="96.6" rx="8" ry="2.2" fill="%s"/>' % (ORANGE, ORANGE_HOT))
+    eyes = fig.part("eyes")
+    eyes.eye(60, 68, 10, 8.6, ORANGE, look=(0.3, 0.4), sclera=EYE_YELLOW, lid=(-0.7, 0.05), lid_color="#5A4680", brow=3.4, bags="#382A58", edge=1.6)
+    eyes.eye(100, 68, 10, 8.6, ORANGE, look=(-0.3, 0.4), sclera=EYE_YELLOW, lid=(0.05, -0.7), lid_color="#5A4680", brow=3.4, bags="#382A58", edge=1.6)
+    eyes.eye(80, 52, 6, 6, ORANGE, look=(0, 0.4), sclera=EYE_YELLOW, edge=1.4)
+    kids = fig.part("kids")
+    for cx, cy, r in ((30, 60, 8), (134, 58, 8.5), (118, 40, 6.5)):
+        kids.shape(blob(cx, cy, r, r * 0.95, rng, 16, 0.1), "#4A3D62", "#2E2540", shift=(1.2, 1.4),
+                   light=[(ellipse_points(cx - r * 0.35, cy - r * 0.4, r * 0.35, r * 0.22, 6, -20), "#685A84")])
+        kids.eye(cx - r * 0.32, cy - r * 0.05, r * 0.3, r * 0.34, ORANGE, sclera=EYE_YELLOW, edge=0.8, iris_scale=0.6)
+        kids.eye(cx + r * 0.32, cy - r * 0.05, r * 0.3, r * 0.34, ORANGE, sclera=EYE_YELLOW, edge=0.8, iris_scale=0.6)
+    return fig
+
+
+def schattenweber():
+    """Elite: Spinne mit acht Stachelbeinen, glühendem Netzmuster, acht Augen, Giftklauen und eingesponnener Motte."""
+    fig = Figure("schattenweber", 150, 144, seed=173, rim=RIM, rim_offset=(1.8, 3.6), no_rim=NO_RIM + ("#E4DCEE",))
+    rng = fig.rng
+    fig.ground_shadow(75, 138, 56, 6)
+    legs = fig.part("legs")
+    left = [[(62, 70), (40, 42), (22, 44), (8, 68)], [(60, 76), (34, 58), (14, 74), (6, 100)],
+            [(62, 84), (36, 84), (22, 104), (18, 128)], [(66, 90), (50, 104), (42, 122), (40, 138)]]
+    for leg in left:
+        for pts in (leg, mirror(leg, 75)):
+            legs.limb(pts, [8, 6.5, 4.5, 1.4], V_DARK, V_DEEP, steps=6, light=[(ellipse_points(pts[1][0], pts[1][1] - 1.5, 4, 1.4, 6), V_SHADE)])
+            for t in (0.35, 0.65):
+                p = (pts[1][0] + (pts[2][0] - pts[1][0]) * t, pts[1][1] + (pts[2][1] - pts[1][1]) * t)
+                legs.stroke([p, (p[0] + (3 if pts[2][0] > 75 else -3) * 0.5, p[1] - 4)], [1.4, 0.2], V_DEEP, steps=2)
+    thread = fig.part("thread")
+    thread.raw('<path d="M130,46 Q131,70 132,88" fill="none" stroke="#E4DCEE" stroke-width="1" opacity="0.85"/>')
+    thread.shape([(132, 88), (137, 92), (138, 102), (134, 110), (129, 104), (128, 93)], "#E4DCEE", "#B6A9C8", shift=(1.4, 1.4),
+                 details=['<path d="M128,95 L138,93 M128,100 L138,98 M129,105 L137,103" stroke="#9C8EB2" stroke-width="0.8"/>',
+                          '<path d="M127,95 L122,93 M138,96 L143,94" stroke="%s" stroke-width="1"/>' % V_PALE])
+    thread.eye(133, 96, 1.6, 1.6, LAVENDER, sclera=EYE_WHITE, edge=0.6, iris_scale=0.6)
+    abdomen = fig.part("abdomen")
+    web = []
+    for i in range(10):
+        a = 2 * math.pi * i / 10
+        web.append('<path d="M75,46 L%s,%s" stroke="%s" stroke-width="1.1" opacity="0.8"/>' % (f2(75 + 34 * math.cos(a)), f2(46 + 30 * math.sin(a)), WEB_GLOW))
+    for r in (9, 17, 25):
+        pts = [(75 + r * math.cos(2 * math.pi * i / 10) * 1.1, 46 + r * math.sin(2 * math.pi * i / 10)) for i in range(10)]
+        web.append('<path d="%s" fill="none" stroke="%s" stroke-width="1" opacity="0.75"/>' % (smooth_poly(pts), WEB_GLOW))
+    abdomen.glow(75, 46, 34, 30, "#9B59B6", 0.45)
+    abdomen.shape(blob(75, 46, 31, 27, rng, 18, 0.03), "#4A3570", V_DARK, shift=(4, 4.4),
+                  light=[(ellipse_points(64, 36, 10, 6, 8, -25), "#634894")], gloss=[ellipse_points(60, 32, 4.4, 2, 8, -30)],
+                  details=["".join(web)])
+    body = fig.part("body")
+    body.limb([(70, 98), (66, 106), (67, 112)], [6, 4.4, 1], BONE, BONE_SHADE, steps=4)
+    body.limb([(80, 98), (84, 106), (83, 112)], [6, 4.4, 1], BONE, BONE_SHADE, steps=4)
+    body.stroke([(67, 112), (67.2, 116)], [1.4, 1.8], "#9BE36A", opacity=0.9)
+    body.shape(blob(75, 84, 22, 17, rng, 14, 0.04), V_BASE, V_SHADE, shift=(2.6, 2.8),
+               light=[(ellipse_points(67, 77, 7, 3.4, 8, -20), V_MID)])
+    eyes = fig.part("eyes")
+    for cx, cy, r in ((66, 82, 5.4), (84, 82, 5.4)):
+        eyes.eye(cx, cy, r, r * 1.05, "#E056A0", look=(0, 0.4), sclera=EYE_YELLOW, glow="#D98BFF", edge=1.3, iris_scale=0.7)
+    for cx, cy, r in ((58, 74, 3.2), (92, 74, 3.2), (68, 72, 2.6), (82, 72, 2.6), (60, 89, 2.2), (90, 89, 2.2)):
+        eyes.eye(cx, cy, r, r, "#E056A0", sclera=EYE_YELLOW, edge=0.9, iris_scale=0.7)
+    return fig
+
+
+def finsternis():
+    """Boss: wabernde Schattenwolke mit Dornenkrone, Sternen im Inneren, vielen roten Augen, Sichelmaul und Schattenarmen."""
+    fig = Figure("finsternis", 260, 240, seed=181, top=24, rim="#B9A2EE", rim_offset=(3.0, 6.0), no_rim=NO_RIM)
+    rng = fig.rng
+    fig.ground_shadow(130, 232, 100, 9)
+    aura = fig.part("aura")
+    aura.glow(130, 124, 128, 118, "#7A2E8C", 0.55)
+    arms = fig.part("arms")
+    left = [[(70, 92), (36, 64), (18, 34), (26, 12)], [(52, 128), (22, 134), (6, 120)], [(76, 178), (44, 204), (16, 214)]]
+    for arm in left:
+        for pts in (arm, mirror(arm, 130)):
+            arms.limb(pts, [24, 16, 9, 3], VOID, VOID_SHADE, steps=8, light=[(ellipse_points(pts[1][0], pts[1][1] - 4, 7, 2.4, 8), VOID_LIGHT)])
+            tip = pts[-1]
+            prev = pts[-2]
+            dx, dy = tip[0] - prev[0], tip[1] - prev[1]
+            length = math.hypot(dx, dy) or 1.0
+            ux, uy = dx / length, dy / length
+            for angle in (-0.6, 0.0, 0.6):
+                ca, sa = math.cos(angle), math.sin(angle)
+                vx, vy = ux * ca - uy * sa, ux * sa + uy * ca
+                arms.limb([tip, (tip[0] + vx * 5, tip[1] + vy * 5), (tip[0] + vx * 10, tip[1] + vy * 10)], [3.4, 2.4, 0.5], BONE, BONE_SHADE, steps=3)
+    crown = fig.part("crown")
+    for i in range(7):
+        a = math.radians(220 + i * 100 / 6.0)
+        bx, by = 130 + 84 * math.cos(a), 124 + 78 * math.sin(a)
+        length = 46 if i % 2 == 0 else 32
+        tx, ty = 130 + (84 + length) * math.cos(a), 124 + (78 + length) * math.sin(a)
+        crown.limb([(bx, by), ((bx + tx) / 2 + 3, (by + ty) / 2), (tx, ty)], [18, 9, 0.8], VOID_LIGHT, VOID_SHADE, steps=4,
+                   light=[(ellipse_points((bx + tx) / 2, (by + ty) / 2, 2, 6, 6, math.degrees(a) + 90), "#6A4E96")])
+    body = fig.part("body")
+    bumps = tuple((a, 0.1, 13) for a in (195, 235, 275, 305, 340, 15, 50, 90, 130, 160))
+    stars = "".join(_star(x, y, r, "#E8DEFF") for x, y, r in
+                    ((70, 100, 3), (196, 104, 2.6), (90, 190, 2.4), (176, 186, 3), (150, 62, 2.2), (54, 156, 2), (206, 150, 2.4), (110, 60, 1.8)))
+    body.shape(blob(130, 126, 92, 84, rng, 28, 0.04, bumps=bumps), VOID, VOID_SHADE, shift=(6, 7),
+               light=[(blob(104, 96, 48, 34, rng, 12, 0.06), VOID_LIGHT)], gloss=[ellipse_points(86, 76, 12, 4, 8, -30)],
+               details=[stars, '<ellipse cx="130" cy="134" rx="60" ry="44" fill="#5A1E4A" opacity="0.35"/>'])
+    eyes = fig.part("eyes")
+    eyes.eye(106, 112, 16, 12, BLOOD, look=(0.3, 0.4), sclera="#FFE6C8", lid=(-0.9, -0.05), lid_color=VOID, brow=5, glow=BLOOD, slit=True, edge=2, iris_scale=0.7)
+    eyes.eye(154, 112, 16, 12, BLOOD, look=(-0.3, 0.4), sclera="#FFE6C8", lid=(-0.05, -0.9), lid_color=VOID, brow=5, glow=BLOOD, slit=True, edge=2, iris_scale=0.7)
+    for cx, cy, r, lid in ((82, 84, 6.4, None), (178, 88, 7.2, (-0.3, 0.2)), (130, 72, 8.4, None), (68, 138, 5.2, (0.1, 0.1)),
+                           (192, 138, 5.6, None), (104, 64, 4.4, None), (158, 64, 4.8, (0.0, -0.3))):
+        eyes.eye(cx, cy, r, r * 0.9, BLOOD, look=(0, 0.4), sclera="#FFE6C8", lid=lid, lid_color=VOID, brow=1.8 if lid else None,
+                 glow=BLOOD, slit=True, edge=1.4, iris_scale=0.68)
+    mouth = fig.part("mouth")
+    mouth.glow(130, 156, 46, 18, "#C0306A", 0.6)
+    mouth.mouth([(86, 144), (108, 154), (130, 157), (152, 154), (174, 143), (168, 162), (150, 174), (130, 178), (110, 174), (92, 162)],
+                inner="#24060F", teeth_top=10, teeth_bottom=8, fangs=True, tongue="#B83A6A", tooth_size=1.0, edge=2)
+    return fig
+
+
 FIGURES = [standardbirne, schattenling, rammkaefer, russspucker, flackerer, motte, kolbengolem, dimmer,
-           brutsack, funkendieb, helmmotte, hetzer, russschuetze, schattenklotz, verstaerker, training_dummy]
+           brutsack, funkendieb, helmmotte, hetzer, russschuetze, schattenklotz, verstaerker, training_dummy,
+           russmutter, schattenweber, finsternis]
 
 
 # Ablageort im Projekt je Figur (art/<ordner>/<name>.svg, Animationsbilder in art/<ordner>/anim/).
@@ -801,6 +977,7 @@ FOLDER = {"standardbirne": "characters"}
 BLINK_COLOR = {
     "schattenling": V_BASE, "rammkaefer": V_DARK, "russspucker": "#5A4680", "flackerer": "#6A4F9C",
     "kolbengolem": V_SHADE, "dimmer": V_BASE, "hetzer": V_BASE, "verstaerker": V_BASE,
+    "russmutter": "#5A4680", "schattenweber": V_BASE, "finsternis": VOID,
 }
 # Zweites Bild für leichte Bewegung: Teil -> SVG-Transform (wechselt im Takt mit dem Grundbild).
 WOBBLE = {
@@ -819,6 +996,9 @@ WOBBLE = {
     "russschuetze": {"wings": "translate(29 0) scale(0.78 1) translate(-29 0)"},
     "schattenklotz": {"legs": "translate(0 -1)"},
     "verstaerker": {"waves": "translate(2 -2)", "antenna": "rotate(-3 20 46)"},
+    "russmutter": {"smoke": "translate(2 -3)", "kids": "translate(0 -1.6)"},
+    "schattenweber": {"legs": "translate(0 -1.4)", "thread": "rotate(4 130 46)"},
+    "finsternis": {"arms": "translate(130 124) scale(1.04 0.97) translate(-130 -124)", "crown": "translate(0 -1.5)"},
 }
 
 

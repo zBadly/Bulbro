@@ -2,7 +2,7 @@ extends Node
 ## Spielszene für den Grafik-Abgleich (Phase 16, Stufe 3): springt in eine Welle, spawnt die gewünschten Gegner
 ## im Ring um den Spieler und speichert Screenshots in echter Größe. Waffen feuern nicht, der Spieler ist unverwundbar.
 ## godot --path . res://tools/figure_scene.tscn -- --mute --save=user://shot_figures.json out=<ordner> tag=<name>
-##   wave=8 enemies=schattenling:6,motte:8 character=standardbirne extra_wait=5
+##   wave=8 enemies=schattenling:6,motte:8 character=standardbirne extra_wait=5 radius=430
 ## Ein Lauf zählt als Admin-Run (keine Freischaltungen/Statistiken).
 
 const MAIN_SCENE: String = "res://scenes/world/main.tscn"
@@ -13,7 +13,7 @@ const SHOT_TIMES: Array[float] = [0.5, 1.3]
 
 
 func _ready() -> void:
-	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5"}
+	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5", "radius": str(RING_RADIUS)}
 	for arg: String in OS.get_cmdline_user_args():
 		if "=" in arg and not arg.begins_with("--"):
 			args[arg.get_slice("=", 0)] = arg.get_slice("=", 1)
@@ -43,7 +43,7 @@ func _ready() -> void:
 			spawns.append(entry.get_slice(":", 0))
 	for index in spawns.size():
 		var angle: float = TAU * index / spawns.size()
-		manager.call("spawn_enemy", load("res://data/enemies/%s.tres" % spawns[index]), center + Vector2.from_angle(angle) * (RING_RADIUS + RING_STEP * (index % 3)))
+		manager.call("spawn_enemy", load("res://data/enemies/%s.tres" % spawns[index]), center + Vector2.from_angle(angle + 0.5) * (float(args["radius"]) + RING_STEP * (index % 3)))
 	var elapsed: float = 0.0
 	var shot: int = 0
 	while shot < SHOT_TIMES.size():

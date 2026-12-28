@@ -13,6 +13,7 @@ const OLD_HIT_HEIGHTS: Dictionary[String, float] = {
 	"schattenling": 28.0, "rammkaefer": 28.0, "russspucker": 30.0, "flackerer": 32.0, "motte": 24.0,
 	"kolbengolem": 75.0, "dimmer": 115.0, "brutsack": 32.0, "funkendieb": 30.0, "helmmotte": 28.0, "hetzer": 28.0,
 	"russschuetze": 24.0, "schattenklotz": 34.0, "verstaerker": 32.0,
+	"russmutter": 75.0, "schattenweber": 70.0, "finsternis": 115.0,
 }
 
 

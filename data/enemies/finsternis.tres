@@ -8,6 +8,8 @@
 [ext_resource type="Script" path="res://scripts/data/behaviors/phased_data.gd" id="6_lajav"]
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="7_3hk8i"]
 [ext_resource type="Texture2D" path="res://art/enemies/finsternis.svg" id="8_1d02k"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/finsternis_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/finsternis_wobble.svg" id="fig_wobble"]
 
 [sub_resource type="Resource" id="Resource_wksfm"]
 script = ExtResource("4_8bv5j")
@@ -88,6 +90,9 @@ lore_text = "LORE_ENEMY_FINSTERNIS"
 id = &"finsternis"
 name_key = "ENEMY_FINSTERNIS"
 texture = ExtResource("8_1d02k")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 115.0
 collision_radius = 100.0
 base_hp = 29000.0
 hp_per_wave = 0.0
