@@ -36,6 +36,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 28.12.2026 | 4c | Gruppe 5b (alle 58 Item-Icons) im Spiel aktiv |
 | 28.12.2026 | 4c | Gruppe 5c (5 Begleiter, 7 Türme/Bauten und Mine) im Spiel aktiv, mit Blinzeln/Wackeln |
 | 28.12.2026 | 4c | Gruppe 5d (16 Stat-Icons, 11 Erfolgs-Abzeichen, Uhr, Schloss) im Spiel aktiv; Stufe 4c abgeschlossen |
+| 28.12.2026 | – | Sitzungsende. Als Nächstes: restliche Grafiken (Pickups, Effekte/Projektile, Leuchtkristall; Boden bleibt), dann Stufe 2 mit festem Wunsch „Grablicht“ (siehe unten), offene Balancing-Runde nach den 2 Nahkampf-Runs |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -808,3 +809,11 @@ Bilder: `docs/art_study/gruppe5c_vorher_nachher.png` (je Zelle alt oben, neu unt
 Bilder: `docs/art_study/gruppe5d_vorher_nachher.png` (je Zelle alt oben, neu unten), `gruppe5d_levelup_vorher.png` / `_nachher.png`, `gruppe5d_erfolge_vorher.png` / `_nachher.png`.
 
 Damit ist Stufe 4c abgeschlossen: Gegner, Elites, Boss, Charaktere, Porträts, Waffen, Items, Begleiter, Bauten und UI-Grafiken sind neu. Noch im alten Stil: Pickups (`art/pickups`), Effekte und Projektile (`art/fx`), Leuchtkristall und Boden (`art/world/crystal.svg`, `floor_tile.svg`); sie waren nicht Teil der freigegebenen Gruppen.
+
+## Nächste Schritte (Stand 28.12.2026)
+
+1. **Restliche Grafiken im neuen Stil:** Pickups (Batterie, Kisten, Funke), Effekte und Projektile, Leuchtkristall. Der Boden bleibt vorerst unverändert.
+2. **Stufe 2:** neue Charaktere und Gegner (Recherche, Vorschläge als Tabelle, STOPP für die Auswahl des Spielers), direkt im neuen Grafikstil.
+   - **Fester Wunsch „Grablicht“ (Grabkerze), echter Nekromant, getrennt vom Irrlicht:** getötete Gegner werden automatisch wiederbelebt und kämpfen auf seiner Seite; 35 % ihres Kontaktschadens (Startwert, skaliert mit Strom); unsterblich, solange der Nekromant lebt; bleiben über Wellen erhalten; Optik je Gegnertyp Skelett, Ghul oder Geist (klar anders als die Schattengeister des Irrlichts); höchstens 6 Diener (Startwert), neue ersetzen die schwächsten; keine Elites/Bosse; im späteren Koop zerfallen die Diener, wenn der Nekromant niedergeschlagen wird.
+3. **Balancing-Runde nach den 2 Nahkampf-Runs des Spielers** (Boxer + Funkenfaust S3, Standardbirne + Kabelpeitsche S3): Nahkampf-Faktor bestätigen, dann Blitzwerfer, Voodoo-Nadel und die übrigen Kombinationen über 90 / 60 / 35 %, Lampenhammer-Fallen, Lichterkette–Funkenpistole, Vampirbirne auf S5.
+4. **Später Phase 17:** lokaler Koop bis 4 Spieler und Versus mit Splitscreen und Sabotage-Shop, erst nach Abschluss von Phase 16.
