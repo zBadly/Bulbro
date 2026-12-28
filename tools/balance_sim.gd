@@ -19,7 +19,7 @@ extends Node
 ##                                                    Standardbirne: Δ Siegquote, Δ Ø Welle, Turmanteil, Ausreißer (ändert nichts)
 ##   ... -- --start-weapons [--runs 150]          -> Siegquote je Charakter und Startwaffe auf Spannung 0 und 3, Fallen
 ##                                                    (mehr als 15 Punkte unter der besten Startwaffe); ändert nichts
-##   ... -- 0 --try kerze max_hp:4 armor:2       -> Buff-Varianten (stat:delta[:f|p|g]) auf Spannung 0 und 3 testen
+##   ... -- 0 --try kerze max_hp:4 armor:2       -> Buff-Varianten (stat:delta[:f|p|g]) auf Spannung 0, 3 und 5 testen
 ##   ... -- --burn-variants [--runs 100] [--current] -> Brand-Mechanik (BurnRules-Varianten) gegen alle Brand-Quellen:
 ##                                                    Siegquote S0/S3/S5, Brand- und Explosionsanteil (ändert nichts)
 ##   ... -- 0 --trace <charakter-id>               -> ein Run Welle für Welle (Schaden, Treffer, Heilung, HP)
@@ -135,7 +135,7 @@ const AVERAGE_PERCENTILE: float = 0.5
 const STRONG_PERCENTILE: float = 0.9
 const WEAK_PERCENTILE: float = 0.1
 ## Spannungsstufen, auf denen --try Varianten vergleicht.
-const TRY_LEVELS: Array[int] = [0, 3]
+const TRY_LEVELS: Array[int] = [0, 3, 5]
 const KIND_CODES: Dictionary[String, StatModifier.Kind] = {"f": StatModifier.Kind.FLAT, "p": StatModifier.Kind.PERCENT, "g": StatModifier.Kind.GAIN_PERCENT}
 const DEFAULT_RUNS: int = 200
 ## Charaktere ab dieser Reihenfolge-Nummer gehören zur Ausbaustufe 14c (für die Schnitte alt/neu).

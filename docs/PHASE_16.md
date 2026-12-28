@@ -510,3 +510,27 @@ Nur Optik, keine Wertänderung. `WeaponData.flame_tongue` schaltet für die Waff
 
 - Frames mit Ziel in Reichweite ohne sichtbare Flamme (Welle 3): 1 Waffe 52 % -> 0 %, 3 Waffen 9 % -> 0 %, 3 Waffen mit „Effekte reduzieren“ 0 %.
 - Performance: 6 Feuerzeugwerfer plus Spiegelbild (12 Zungen), 100 Gegner, je 3 Läufe abwechselnd: mit Zunge etwa 119 FPS, ohne etwa 131 FPS (Streuung ±30 %, alle Läufe über 100 FPS).
+
+### Vorschläge Taschenlampe und Vampirbirne (28.12.2026, wartet auf OK)
+
+Ausgangslage (Modell „Mensch“, 100–150 Runs, S0 / S3 / S5): Taschenlampe 46 / 9 / 0 % (schwächster Charakter; Schraubenzieher 35 / 10 / 1, Lötkolben 45 / 4 / 1), Vampirbirne 57 / 20 / 6 % (Glasscherbe 53 / 6 / 1, Kabelpeitsche 33 / 1 / 0, Funkenfaust 89 / 50 / 10). `--try` rechnet jetzt auch Spannung 5.
+
+Taschenlampe: Kleine Stat-Boni bringen wenig (+20 Technik +6 / +3, Technik-Modifikationen +50 % statt +25 % +2 / +1). Engpass sind die Sonderwelle 11 (DPS-Verhältnis fällt auf 1,1) und der Lötkolben, der ihre Technik nicht nutzt.
+
+| Nr. | Bereich | Wert | alt | neu | Wirkung |
+|---|---|---|---|---|---|
+| T1 | Lötkolben (alle Tiers) | Skalierung | 100 % Strom | 100 % Strom + 100 % Technik | Taschenlampe 46 / 9 / 0 -> 65 / 25 / 9 %; Lavalampe mit Lötkolben unverändert (Technik-Modifikationen -100 %); übrige Charaktere S3: Drohnenleuchte +5, sonst ±2 |
+| T2 | Taschenlampe | Technik / Rüstung | +20 / 0 | +30 / +3 | mit T1: 82 / 47 / 21 % (Schraubenzieher 76 / 47 / 9, Lötkolben 78 / 57 / 23) |
+| – | Flammenturm | – | 1,8 | keine Änderung | Taschenlampe +2,8 je 100 Funken (Schnitt aller Türme +1,5); fast ganz aus dem Brand, Direktschaden auf das gemessene Niveau (1,0) ändert nichts; Turm-Brand wird im Modell eher unterschätzt |
+
+Vampirbirne: Sie stirbt meist in Welle 3, weil ihre Nahkampf-Starts in den Wellen 1–3 nur 11–17 DPS haben (DPS-Verhältnis 1,2–1,5). Ohne HP-Verlust: Glasscherbe S3 nur 18 %, der Verlust ist also nicht die Ursache. Jeder Charakter-Hebel (Lebensraub, Rüstung, Max HP, Angriffstempo) hebt vor allem die Funkenfaust (Lebensraub 20 %: 99 / 85 / 57 %); Glasscherbe und Kabelpeitsche bleiben Fallen, wie bei der Standardbirne.
+
+| Nr. | Bereich | Wert | alt | neu | Wirkung |
+|---|---|---|---|---|---|
+| V1 | Vampirbirne | Angriffstempo / Rüstung | 0 / 0 | +15 % / +2 | 62 / 21 / 5 -> 81 / 43 / 22 % (Glasscherbe 87 / 37 / 10, Kabelpeitsche 73 / 13 / 4, Funkenfaust 97 / 79 / 54) |
+| V2 | Glasscherbe, Kabelpeitsche | – | – | in der Startwaffen-Runde | Schaden x1,5 allein: Standardbirne Glasscherbe 13 -> 43 %, Kabelpeitsche 8 -> 25 % (S3); Vampirbirne nur 6 -> 21 % bzw. 1 -> 9 % |
+
+Verworfen: Lebensraub 16 % + Rüstung +3 (Funkenfaust 99 / 84 / 58 %), nur Rüstung +3/+4 (Kabelpeitsche 7–9 % auf S3), HP-Verlust alle 6/8 s (+5 / +7 Punkte S3).
+
+**STOPP:** Vorschläge dem Spieler gezeigt, Umsetzung erst nach OK.
+
