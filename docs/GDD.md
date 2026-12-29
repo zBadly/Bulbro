@@ -236,10 +236,20 @@ Format: Name | Verhalten | HP (+pro Welle) | Tempo | Schaden (+pro Welle) | Funk
 - Brutsack | langsam, setzt beim Tod 3 Rußschützen frei | 10 (+1) | 120 | 0,75 (+0,6375) | 1 | 14
 - Rußschütze | kreist um Spieler, schießt nahe Projektile | 5 (+5) | 350 | 0,75 (+0,75) | 1 | 14
 - Verstärker | flieht, bufft andere Gegner (+150 % HP, +25 % Schaden, +50 % Tempo, rote Kontur) | 20 (+3) | 150 | 0,75 (+0,45) | 2 | 16
+Neu in Phase 16, Stufe 2:
+- Funkenfresser | läuft zu liegenden Funken, frisst sie (+2 HP und größer je Funke, höchstens 30), flieht vor dem Spieler; Tod gibt das 1,5-Fache zurück | 6 (+4) | 260 | 0,75 (+0,45) | 1 + gefressen x1,5 | 5
+- Lichtfresser | hält 250 px Abstand; Aura 220 px: Waffenreichweite des Spielers -30 % | 10 (+5) | 170 | 0,75 (+0,5) | 2 | 6
+- Klecks | teilt sich beim Tod in 2 mittlere (45 % HP, 240), diese in je 2 kleine (20 % HP, 320) | 14 (+6) | 180 | 0,75 (+0,45) | 1 je kleiner Klecks | 7
+- Teerschnecke | verfolgt langsam, Teerspur 4 s: Spieler darin -35 % Tempo | 16 (+7) | 110 | 0,75 (+0,5) | 2 | 9
+- Schirmling | Schirm vorne (120°) blockt Treffer mit Richtung („Geblockt“), dreht sich mit 90°/s; Flächen, Brand, Flüche und Verbündete gehen durch | 18 (+10) | 210 | 1,0 (+0,6) | 3 | 10
+- Schattenspringer | alle 3,5 s Markierung (0,7 s) neben dem Spieler, dann Teleport und Hieb mit 1,5-fachem Schaden | 9 (+7) | 220 | 0,75 (+0,75) | 2 | 12
+- Rußzwillinge | paarweise, Schattenband (höchstens 260 px) trifft bei Berührung; stirbt einer, rast der andere (+60 % Tempo, +30 % Schaden) | je 20 (+9) | 260 | 0,75 (+0,6) | je 2 | 15
 Elites (Spannung 2+), HP-Basis 1 (+600 pro Welle), Schaden 2,25 (+0,75), auf Welle 11/12 nur 75 % HP, droppen legendären Karton; je 2 Mutationsphasen (Wechsel bei 60 % HP oder nach 25 s):
 - Kolbengolem: „Anlauf“: Sturmangriff alle 2 s mit Seitenprojektilen -> „Überdruck“: alle 1,3 s, kürzer, zusätzliche Projektile.
 - Rußmutter: „Klingentanz“: 4-fache Schnittwelle alle 1,4 s -> „Brut“: flieht, Doppelschnitte, spawnt Schattenlinge.
 - Schattenweber: „Gespinst“: Projektilkreise um sich -> „Spirale“: Spiralmuster auf den Spieler.
+- Nachtschlund: „Sog“: zieht den Spieler und liegende Funken an, frisst Funken (heilt 1 % je Funke), Projektilringe -> „Neumond“: Arena dunkel bis auf 280 px um den Spieler, Zonen und Fächer aus dem Dunkel.
+- Zerrspiegel: „Spiegelwand“: 4 kreisende Scherben, jedes zweite berührende Projektil fliegt zum Spieler zurück, Schussfächer -> „Scherbenbild“: 2 Trugbilder (1 HP, ohne Beute), die beim Tod zu Splitterringen zerspringen; neu nach 6 s, wenn keines mehr lebt.
 Bosse (Welle 20, zufällig einer; bei Spannung 5 beide mit 75 % HP), ca. 29.000 HP, Kontaktschaden 22,5, Projektile 17,25:
 - Der Dimmer: „Jagd“: verfolgt, dasht, kreisende Projektile -> ab 50 % HP „Sturm“: kein Dash, Projektilsalven in alle Richtungen.
 - Die Finsternis: „Schatten“: markiert Zonen um den Spieler, die nach 1 s Projektile erzeugen -> ab 75 % „Ausbreitung“: größere Zonen -> ab 40 % „Raserei“: +150 % Tempo, Projektilkreise.

@@ -338,7 +338,8 @@ static func _item_unlock_text(challenge: ChallengeData) -> String:
 static func enemy_entries() -> Array[LexiconEntry]:
 	var result: Array[LexiconEntry] = []
 	for res: Resource in DataRegistry.get_all("enemies"):
-		result.append(enemy_entry(res as EnemyData))
+		if not (res as EnemyData).hide_in_lexicon:
+			result.append(enemy_entry(res as EnemyData))
 	result.sort_custom(func(a: LexiconEntry, b: LexiconEntry) -> bool:
 		if a.enemy_kind != b.enemy_kind:
 			return a.enemy_kind < b.enemy_kind

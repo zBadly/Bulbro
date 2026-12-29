@@ -880,10 +880,32 @@ Nur Mechaniken aus den genannten Spielen, Namen, Optik und Texte eigen (Licht un
 **STOPP:** Vorschläge dem Spieler gezeigt; Auswahl abwarten.
 
 
+### Auswahl des Spielers (29.12.2026)
+
+- Charaktere alle 9 in zwei Etappen. Etappe 1: Grablicht, Signalfeuer (statt „Leuchtturm“, das ist ein Einzigartiges Item), Brennglas, Hochvoltbirne, Ampel. Etappe 2: Sparbirne (statt „Sparlampe“, ein Item), Knicklicht, Flipperbirne, Anglerlicht. Alle neuen Namen gegen Charaktere, Items, Waffen und Gegner geprüft: keine Dopplung.
+- Waffen alle 3, je mit der Etappe ihres Charakters.
+- Gegner G1, G2, G4–G8; G3 Spiegelschabe gestrichen (genug Konter gegen Fernkampf).
+- Elites E1 Nachtschlund und E2 Zerrspiegel; die Scherben werfen nur jedes zweite Projektil zurück.
+- Nach Etappe 1 Balancing-Runde mit Tabelle, STOPP für das OK, dann Etappe 2.
+
+### Umsetzung: Gegner und Elites (29.12.2026)
+
+Alle 7 Gegner und 2 Elites mit Werten wie in der Tabelle (Ausnahmen: Neumond-Lichtkreis 280 px, Zerrspiegel mit 2 Trugbildern statt 3 Bildern, damit das echte Bild durch Größe und HP-Leiste erkennbar bleibt), Grafik im Baukasten (`tools/figures_enemies.py`, Blinzeln/Wackeln), Texte, Lexikon (Klecks-Teile und Trugbild ausgeblendet über `hide_in_lexicon`) und Wellen (Funkenfresser ab 5, Lichtfresser 6, Klecks 7, Teerschnecke 9, Schirmling 10, Schattenspringer 12, Rußzwillinge 15).
+
+Technik:
+- Gegnerverhalten als neue `BehaviorData`/`EnemyBehavior`-Paare (`light_eater`, `spark_eater`, `shield`, `blink`, `tar_trail`, `twin`). Neue Haken in `EnemyBehavior`: `blocks_hit`, `bonus_sparks`, `on_removed`.
+- Schwächungen des Spielers über `PlayerDebuffs` (Reichweite, Tempo; stärkster Faktor zählt, kurze Nachwirkung).
+- Elite-Phasen haben passive Effekte (`PhasePassiveData`: Sog, Dunkelheit, Spiegelscherben, Trugbilder), die beim Phasenwechsel und beim Entfernen sauber beendet werden.
+- `DamageInfo.is_area` für Explosionen (Schirm blockt sie nicht), `EnemyData.death_attack`, `no_drops`, `hide_hp_bar`, `hide_in_lexicon`; Signal `extra_sparks_dropped`.
+- Tests: `tests/unit/test_new_enemies.gd`; bestehende Zähl-Tests angepasst (29 Gegner-Resources, 5 Elites).
+- Bilder: [Silhouetten](art_study/stufe2_silhouetten.png), [Figuren](art_study/stufe2_gegner.png), [Spielszene](art_study/stufe2_szene.png), [Nachtschlund](art_study/stufe2_nachtschlund.png), [Zerrspiegel](art_study/stufe2_zerrspiegel.png).
+
+Offen in Etappe 1: Charaktere Grablicht, Signalfeuer, Brennglas, Hochvoltbirne, Ampel mit Totenglocke und Brennlinse, Freischaltungen, Achievements, Simulator-Modelle (auch für die neuen Gegner), danach Balancing-Tabelle.
+
 ## Nächste Schritte (Stand 29.12.2026)
 
 1. ~~Restliche Grafiken im neuen Stil~~ (erledigt 29.12., siehe oben).
-2. **Stufe 2:** Vorschläge liegen vor (Abschnitt „Stufe 2: Vorschläge“), Auswahl des Spielers offen; danach Umsetzung (4b) direkt im neuen Grafikstil.
+2. **Stufe 2, Etappe 1:** Gegner und Elites fertig (29.12.); als Nächstes die 5 Charaktere mit Totenglocke und Brennlinse, dann Balancing-Tabelle und STOPP; danach Etappe 2.
    - **Fester Wunsch „Grablicht“ (Grabkerze), echter Nekromant, getrennt vom Irrlicht:** getötete Gegner werden automatisch wiederbelebt und kämpfen auf seiner Seite; 35 % ihres Kontaktschadens (Startwert, skaliert mit Strom); unsterblich, solange der Nekromant lebt; bleiben über Wellen erhalten; Optik je Gegnertyp Skelett, Ghul oder Geist (klar anders als die Schattengeister des Irrlichts); höchstens 6 Diener (Startwert), neue ersetzen die schwächsten; keine Elites/Bosse; im späteren Koop zerfallen die Diener, wenn der Nekromant niedergeschlagen wird.
 3. **Balancing-Runde nach den 2 Nahkampf-Runs des Spielers** (Boxer + Funkenfaust S3, Standardbirne + Kabelpeitsche S3): Nahkampf-Faktor bestätigen, dann Blitzwerfer, Voodoo-Nadel und die übrigen Kombinationen über 90 / 60 / 35 %, Lampenhammer-Fallen, Lichterkette–Funkenpistole, Vampirbirne auf S5.
 4. **Später Phase 17:** lokaler Koop bis 4 Spieler und Versus mit Splitscreen und Sabotage-Shop, erst nach Abschluss von Phase 16.

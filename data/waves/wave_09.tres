@@ -8,6 +8,10 @@
 [ext_resource type="Resource" path="res://data/enemies/flackerer.tres" id="6_rq2sq"]
 [ext_resource type="Resource" path="res://data/enemies/schattenklotz.tres" id="7_m0wpw"]
 [ext_resource type="Script" path="res://scripts/data/wave_data.gd" id="8_pf68i"]
+[ext_resource type="Resource" path="res://data/enemies/funkenfresser.tres" id="s2_funkenfresser"]
+[ext_resource type="Resource" path="res://data/enemies/lichtfresser.tres" id="s2_lichtfresser"]
+[ext_resource type="Resource" path="res://data/enemies/klecks.tres" id="s2_klecks"]
+[ext_resource type="Resource" path="res://data/enemies/teerschnecke.tres" id="s2_teerschnecke"]
 
 [sub_resource type="Resource" id="Resource_o15ih"]
 script = ExtResource("1_4s2lh")
@@ -51,8 +55,32 @@ enemy = ExtResource("7_m0wpw")
 interval = 11.5
 start_time = 7.0
 
+[sub_resource type="Resource" id="Resource_s2_funkenfresser"]
+script = ExtResource("1_4s2lh")
+enemy = ExtResource("s2_funkenfresser")
+interval = 16.0
+start_time = 12.0
+
+[sub_resource type="Resource" id="Resource_s2_lichtfresser"]
+script = ExtResource("1_4s2lh")
+enemy = ExtResource("s2_lichtfresser")
+interval = 14.0
+start_time = 8.0
+
+[sub_resource type="Resource" id="Resource_s2_klecks"]
+script = ExtResource("1_4s2lh")
+enemy = ExtResource("s2_klecks")
+interval = 11.0
+start_time = 6.0
+
+[sub_resource type="Resource" id="Resource_s2_teerschnecke"]
+script = ExtResource("1_4s2lh")
+enemy = ExtResource("s2_teerschnecke")
+interval = 16.0
+start_time = 10.0
+
 [resource]
 script = ExtResource("8_pf68i")
 wave_number = 9
 duration = 60.0
-groups = Array[ExtResource("1_4s2lh")]([SubResource("Resource_o15ih"), SubResource("Resource_5j27g"), SubResource("Resource_r8xdy"), SubResource("Resource_am1ap"), SubResource("Resource_onuh5"), SubResource("Resource_b0fni")])
+groups = Array[ExtResource("1_4s2lh")]([SubResource("Resource_o15ih"), SubResource("Resource_5j27g"), SubResource("Resource_r8xdy"), SubResource("Resource_am1ap"), SubResource("Resource_onuh5"), SubResource("Resource_b0fni"), SubResource("Resource_s2_funkenfresser"), SubResource("Resource_s2_lichtfresser"), SubResource("Resource_s2_klecks"), SubResource("Resource_s2_teerschnecke")])

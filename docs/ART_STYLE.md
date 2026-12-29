@@ -124,6 +124,13 @@ Alle Gegner bleiben im Violett/Indigo-Grundton, damit sie sich klar vom warmen S
 | Buffen | Rot `#E74C3C` (passend zur Buff-Kontur) | Verstärker |
 | Beute/Fliehen | Gold `#FFD43B` (trägt Funken) | Funkendieb |
 | Wird schneller | Magenta `#E056A0`, Streifen | Hetzer |
+| Licht schwächen | Eisblau `#9FE7FF`, eingesogene Lichtfäden, dunkle Aura am Boden | Lichtfresser |
+| Funken fressen | Gold `#FFD43B` im prallen Bauch | Funkenfresser |
+| Frontal blocken | Lampenschirm-Stoff `#E8D9B5` mit Fransen `#C9A45C` | Schirmling |
+| Teilen | leuchtender Zickzack-Riss `#FFF3B0` auf der Stirn, Tintenblau `#3A2F7A` | Klecks |
+| Teleport | helle Krallen `#EAF2FF`, Rauchschweif | Schattenspringer |
+| Bodenspur | glänzender Teer `#3A2E52` (heller als der Boden), Ziegel-Schornstein | Teerschnecke |
+| Paar/Band | Kette am Körper, Band in Lavendel | Rußzwillinge |
 
 Die Projektile der Fernkämpfer übernehmen deren Akzentfarbe, damit der Spieler sieht, woher die Gefahr kommt. Gegnerprojektile sind 38 px groß (Hitbox 9 px), damit sie im Gewimmel auffallen.
 

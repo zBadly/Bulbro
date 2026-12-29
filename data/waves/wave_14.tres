@@ -12,6 +12,12 @@
 [ext_resource type="Resource" path="res://data/enemies/brutsack.tres" id="10_1tona"]
 [ext_resource type="Resource" path="res://data/enemies/russschuetze.tres" id="11_pearx"]
 [ext_resource type="Script" path="res://scripts/data/wave_data.gd" id="12_ld1sf"]
+[ext_resource type="Resource" path="res://data/enemies/funkenfresser.tres" id="s2_funkenfresser"]
+[ext_resource type="Resource" path="res://data/enemies/lichtfresser.tres" id="s2_lichtfresser"]
+[ext_resource type="Resource" path="res://data/enemies/klecks.tres" id="s2_klecks"]
+[ext_resource type="Resource" path="res://data/enemies/teerschnecke.tres" id="s2_teerschnecke"]
+[ext_resource type="Resource" path="res://data/enemies/schirmling.tres" id="s2_schirmling"]
+[ext_resource type="Resource" path="res://data/enemies/schattenspringer.tres" id="s2_schattenspringer"]
 
 [sub_resource type="Resource" id="Resource_7k66v"]
 script = ExtResource("1_2e11m")
@@ -88,8 +94,44 @@ group_min = 2
 group_max = 3
 start_time = 6.0
 
+[sub_resource type="Resource" id="Resource_s2_funkenfresser"]
+script = ExtResource("1_2e11m")
+enemy = ExtResource("s2_funkenfresser")
+interval = 15.0
+start_time = 12.0
+
+[sub_resource type="Resource" id="Resource_s2_lichtfresser"]
+script = ExtResource("1_2e11m")
+enemy = ExtResource("s2_lichtfresser")
+interval = 12.0
+start_time = 8.0
+
+[sub_resource type="Resource" id="Resource_s2_klecks"]
+script = ExtResource("1_2e11m")
+enemy = ExtResource("s2_klecks")
+interval = 10.0
+start_time = 6.0
+
+[sub_resource type="Resource" id="Resource_s2_teerschnecke"]
+script = ExtResource("1_2e11m")
+enemy = ExtResource("s2_teerschnecke")
+interval = 14.0
+start_time = 10.0
+
+[sub_resource type="Resource" id="Resource_s2_schirmling"]
+script = ExtResource("1_2e11m")
+enemy = ExtResource("s2_schirmling")
+interval = 11.0
+start_time = 8.0
+
+[sub_resource type="Resource" id="Resource_s2_schattenspringer"]
+script = ExtResource("1_2e11m")
+enemy = ExtResource("s2_schattenspringer")
+interval = 11.0
+start_time = 9.0
+
 [resource]
 script = ExtResource("12_ld1sf")
 wave_number = 14
 duration = 60.0
-groups = Array[ExtResource("1_2e11m")]([SubResource("Resource_7k66v"), SubResource("Resource_oebjs"), SubResource("Resource_soue5"), SubResource("Resource_lpso1"), SubResource("Resource_of64n"), SubResource("Resource_82e4i"), SubResource("Resource_ci8vy"), SubResource("Resource_01tad"), SubResource("Resource_iv80t"), SubResource("Resource_r7spj")])
+groups = Array[ExtResource("1_2e11m")]([SubResource("Resource_7k66v"), SubResource("Resource_oebjs"), SubResource("Resource_soue5"), SubResource("Resource_lpso1"), SubResource("Resource_of64n"), SubResource("Resource_82e4i"), SubResource("Resource_ci8vy"), SubResource("Resource_01tad"), SubResource("Resource_iv80t"), SubResource("Resource_r7spj"), SubResource("Resource_s2_funkenfresser"), SubResource("Resource_s2_lichtfresser"), SubResource("Resource_s2_klecks"), SubResource("Resource_s2_teerschnecke"), SubResource("Resource_s2_schirmling"), SubResource("Resource_s2_schattenspringer")])

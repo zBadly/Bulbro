@@ -9,6 +9,11 @@
 [ext_resource type="Resource" path="res://data/enemies/schattenklotz.tres" id="7_ave71"]
 [ext_resource type="Resource" path="res://data/enemies/hetzer.tres" id="8_ps0iu"]
 [ext_resource type="Script" path="res://scripts/data/wave_data.gd" id="9_e4vg4"]
+[ext_resource type="Resource" path="res://data/enemies/funkenfresser.tres" id="s2_funkenfresser"]
+[ext_resource type="Resource" path="res://data/enemies/lichtfresser.tres" id="s2_lichtfresser"]
+[ext_resource type="Resource" path="res://data/enemies/klecks.tres" id="s2_klecks"]
+[ext_resource type="Resource" path="res://data/enemies/teerschnecke.tres" id="s2_teerschnecke"]
+[ext_resource type="Resource" path="res://data/enemies/schirmling.tres" id="s2_schirmling"]
 
 [sub_resource type="Resource" id="Resource_75lpx"]
 script = ExtResource("1_eq2ca")
@@ -59,8 +64,38 @@ interval = 10.0
 group_max = 2
 start_time = 9.0
 
+[sub_resource type="Resource" id="Resource_s2_funkenfresser"]
+script = ExtResource("1_eq2ca")
+enemy = ExtResource("s2_funkenfresser")
+interval = 16.0
+start_time = 12.0
+
+[sub_resource type="Resource" id="Resource_s2_lichtfresser"]
+script = ExtResource("1_eq2ca")
+enemy = ExtResource("s2_lichtfresser")
+interval = 14.0
+start_time = 8.0
+
+[sub_resource type="Resource" id="Resource_s2_klecks"]
+script = ExtResource("1_eq2ca")
+enemy = ExtResource("s2_klecks")
+interval = 11.0
+start_time = 6.0
+
+[sub_resource type="Resource" id="Resource_s2_teerschnecke"]
+script = ExtResource("1_eq2ca")
+enemy = ExtResource("s2_teerschnecke")
+interval = 16.0
+start_time = 10.0
+
+[sub_resource type="Resource" id="Resource_s2_schirmling"]
+script = ExtResource("1_eq2ca")
+enemy = ExtResource("s2_schirmling")
+interval = 13.0
+start_time = 8.0
+
 [resource]
 script = ExtResource("9_e4vg4")
 wave_number = 11
 duration = 60.0
-groups = Array[ExtResource("1_eq2ca")]([SubResource("Resource_75lpx"), SubResource("Resource_ro234"), SubResource("Resource_1q58a"), SubResource("Resource_37k0p"), SubResource("Resource_o23rk"), SubResource("Resource_l25eh"), SubResource("Resource_3boa3")])
+groups = Array[ExtResource("1_eq2ca")]([SubResource("Resource_75lpx"), SubResource("Resource_ro234"), SubResource("Resource_1q58a"), SubResource("Resource_37k0p"), SubResource("Resource_o23rk"), SubResource("Resource_l25eh"), SubResource("Resource_3boa3"), SubResource("Resource_s2_funkenfresser"), SubResource("Resource_s2_lichtfresser"), SubResource("Resource_s2_klecks"), SubResource("Resource_s2_teerschnecke"), SubResource("Resource_s2_schirmling")])

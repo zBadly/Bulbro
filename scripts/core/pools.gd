@@ -31,8 +31,9 @@ static func spawn_text(tree: SceneTree, text: String, color: Color, font_size: i
 
 
 ## Graues "Immun" statt einer Schadenszahl (Elite/Boss kurz nach dem Phasenwechsel).
-static func spawn_immune_text(tree: SceneTree, world_position: Vector2) -> void:
+## Mit `text_key` derselbe graue Stil für "Geblockt" (Schirmling).
+static func spawn_immune_text(tree: SceneTree, world_position: Vector2, text_key: String = "IMMUNE_TEXT") -> void:
 	var pool: ObjectPool = get_pool(tree, DAMAGE_NUMBERS)
 	if pool == null:
 		return
-	(pool.acquire() as DamageNumber).show_immune(world_position)
+	(pool.acquire() as DamageNumber).show_immune(world_position, text_key)

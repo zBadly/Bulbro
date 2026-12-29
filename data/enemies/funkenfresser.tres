@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/behaviors/spark_eater_data.gd" id="1_beh"]
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="2_data"]
+[ext_resource type="Texture2D" path="res://art/enemies/funkenfresser.svg" id="3_tex"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/funkenfresser_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/funkenfresser_wobble.svg" id="fig_wobble"]
+
+[sub_resource type="Resource" id="Resource_beh"]
+script = ExtResource("1_beh")
+seek_radius = 900.0
+eat_distance = 18.0
+flee_distance = 160.0
+hp_per_spark = 2.0
+scale_per_spark = 0.02
+max_sparks = 30
+drop_factor = 1.5
+idle_speed_factor = 0.35
+retarget_interval = 0.4
+
+[resource]
+script = ExtResource("2_data")
+counter_key = "COUNTER_ENEMY_FUNKENFRESSER"
+behavior_key = "BEHAVIOR_ENEMY_FUNKENFRESSER"
+lore_text = "LORE_ENEMY_FUNKENFRESSER"
+id = &"funkenfresser"
+name_key = "ENEMY_FUNKENFRESSER"
+texture = ExtResource("3_tex")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 25
+collision_radius = 20.0
+base_hp = 6.0
+hp_per_wave = 4.0
+base_damage = 0.75
+damage_per_wave = 0.45
+speed_min = 260.0
+speed_max = 260.0
+sparks = 1
+behavior = SubResource("Resource_beh")

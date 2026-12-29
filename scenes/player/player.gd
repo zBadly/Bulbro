@@ -25,6 +25,8 @@ const DEFAULT_WEAPON_SLOTS: int = 6
 const AIM_STICK_DEADZONE: float = 0.3
 ## Effekt-Blitz (Stroboskop): Lichtstärke kurz mal diesem Faktor.
 const EFFECT_LIGHT_BOOST: float = 2.5
+## Wie schnell das Licht beim Dimmen nachzieht (Anteil der vollen Energie pro Sekunde).
+const LIGHT_DIM_RATE: float = 3.0
 
 @export var config: PlayerConfig
 
@@ -68,6 +70,10 @@ var rules: Dictionary[Rule, bool] = {}
 ## Vorschau-Spieler (Tooltips der Startwaffen-Auswahl): nicht in der Spielergruppe, ändert keine Run-Werte.
 var preview: bool = false
 
+## Schwächungen durch Gegner (Lichtfresser: Reichweite, Teer: Tempo).
+var debuffs: PlayerDebuffs = PlayerDebuffs.new()
+## Zusätzliche Bewegung von außen in diesem Bild (Sog des Nachtschlunds), wird nach der Bewegung geleert.
+var _push_velocity: Vector2 = Vector2.ZERO
 var _set_modifiers: Array[StatModifier] = []
 var _still_active: bool = false
 var _aim_direction: Vector2 = Vector2.RIGHT
@@ -146,9 +152,15 @@ func _physics_process(delta: float) -> void:
 		return
 	if _animator.is_animated():
 		_sprite.texture = _animator.advance(delta)
+	debuffs.tick(delta)
+	_update_light_dim()
 	var direction: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
 	velocity = direction * get_move_speed()
+	var own_velocity: Vector2 = velocity
+	velocity += _push_velocity
+	_push_velocity = Vector2.ZERO
 	move_and_slide()
+	velocity = own_velocity
 	_clamp_to_arena()
 	Juice.walk_tilt(_visual, velocity)
 	if _swing != null:
@@ -162,7 +174,20 @@ func get_max_hp() -> float:
 
 
 func get_move_speed() -> float:
-	return CombatMath.move_speed(config.base_move_speed, stats.get_stat(Stats.SPEED))
+	return CombatMath.move_speed(config.base_move_speed, stats.get_stat(Stats.SPEED)) * debuffs.factor(PlayerDebuffs.SPEED)
+
+
+## Bewegung von außen für dieses Bild (z. B. Sog); mehrere Quellen addieren sich.
+func push(push_velocity: Vector2) -> void:
+	_push_velocity += push_velocity
+
+
+## Lichtfresser: Das Licht wird so stark gedimmt wie die Reichweite (sichtbarer Hinweis auf die Schwächung).
+func _update_light_dim() -> void:
+	var target: float = config.light_energy * debuffs.factor(PlayerDebuffs.RANGE)
+	if _light.energy >= target and not debuffs.is_active(PlayerDebuffs.RANGE):
+		return  # kein Dimmen aktiv; ein Effekt-Blitz (effect_flash) darf heller sein
+	_light.energy = move_toward(_light.energy, target, config.light_energy * get_physics_process_delta_time() * LIGHT_DIM_RATE)
 
 
 func get_pickup_radius() -> float:

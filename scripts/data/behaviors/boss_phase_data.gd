@@ -27,3 +27,5 @@ enum Movement { CHASE, FLEE, STAND, CHARGE }
 
 @export_group("Angriffe")
 @export var attacks: Array[AttackPatternData] = []
+## Dauerwirkungen dieser Phase (Sog, Dunkelheit, Spiegelscherben, Spiegelbilder).
+@export var passives: Array[PhasePassiveData] = []

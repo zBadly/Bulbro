@@ -86,6 +86,7 @@ static func explode(tree: SceneTree, player: Player, origin: Vector2, radius: fl
 	Fx.shake(tree, EXPLOSION_TRAUMA)
 	AudioManager.play(&"explosion")
 	var blast: DamageInfo = DamageInfo.create(amount, info.is_crit, info.knockback, info.source, info.origin)
+	blast.is_area = true
 	for target: Damageable in alive_targets(tree, true):
 		var hit_pos: Vector2 = target.get_hit_position()
 		if origin.distance_to(hit_pos) <= size:

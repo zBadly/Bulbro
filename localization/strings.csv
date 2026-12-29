@@ -1351,3 +1351,58 @@ HINT_GEWAECHSHAUSLAMPE_AST,"Keine Charakter-Synergie: günstiger Nahkampf, Primi
 TOOLTIP_PROGRESS,Fortschritt,Progress
 TOOLTIP_SOUL_JAR,Seelenglas: %d/%d Seelen,Soul jar: %d/%d souls
 TOOLTIP_KILL_CHARGE,%s: %d/%d Kills bis zur Ladung,%s: %d/%d kills until charged
+BLOCKED_TEXT,Geblockt,Blocked
+ENEMY_LICHTFRESSER,Lichtfresser,Light Eater
+LORE_ENEMY_LICHTFRESSER,Hat noch nie eine Stromrechnung bezahlt.,Has never paid an electricity bill.
+BEHAVIOR_ENEMY_LICHTFRESSER,"Bleibt in deiner Nähe und saugt dein Licht: Solange du in seinem dunklen Kreis stehst, sinkt die Reichweite deiner Waffen um 30 %.","Stays close and drinks your light: while you stand in its dark circle, your weapons lose 30% range."
+COUNTER_ENEMY_LICHTFRESSER,Zuerst ausschalten oder aus dem Kreis laufen; Nahkampf und zielsuchende Waffen stört er kaum.,Take it out first or walk out of the circle; melee and homing weapons barely care.
+ENEMY_FUNKENFRESSER,Funkenfresser,Spark Eater
+LORE_ENEMY_FUNKENFRESSER,Isst grundsätzlich nur Leuchtendes.,Only eats things that glow.
+BEHAVIOR_ENEMY_FUNKENFRESSER,"Läuft zu liegenden Funken und frisst sie; mit jedem Funken wird er größer und zäher. Kommst du nah, flieht er.","Runs to sparks on the ground and eats them, growing bigger and tougher. Flees when you get close."
+COUNTER_ENEMY_FUNKENFRESSER,Funken schnell einsammeln oder ihn erwischen: Er gibt das Anderthalbfache seiner Beute zurück.,Collect sparks quickly or catch him: he drops one and a half times what he ate.
+ENEMY_SCHIRMLING,Schirmling,Shademonger
+LORE_ENEMY_SCHIRMLING,"Hat den Lampenschirm geklaut, die Lampe vergessen.","Stole the lampshade, forgot the lamp."
+BEHAVIOR_ENEMY_SCHIRMLING,"Hält einen Lampenschirm vor sich, der alle Treffer von vorne abblockt. Der Schirm dreht sich nur langsam zu dir.",Holds a lampshade that blocks every hit from the front. The shade only turns toward you slowly.
+COUNTER_ENEMY_SCHIRMLING,"Umlaufen und von der Seite treffen; Explosionen, Brand, Fluch, Abprall und zielsuchende Geschosse kommen vorbei.","Circle around and hit from the side; explosions, burn, curses, bounces and homing shots get past."
+ENEMY_KLECKS,Klecks,Blot
+LORE_ENEMY_KLECKS,Ist schon mehrfach aus dem Füller gekleckert.,Has leaked out of the fountain pen more than once.
+BEHAVIOR_ENEMY_KLECKS,"Teilt sich beim Tod in zwei kleinere Kleckse, die sich noch einmal teilen. Jede Stufe ist schneller.","Splits into two smaller blots on death, which split once more. Each stage is faster."
+COUNTER_ENEMY_KLECKS,"Flächenschaden, Durchschlag und Abprall räumen die Tröpfchen auf einen Schlag ab.","Area damage, piercing and bounces clean up the droplets in one go."
+ENEMY_KLECKS_MITTEL,Klecks (halb),Blot (half)
+ENEMY_KLECKS_KLEIN,Kleckschen,Droplet
+LORE_ENEMY_KLECKS_MITTEL,"Halb so groß, doppelt so beleidigt.","Half the size, twice as offended."
+LORE_ENEMY_KLECKS_KLEIN,Der letzte Tropfen.,The last drop.
+BEHAVIOR_ENEMY_KLECKS_MITTEL,Teilstück des Kleckses.,A piece of the blot.
+BEHAVIOR_ENEMY_KLECKS_KLEIN,Teilstück des Kleckses.,A piece of the blot.
+COUNTER_ENEMY_KLECKS_MITTEL,Siehe Klecks.,See Blot.
+COUNTER_ENEMY_KLECKS_KLEIN,Siehe Klecks.,See Blot.
+ENEMY_SCHATTENSPRINGER,Schattenspringer,Shadow Skipper
+LORE_ENEMY_SCHATTENSPRINGER,Klopft nie an.,Never knocks.
+BEHAVIOR_ENEMY_SCHATTENSPRINGER,"Markiert alle paar Sekunden eine Stelle neben dir, verblasst und taucht dort mit einem Krallenhieb auf (anderthalbfacher Schaden).","Every few seconds it marks a spot next to you, fades and reappears there with a claw strike (one and a half times damage)."
+COUNTER_ENEMY_SCHATTENSPRINGER,"In Bewegung bleiben: Sobald die Markierung erscheint, aus dem Kreis laufen.",Keep moving: step out of the circle as soon as the mark appears.
+ENEMY_TEERSCHNECKE,Teerschnecke,Tar Snail
+LORE_ENEMY_TEERSCHNECKE,"Wohnt im Schornstein, zieht nie um.","Lives in a chimney, never moves house."
+BEHAVIOR_ENEMY_TEERSCHNECKE,Kriecht langsam auf dich zu und hinterlässt eine Teerspur. Im Teer bist du 35 % langsamer.,Crawls toward you and leaves a trail of tar. In the tar you are 35% slower.
+COUNTER_ENEMY_TEERSCHNECKE,Aus der Ferne erledigen und die Spur umgehen; sie verschwindet nach wenigen Sekunden.,Finish it from range and walk around the trail; it fades after a few seconds.
+ENEMY_RUSSZWILLING,Rußzwilling,Soot Twin
+LORE_ENEMY_RUSSZWILLING,Einer allein ist schon zu viel.,One alone is already too many.
+BEHAVIOR_ENEMY_RUSSZWILLING,"Kommt im Paar, verbunden durch ein Schattenband, das bei Berührung trifft. Stirbt einer, rast der andere (schneller, mehr Schaden).","Comes in pairs, joined by a shadow band that hurts on contact. If one dies, the other rages (faster, more damage)."
+COUNTER_ENEMY_RUSSZWILLING,"Einen gezielt erledigen, dann Abstand halten; nicht zwischen beiden hindurchlaufen.","Focus one down, then keep your distance; never run between them."
+ENEMY_NACHTSCHLUND,Nachtschlund,Night Maw
+LORE_ENEMY_NACHTSCHLUND,Hat schon ganze Straßenlaternen verschluckt.,Has swallowed entire street lamps.
+BEHAVIOR_ENEMY_NACHTSCHLUND,"Elite: zieht dich und liegende Funken zu sich und frisst die Funken, um sich zu heilen. Später verdunkelt er alles bis auf einen Kreis um dich und schießt aus dem Dunkel.",Pulls you and loose sparks toward it and eats the sparks to heal. Later it darkens everything except a circle around you and fires from the dark.
+COUNTER_ENEMY_NACHTSCHLUND,"Gegen den Sog anlaufen, Funken vorher einsammeln und im Neumond auf die Warnkreise achten.","Run against the pull, collect sparks beforehand and watch the warning circles during the new moon."
+PHASE_NAME_ENEMY_NACHTSCHLUND_1,Sog,Pull
+PHASE_ENEMY_NACHTSCHLUND_1,Zieht dich und liegende Funken an (gefressene Funken heilen ihn) und feuert Projektilringe.,Pulls you and loose sparks in (eaten sparks heal it) and fires projectile rings.
+PHASE_NAME_ENEMY_NACHTSCHLUND_2,Neumond,New Moon
+PHASE_ENEMY_NACHTSCHLUND_2,"Die Arena wird dunkel bis auf einen Kreis um dich. Er taucht halb ab, markiert Zonen und schießt Salven aus dem Dunkel.","The arena goes dark except for a circle around you. It half submerges, marks zones and fires volleys from the dark."
+ENEMY_ZERRSPIEGEL,Zerrspiegel,Warp Mirror
+ENEMY_ZERRSPIEGEL_BILD,Spiegelbild,Reflection
+LORE_ENEMY_ZERRSPIEGEL,Zeigt dich immer von deiner schlechtesten Seite.,Always shows your worst side.
+BEHAVIOR_ENEMY_ZERRSPIEGEL,"Elite: Spiegelscherben kreisen um ihn und werfen jedes zweite Projektil zurück. Später teilt er sich in drei Bilder; nur das echte wirft einen Schatten, die anderen zerplatzen beim ersten Treffer zu Splittern.","Mirror shards circle it and throw back every second projectile. Later it splits into three images; only the real one casts a shadow, the others shatter into splinters on the first hit."
+BEHAVIOR_ENEMY_ZERRSPIEGEL_BILD,Falsches Spiegelbild des Zerrspiegels.,A false image of the Warp Mirror.
+COUNTER_ENEMY_ZERRSPIEGEL,"In der ersten Phase helfen Nahkampf und Strahlen, in der zweiten auf den Schatten am Boden achten.","Melee and beams help in the first phase; in the second, look for the shadow on the ground."
+PHASE_NAME_ENEMY_ZERRSPIEGEL_1,Spiegelwand,Mirror Wall
+PHASE_ENEMY_ZERRSPIEGEL_1,Vier Scherben kreisen um ihn und werfen jedes zweite Projektil auf dich zurück; dazu feuert er Fächer.,Four shards circle it and throw every second projectile back at you; it also fires fans.
+PHASE_NAME_ENEMY_ZERRSPIEGEL_2,Scherbenbild,Shard Image
+PHASE_ENEMY_ZERRSPIEGEL_2,"Ruft zwei Spiegelbilder ohne Schatten herbei, die beim ersten Treffer zu Splitterringen zerplatzen; nach einer Pause kommen neue.",Summons two shadowless reflections that shatter into splinter rings on the first hit; new ones follow after a pause.

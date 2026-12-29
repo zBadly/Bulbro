@@ -23,7 +23,9 @@ func _assert_translated(key: String, context: String) -> void:
 func test_every_resource_has_an_entry() -> void:
 	for tab: int in TAB_CATEGORIES:
 		var entries: Array[LexiconEntry] = Lexicon.entries(tab)
-		var resources: Array[Resource] = DataRegistry.get_all(TAB_CATEGORIES[tab])
+		var resources: Array[Resource] = []
+		resources.assign(DataRegistry.get_all(TAB_CATEGORIES[tab]).filter(
+			func(res: Resource) -> bool: return not (res is EnemyData and (res as EnemyData).hide_in_lexicon)))
 		assert_gt(resources.size(), 0, TAB_CATEGORIES[tab])
 		assert_eq(entries.size(), resources.size(), "ein Eintrag pro Resource: " + TAB_CATEGORIES[tab])
 		for entry: LexiconEntry in entries:
@@ -64,7 +66,7 @@ func test_resources_have_lore_and_lexicon_texts() -> void:
 		_assert_translated(enemy.behavior_key, "Verhalten " + String(enemy.id))
 		_assert_translated(enemy.counter_key, "Konter " + String(enemy.id))
 		var phased: PhasedData = enemy.behavior as PhasedData
-		if phased != null:
+		if phased != null and not enemy.hide_in_lexicon:
 			for phase: BossPhaseData in phased.phases:
 				_assert_translated(phase.description_key, "Phase " + String(enemy.id))
 	for res: Resource in DataRegistry.get_all("items"):

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/behaviors/light_eater_data.gd" id="1_beh"]
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="2_data"]
+[ext_resource type="Texture2D" path="res://art/enemies/lichtfresser.svg" id="3_tex"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/lichtfresser_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/lichtfresser_wobble.svg" id="fig_wobble"]
+
+[sub_resource type="Resource" id="Resource_beh"]
+script = ExtResource("1_beh")
+preferred_distance = 140.0
+distance_tolerance = 30.0
+aura_radius = 220.0
+range_factor = 0.7
+linger = 0.15
+aura_color = Color(0.04, 0.02, 0.09, 0.22)
+
+[resource]
+script = ExtResource("2_data")
+counter_key = "COUNTER_ENEMY_LICHTFRESSER"
+behavior_key = "BEHAVIOR_ENEMY_LICHTFRESSER"
+lore_text = "LORE_ENEMY_LICHTFRESSER"
+id = &"lichtfresser"
+name_key = "ENEMY_LICHTFRESSER"
+texture = ExtResource("3_tex")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 33
+collision_radius = 22.0
+base_hp = 10.0
+hp_per_wave = 5.0
+base_damage = 0.75
+damage_per_wave = 0.5
+speed_min = 170.0
+speed_max = 170.0
+sparks = 2
+behavior = SubResource("Resource_beh")

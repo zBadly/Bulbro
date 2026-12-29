@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx/boss_orb.svg" id="e1"]
+[ext_resource type="Script" path="res://scripts/data/attacks/attack_pattern_data.gd" id="e2"]
+[ext_resource type="Script" path="res://scripts/data/passives/phase_passive_data.gd" id="e3"]
+[ext_resource type="Script" path="res://scripts/data/attacks/radial_burst_attack.gd" id="e4"]
+[ext_resource type="Texture2D" path="res://art/enemies/zerrspiegel_scherbe.svg" id="e5"]
+[ext_resource type="Script" path="res://scripts/data/passives/mirror_shards_passive.gd" id="e6"]
+[ext_resource type="Script" path="res://scripts/data/behaviors/boss_phase_data.gd" id="e7"]
+[ext_resource type="Resource" path="res://data/enemies/zerrspiegel_bild.tres" id="e8"]
+[ext_resource type="Script" path="res://scripts/data/passives/decoy_passive.gd" id="e9"]
+[ext_resource type="Script" path="res://scripts/data/behaviors/phased_data.gd" id="e10"]
+[ext_resource type="Texture2D" path="res://art/enemies/zerrspiegel.svg" id="e11"]
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="e12"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/zerrspiegel_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/zerrspiegel_wobble.svg" id="fig_wobble"]
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("e4")
+count = 5
+spread_deg = 60.0
+projectile_speed = 320.0
+projectile_range = 750.0
+projectile_texture = ExtResource("e1")
+cooldown = 1.8
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("e6")
+count = 4
+orbit_radius = 95.0
+orbit_speed_deg = 90.0
+hit_radius = 22.0
+reflect_every = 2
+shard_texture = ExtResource("e5")
+projectile_speed = 380.0
+projectile_range = 700.0
+projectile_texture = ExtResource("e1")
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("e7")
+description_key = "PHASE_ENEMY_ZERRSPIEGEL_1"
+name_key = "PHASE_NAME_ENEMY_ZERRSPIEGEL_1"
+next_at_hp = 0.6
+max_duration = 25.0
+speed_multiplier = 0.8
+attacks = Array[ExtResource("e2")]([SubResource("Resource_1")])
+passives = Array[ExtResource("e3")]([SubResource("Resource_2")])
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("e4")
+count = 10
+aim_at_player = false
+rotation_step_deg = 18.0
+projectile_speed = 280.0
+projectile_range = 600.0
+projectile_texture = ExtResource("e1")
+cooldown = 2.4
+
+[sub_resource type="Resource" id="Resource_5"]
+script = ExtResource("e9")
+decoy = ExtResource("e8")
+count = 2
+respawn_delay = 6.0
+
+[sub_resource type="Resource" id="Resource_6"]
+script = ExtResource("e7")
+description_key = "PHASE_ENEMY_ZERRSPIEGEL_2"
+name_key = "PHASE_NAME_ENEMY_ZERRSPIEGEL_2"
+speed_multiplier = 0.9
+aura_color = Color(0.94, 0.72, 0.91, 1.0)
+attacks = Array[ExtResource("e2")]([SubResource("Resource_4")])
+passives = Array[ExtResource("e3")]([SubResource("Resource_5")])
+
+[sub_resource type="Resource" id="Resource_7"]
+script = ExtResource("e10")
+phases = Array[ExtResource("e7")]([SubResource("Resource_3"), SubResource("Resource_6")])
+
+[resource]
+script = ExtResource("e12")
+counter_key = "COUNTER_ENEMY_ZERRSPIEGEL"
+behavior_key = "BEHAVIOR_ENEMY_ZERRSPIEGEL"
+lore_text = "LORE_ENEMY_ZERRSPIEGEL"
+id = &"zerrspiegel"
+name_key = "ENEMY_ZERRSPIEGEL"
+texture = ExtResource("e11")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 70.0
+collision_radius = 56.0
+base_hp = 1.0
+hp_per_wave = 600.0
+base_damage = 2.25
+damage_per_wave = 0.75
+speed_min = 110.0
+speed_max = 110.0
+knockback_resistance = 1.0
+projectile_damage_base = 1.5
+projectile_damage_per_wave = 0.6
+sparks = 20
+legendary_crate = true
+despawnable = false
+is_elite = true
+behavior = SubResource("Resource_7")

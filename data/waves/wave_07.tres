@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://data/enemies/russspucker.tres" id="5_1yp0f"]
 [ext_resource type="Resource" path="res://data/enemies/flackerer.tres" id="6_4co7d"]
 [ext_resource type="Script" path="res://scripts/data/wave_data.gd" id="7_r82ir"]
+[ext_resource type="Resource" path="res://data/enemies/funkenfresser.tres" id="s2_funkenfresser"]
+[ext_resource type="Resource" path="res://data/enemies/lichtfresser.tres" id="s2_lichtfresser"]
+[ext_resource type="Resource" path="res://data/enemies/klecks.tres" id="s2_klecks"]
 
 [sub_resource type="Resource" id="Resource_3dfl0"]
 script = ExtResource("1_v18cx")
@@ -43,8 +46,26 @@ interval = 14.0
 start_time = 8.0
 min_difficulty = 1
 
+[sub_resource type="Resource" id="Resource_s2_funkenfresser"]
+script = ExtResource("1_v18cx")
+enemy = ExtResource("s2_funkenfresser")
+interval = 16.0
+start_time = 12.0
+
+[sub_resource type="Resource" id="Resource_s2_lichtfresser"]
+script = ExtResource("1_v18cx")
+enemy = ExtResource("s2_lichtfresser")
+interval = 16.0
+start_time = 8.0
+
+[sub_resource type="Resource" id="Resource_s2_klecks"]
+script = ExtResource("1_v18cx")
+enemy = ExtResource("s2_klecks")
+interval = 12.0
+start_time = 6.0
+
 [resource]
 script = ExtResource("7_r82ir")
 wave_number = 7
 duration = 50.0
-groups = Array[ExtResource("1_v18cx")]([SubResource("Resource_3dfl0"), SubResource("Resource_myc8v"), SubResource("Resource_6ryt1"), SubResource("Resource_3vl8h"), SubResource("Resource_6ghge")])
+groups = Array[ExtResource("1_v18cx")]([SubResource("Resource_3dfl0"), SubResource("Resource_myc8v"), SubResource("Resource_6ryt1"), SubResource("Resource_3vl8h"), SubResource("Resource_6ghge"), SubResource("Resource_s2_funkenfresser"), SubResource("Resource_s2_lichtfresser"), SubResource("Resource_s2_klecks")])

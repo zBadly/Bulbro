@@ -60,14 +60,15 @@ func _hit(enemy: Enemy, amount: int) -> void:
 func _phased_enemies() -> Array[EnemyData]:
 	var result: Array[EnemyData] = []
 	for res: Resource in DataRegistry.get_all("enemies"):
-		if (res as EnemyData).behavior is PhasedData:
-			result.append(res as EnemyData)
+		var data: EnemyData = res as EnemyData
+		if data.behavior is PhasedData and (data.is_elite or data.is_boss):
+			result.append(data)
 	return result
 
 
 func test_every_phase_has_name_in_both_languages() -> void:
 	var enemies: Array[EnemyData] = _phased_enemies()
-	assert_eq(enemies.size(), 5, "3 Elites + 2 Bosse")
+	assert_eq(enemies.size(), 7, "5 Elites + 2 Bosse")
 	var locale: String = TranslationServer.get_locale()
 	for enemy: EnemyData in enemies:
 		var phases: Array[BossPhaseData] = (enemy.behavior as PhasedData).phases

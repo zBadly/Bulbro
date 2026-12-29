@@ -51,6 +51,9 @@ signal run_phase_changed(phase: int)
 signal item_added(item: ItemData)
 @warning_ignore("unused_signal")
 signal spark_collected
+## Zusätzliche Funken an einer Stelle (Funkenfresser gibt beim Tod Gefressenes zurück).
+@warning_ignore("unused_signal")
+signal extra_sparks_dropped(count: int, position: Vector2)
 ## Ein Gegner ist gestorben, während er brannte (Zündkerze: Explosion).
 @warning_ignore("unused_signal")
 signal burning_enemy_killed(position: Vector2)

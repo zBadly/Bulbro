@@ -52,8 +52,8 @@ func test_all_enemy_types_exist() -> void:
 		bosses += 1 if e.is_boss else 0
 		if e.is_elite or e.is_boss:
 			assert_false(e.despawnable, String(e.id))
-	assert_eq(DataRegistry.get_all("enemies").size(), 17)
-	assert_eq(elites, 3)
+	assert_eq(DataRegistry.get_all("enemies").size(), 29)
+	assert_eq(elites, 5)
 	assert_eq(bosses, 2)
 
 

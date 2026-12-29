@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/behaviors/blink_data.gd" id="1_beh"]
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="2_data"]
+[ext_resource type="Texture2D" path="res://art/enemies/schattenspringer.svg" id="3_tex"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/schattenspringer_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/schattenspringer_wobble.svg" id="fig_wobble"]
+
+[sub_resource type="Resource" id="Resource_beh"]
+script = ExtResource("1_beh")
+interval_min = 3.0
+interval_max = 4.0
+warning_time = 0.7
+offset_min = 20.0
+offset_max = 50.0
+strike_radius = 70.0
+strike_damage_factor = 1.5
+fade_alpha = 0.3
+
+[resource]
+script = ExtResource("2_data")
+counter_key = "COUNTER_ENEMY_SCHATTENSPRINGER"
+behavior_key = "BEHAVIOR_ENEMY_SCHATTENSPRINGER"
+lore_text = "LORE_ENEMY_SCHATTENSPRINGER"
+id = &"schattenspringer"
+name_key = "ENEMY_SCHATTENSPRINGER"
+texture = ExtResource("3_tex")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 45
+collision_radius = 18.0
+base_hp = 9.0
+hp_per_wave = 7.0
+base_damage = 0.75
+damage_per_wave = 0.75
+speed_min = 220.0
+speed_max = 220.0
+sparks = 2
+behavior = SubResource("Resource_beh")

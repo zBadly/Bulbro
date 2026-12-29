@@ -47,9 +47,19 @@ extends Resource
 @export var despawnable: bool = true
 @export var is_elite: bool = false
 @export var is_boss: bool = false
-## Beim Tod freigesetzte Gegner (Brutsack -> Rußschützen).
+## Beim Tod freigesetzte Gegner (Brutsack -> Rußschützen, Klecks -> kleinere Kleckse).
 @export var death_spawn: EnemyData
 @export var death_spawn_count: int = 0
+## Angriff beim Tod, z. B. Splitterring (Spiegelbild des Zerrspiegels).
+@export var death_attack: AttackPatternData
+## Keine Beute (Funken, Batterien, Kartons), z. B. Spiegelbilder.
+@export var no_drops: bool = false
+## Ohne HP-Leiste (Spiegelbilder sollen wie das Original aussehen).
+@export var hide_hp_bar: bool = false
+
+@export_group("Lexikon")
+## Nicht als eigener Eintrag (Teilstücke wie der kleine Klecks stehen beim Hauptgegner).
+@export var hide_in_lexicon: bool = false
 
 
 func hp_for_wave(wave: int) -> float:

@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx/boss_orb.svg" id="e1"]
+[ext_resource type="Texture2D" path="res://art/fx/enemy_projectile.svg" id="e2"]
+[ext_resource type="Script" path="res://scripts/data/attacks/attack_pattern_data.gd" id="e3"]
+[ext_resource type="Script" path="res://scripts/data/attacks/radial_burst_attack.gd" id="e4"]
+[ext_resource type="Script" path="res://scripts/data/behaviors/boss_phase_data.gd" id="e5"]
+[ext_resource type="Script" path="res://scripts/data/behaviors/phased_data.gd" id="e6"]
+[ext_resource type="Texture2D" path="res://art/enemies/zerrspiegel_bild.svg" id="e7"]
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="e8"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/zerrspiegel_bild_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/zerrspiegel_bild_wobble.svg" id="fig_wobble"]
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("e4")
+count = 6
+aim_at_player = false
+rotation_step_deg = 18.0
+projectile_speed = 260.0
+projectile_range = 500.0
+projectile_texture = ExtResource("e1")
+cooldown = 2.8
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("e5")
+speed_multiplier = 0.9
+aura_color = Color(0.94, 0.72, 0.91, 1.0)
+attacks = Array[ExtResource("e3")]([SubResource("Resource_1")])
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("e6")
+phases = Array[ExtResource("e5")]([SubResource("Resource_2")])
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("e4")
+count = 8
+aim_at_player = false
+projectile_speed = 260.0
+projectile_range = 350.0
+projectile_texture = ExtResource("e2")
+
+[resource]
+script = ExtResource("e8")
+counter_key = "COUNTER_ENEMY_ZERRSPIEGEL"
+behavior_key = "BEHAVIOR_ENEMY_ZERRSPIEGEL_BILD"
+lore_text = "LORE_ENEMY_ZERRSPIEGEL"
+id = &"zerrspiegel_bild"
+name_key = "ENEMY_ZERRSPIEGEL_BILD"
+texture = ExtResource("e7")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 70.0
+collision_radius = 56.0
+base_hp = 1.0
+hp_per_wave = 0.0
+base_damage = 2.25
+damage_per_wave = 0.75
+speed_min = 110.0
+speed_max = 110.0
+knockback_resistance = 1.0
+projectile_damage_base = 1.0
+projectile_damage_per_wave = 0.4
+behavior = SubResource("Resource_3")
+sparks = 0
+despawnable = false
+death_attack = SubResource("Resource_4")
+no_drops = true
+hide_hp_bar = true
+hide_in_lexicon = true

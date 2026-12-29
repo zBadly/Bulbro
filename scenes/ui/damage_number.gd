@@ -40,8 +40,8 @@ func show_damage(amount: int, is_crit: bool, world_position: Vector2) -> void:
 
 
 ## Graues "Immun": Treffer während der Unverwundbarkeit nach einem Phasenwechsel.
-func show_immune(world_position: Vector2) -> void:
-	_show(tr("IMMUNE_TEXT"), _immune_settings, world_position)
+func show_immune(world_position: Vector2, text_key: String = "IMMUNE_TEXT") -> void:
+	_show(tr(text_key), _immune_settings, world_position)
 
 
 ## Freier Text in eigener Farbe und Größe (selten, daher eigene LabelSettings pro Aufruf).

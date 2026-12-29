@@ -18,6 +18,7 @@ const COMBAT: CombatConfig = preload("res://data/config/combat_config.tres")
 const STATUS: StatusConfig = preload("res://data/config/status_config.tres")
 const PHASES: BossPhaseConfig = preload("res://data/config/boss_phase_config.tres")
 const OUTLINE_WIDTH_PARAM: StringName = &"outline_width"
+const BLOCKED_TEXT_KEY: String = "BLOCKED_TEXT"
 ## Gruppe der gerade verfluchten Gegner (Zähler für die Schwarzlicht-Freischaltung).
 const CURSED_GROUP: StringName = &"cursed_enemies"
 const BURN_TEXTURE: Texture2D = preload("res://art/fx/burn_flames.svg")
@@ -109,7 +110,7 @@ func setup(p_data: EnemyData) -> void:
 	_burn_fx = _make_overlay(visual, Vector2(0.0, -half_height * 0.9), body_width * 0.8 / BURN_TEXTURE.get_width())
 	_burn_fx.texture = BURN_TEXTURE
 	_burn_fx_scale = _burn_fx.scale
-	if not data.is_elite and not data.is_boss:
+	if not data.is_elite and not data.is_boss and not data.hide_hp_bar:
 		_hp_bar = EnemyHpBar.new()
 		_hp_bar.setup(data.collision_radius)
 		add_child(_hp_bar)
@@ -160,6 +161,9 @@ func activate(p_wave: int, spawn_position: Vector2, p_player: Player, bounds: Re
 	visual.rotation = 0.0
 	_animator.reset()
 	_sprite.texture = data.texture
+	_sprite.scale = Vector2.ONE
+	(_shape.shape as CircleShape2D).radius = data.collision_radius
+	_shape.position = Vector2(0.0, -hit_height)
 	_alive = true
 	_update_hp_bar()
 	_behavior.reset()
@@ -186,6 +190,9 @@ func take_damage(info: DamageInfo) -> void:
 		return
 	if _invulnerable_left > 0.0:
 		_show_immune()
+		return
+	if _behavior.blocks_hit(info):
+		_show_blocked()
 		return
 	var amount: int = info.amount
 	if GameState.admin.damage_factor != 1.0:
@@ -235,6 +242,12 @@ func die() -> void:
 	if data.is_boss:
 		GameState.run_stats.record_boss_kill(GameState.run_stats.combat_time() - _spawn_combat_time)
 	Events.enemy_killed.emit(data, global_position, _last_hit)
+	var bonus: int = _behavior.bonus_sparks()
+	if bonus > 0:
+		Events.extra_sparks_dropped.emit(bonus, global_position)
+	if data.death_attack != null:
+		data.death_attack.execute(self, 0)
+	_behavior.on_removed()
 	_clear_statuses()
 	if data.death_spawn != null and data.death_spawn_count > 0:
 		summon_requested.emit(data.death_spawn, data.death_spawn_count, global_position)
@@ -249,6 +262,7 @@ func despawn(animated: bool = false) -> void:
 	_alive = false
 	if _hp_bar != null:
 		_hp_bar.hide()
+	_behavior.on_removed()
 	_clear_statuses()
 	died.emit(self)
 	if animated:
@@ -318,6 +332,29 @@ func set_phase_aura(color: Color) -> void:
 		_aura_material.set_shader_parameter(OUTLINE_WIDTH_PARAM, PHASES.aura_width)
 	_aura_material.set_shader_parameter(BUFF_OUTLINE_PARAM, color)
 	_sprite.material = _aura_material
+
+
+## Schirmling: abgeprallter Treffer, gedrosselt wie "Immun".
+func _show_blocked() -> void:
+	if _immune_text_cooldown > 0.0:
+		return
+	_immune_text_cooldown = PHASES.immune_text_interval
+	Pools.spawn_immune_text(get_tree(), get_hit_position(), BLOCKED_TEXT_KEY)
+
+
+## Größe der Figur samt Hitbox (Funkenfresser wächst); 1 = normal.
+func set_body_scale(factor: float) -> void:
+	_sprite.scale = Vector2.ONE * factor
+	_sprite.offset = Vector2(0.0, -data.texture.get_height() * 0.5)
+	_sprite.position = Vector2.ZERO
+	(_shape.shape as CircleShape2D).radius = data.collision_radius * factor
+	_shape.position = Vector2(0.0, -hit_height * factor)
+	_contact_distance = data.collision_radius * factor + player.config.collision_radius
+
+
+## Rote Kontur ohne Werteänderung (Rußzwilling in Raserei); Werte ändert das Verhalten selbst.
+func show_rage() -> void:
+	_sprite.material = _buff_material
 
 
 func _show_immune() -> void:

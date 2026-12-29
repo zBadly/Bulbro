@@ -92,7 +92,7 @@ func get_base_damage() -> float:
 
 func get_range() -> float:
 	var range_stat: float = player.stats.get_stat(Stats.RANGE) + player.class_bonus(Stats.RANGE, data.classes)
-	return CombatMath.effective_range(get_tier_stats().range, range_stat, data.is_melee())
+	return CombatMath.effective_range(get_tier_stats().range, range_stat, data.is_melee()) * player.debuffs.factor(PlayerDebuffs.RANGE)
 
 
 func get_cooldown() -> float:

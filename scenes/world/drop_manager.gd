@@ -11,12 +11,15 @@ var player: Player
 
 func _ready() -> void:
 	Events.enemy_killed.connect(_on_enemy_killed)
+	Events.extra_sparks_dropped.connect(_spawn_sparks)
 	Events.crystal_destroyed.connect(_on_crystal_destroyed)
 	Events.wave_started.connect(_on_wave_started)
 	Events.wave_ended.connect(_on_wave_ended)
 
 
 func _on_enemy_killed(data: EnemyData, position: Vector2, info: DamageInfo) -> void:
+	if data.no_drops:
+		return
 	var rng: RandomNumberGenerator = GameState.rng
 	var sparks: int = data.sparks
 	# Funkensieb: Chance auf +1 Funke, wenn die Waffe den Kill landet

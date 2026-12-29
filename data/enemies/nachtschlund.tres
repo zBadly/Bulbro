@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Texture2D" path="res://art/fx/boss_orb.svg" id="e1"]
+[ext_resource type="Script" path="res://scripts/data/attacks/attack_pattern_data.gd" id="e2"]
+[ext_resource type="Script" path="res://scripts/data/passives/phase_passive_data.gd" id="e3"]
+[ext_resource type="Script" path="res://scripts/data/attacks/radial_burst_attack.gd" id="e4"]
+[ext_resource type="Script" path="res://scripts/data/passives/pull_passive.gd" id="e5"]
+[ext_resource type="Script" path="res://scripts/data/behaviors/boss_phase_data.gd" id="e6"]
+[ext_resource type="Script" path="res://scripts/data/attacks/zone_attack.gd" id="e7"]
+[ext_resource type="Script" path="res://scripts/data/passives/darkness_passive.gd" id="e8"]
+[ext_resource type="Script" path="res://scripts/data/behaviors/phased_data.gd" id="e9"]
+[ext_resource type="Texture2D" path="res://art/enemies/nachtschlund.svg" id="e10"]
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="e11"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/nachtschlund_blink.svg" id="fig_blink"]
+[ext_resource type="Texture2D" path="res://art/enemies/anim/nachtschlund_wobble.svg" id="fig_wobble"]
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("e4")
+count = 12
+aim_at_player = false
+rotation_step_deg = 15.0
+projectile_speed = 280.0
+projectile_range = 650.0
+projectile_texture = ExtResource("e1")
+cooldown = 2.2
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("e5")
+radius = 420.0
+pull_speed = 170.0
+spark_radius = 500.0
+spark_speed = 260.0
+eat_distance = 40.0
+heal_pct_per_spark = 0.5
+ring_color = Color(0.05, 0.02, 0.1, 0.18)
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("e6")
+description_key = "PHASE_ENEMY_NACHTSCHLUND_1"
+name_key = "PHASE_NAME_ENEMY_NACHTSCHLUND_1"
+next_at_hp = 0.6
+max_duration = 25.0
+speed_multiplier = 0.6
+attacks = Array[ExtResource("e2")]([SubResource("Resource_1")])
+passives = Array[ExtResource("e3")]([SubResource("Resource_2")])
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("e4")
+count = 8
+aim_at_player = false
+projectile_speed = 260.0
+projectile_range = 400.0
+projectile_texture = ExtResource("e1")
+
+[sub_resource type="Resource" id="Resource_5"]
+script = ExtResource("e7")
+zone_count = 3
+zone_radius = 70.0
+spread = 220.0
+warning_time = 1.0
+burst = SubResource("Resource_4")
+cooldown = 2.6
+
+[sub_resource type="Resource" id="Resource_6"]
+script = ExtResource("e4")
+count = 5
+spread_deg = 50.0
+projectile_speed = 340.0
+projectile_range = 800.0
+projectile_texture = ExtResource("e1")
+cooldown = 1.6
+
+[sub_resource type="Resource" id="Resource_7"]
+script = ExtResource("e8")
+light_radius = 280.0
+softness = 90.0
+darkness = Color(0.02, 0.01, 0.05, 0.88)
+fade_time = 0.8
+enemy_alpha = 0.45
+
+[sub_resource type="Resource" id="Resource_8"]
+script = ExtResource("e6")
+description_key = "PHASE_ENEMY_NACHTSCHLUND_2"
+name_key = "PHASE_NAME_ENEMY_NACHTSCHLUND_2"
+speed_multiplier = 0.45
+aura_color = Color(0.62, 0.92, 1.0, 1.0)
+attacks = Array[ExtResource("e2")]([SubResource("Resource_5"), SubResource("Resource_6")])
+passives = Array[ExtResource("e3")]([SubResource("Resource_7")])
+
+[sub_resource type="Resource" id="Resource_9"]
+script = ExtResource("e9")
+phases = Array[ExtResource("e6")]([SubResource("Resource_3"), SubResource("Resource_8")])
+
+[resource]
+script = ExtResource("e11")
+counter_key = "COUNTER_ENEMY_NACHTSCHLUND"
+behavior_key = "BEHAVIOR_ENEMY_NACHTSCHLUND"
+lore_text = "LORE_ENEMY_NACHTSCHLUND"
+id = &"nachtschlund"
+name_key = "ENEMY_NACHTSCHLUND"
+texture = ExtResource("e10")
+anim_frames = Array[Texture2D]([ExtResource("fig_wobble")])
+blink_texture = ExtResource("fig_blink")
+hit_height = 70.0
+collision_radius = 56.0
+base_hp = 1.0
+hp_per_wave = 600.0
+base_damage = 2.25
+damage_per_wave = 0.75
+speed_min = 120.0
+speed_max = 120.0
+knockback_resistance = 1.0
+projectile_damage_base = 1.5
+projectile_damage_per_wave = 0.6
+sparks = 20
+legendary_crate = true
+despawnable = false
+is_elite = true
+behavior = SubResource("Resource_9")

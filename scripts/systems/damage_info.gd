@@ -20,6 +20,8 @@ var heal_on_hit_chance: float = 0.0
 var spark_on_kill_chance: float = 0.0
 ## Brand-Tick (für Brand-Kills und damit Treffer-Effekte nicht erneut auslösen).
 var is_burn: bool = false
+## Flächenschaden (Explosion, Aura): kommt von allen Seiten, ein Schirm hält ihn nicht auf.
+var is_area: bool = false
 ## Zusätzliche Seelen bei einem Kill mit diesem Treffer (Irrlicht).
 var extra_souls: int = 0
 ## Verstärkter Angriff (Kondensator): dieser Anteil des Schadens zählt für `bonus_origin` statt für `origin`.
@@ -49,5 +51,6 @@ func with_origin(p_origin: StringName) -> DamageInfo:
 	copy.heal_on_hit_chance = heal_on_hit_chance
 	copy.spark_on_kill_chance = spark_on_kill_chance
 	copy.is_burn = is_burn
+	copy.is_area = is_area
 	copy.extra_souls = extra_souls
 	return copy

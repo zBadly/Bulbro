@@ -13,6 +13,9 @@ var _casts: Array[int] = []
 var _charge_state: ChargeState = ChargeState.MOVE
 var _charge_timer: float = 0.0
 var _charge_direction: Vector2 = Vector2.ZERO
+## Zustand der Dauerwirkungen der aktuellen Phase (je Passive ein eigenes Dictionary).
+var _passive_states: Array[Dictionary] = []
+var _passives_active: bool = false
 
 
 func reset() -> void:
@@ -47,6 +50,8 @@ func get_velocity(delta: float) -> Vector2:
 	_phase_time += delta
 	_check_transition()
 	var phase: BossPhaseData = current_phase()
+	for i in phase.passives.size():
+		phase.passives[i].tick(enemy, _passive_states[i], delta)
 	for i in phase.attacks.size():
 		_attack_timers[i] -= delta
 		if _attack_timers[i] <= 0.0:
@@ -103,7 +108,22 @@ func _check_transition() -> void:
 		Events.boss_phase_changed.emit(enemy, phase_index)
 
 
+func on_removed() -> void:
+	_exit_passives()
+
+
+func _exit_passives() -> void:
+	if not _passives_active:
+		return
+	_passives_active = false
+	var phase: BossPhaseData = current_phase()
+	for i in phase.passives.size():
+		phase.passives[i].on_exit(enemy, _passive_states[i])
+	_passive_states.clear()
+
+
 func _enter_phase(index: int) -> void:
+	_exit_passives()
 	phase_index = index
 	_phase_time = 0.0
 	var phase: BossPhaseData = current_phase()
@@ -114,3 +134,9 @@ func _enter_phase(index: int) -> void:
 		_casts.append(0)
 	_charge_state = ChargeState.MOVE
 	_charge_timer = phase.charge_interval
+	_passive_states.clear()
+	for passive: PhasePassiveData in phase.passives:
+		var state: Dictionary = {}
+		_passive_states.append(state)
+		passive.on_enter(enemy, state)
+	_passives_active = true

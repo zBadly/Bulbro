@@ -6,6 +6,8 @@
 [ext_resource type="Resource" path="res://data/enemies/rammkaefer.tres" id="4_0fpwu"]
 [ext_resource type="Resource" path="res://data/enemies/russspucker.tres" id="5_8vso8"]
 [ext_resource type="Script" path="res://scripts/data/wave_data.gd" id="6_65b3j"]
+[ext_resource type="Resource" path="res://data/enemies/funkenfresser.tres" id="s2_funkenfresser"]
+[ext_resource type="Resource" path="res://data/enemies/lichtfresser.tres" id="s2_lichtfresser"]
 
 [sub_resource type="Resource" id="Resource_oxm81"]
 script = ExtResource("1_julh7")
@@ -35,8 +37,20 @@ enemy = ExtResource("5_8vso8")
 interval = 8.450000000000001
 start_time = 6.0
 
+[sub_resource type="Resource" id="Resource_s2_funkenfresser"]
+script = ExtResource("1_julh7")
+enemy = ExtResource("s2_funkenfresser")
+interval = 16.0
+start_time = 12.0
+
+[sub_resource type="Resource" id="Resource_s2_lichtfresser"]
+script = ExtResource("1_julh7")
+enemy = ExtResource("s2_lichtfresser")
+interval = 16.0
+start_time = 8.0
+
 [resource]
 script = ExtResource("6_65b3j")
 wave_number = 6
 duration = 45.0
-groups = Array[ExtResource("1_julh7")]([SubResource("Resource_oxm81"), SubResource("Resource_5xlyv"), SubResource("Resource_vsmkg"), SubResource("Resource_oeked")])
+groups = Array[ExtResource("1_julh7")]([SubResource("Resource_oxm81"), SubResource("Resource_5xlyv"), SubResource("Resource_vsmkg"), SubResource("Resource_oeked"), SubResource("Resource_s2_funkenfresser"), SubResource("Resource_s2_lichtfresser")])

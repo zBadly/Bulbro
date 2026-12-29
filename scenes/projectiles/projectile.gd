@@ -52,6 +52,24 @@ func _physics_process(delta: float) -> void:
 		_sprite.scale = Vector2.ONE * lerpf(_spec.sprite_scale_start, _spec.sprite_scale_end, progress)
 	if _travel_left <= 0.0:
 		_finish()
+		return
+	_check_reflectors()
+
+
+## Zerrspiegel: Scherben in der Nähe fragen; jede Scherbe zählt ein Projektil nur einmal.
+func _check_reflectors() -> void:
+	var tree: SceneTree = get_tree()
+	if tree.get_node_count_in_group(MirrorShard.REFLECTOR_GROUP) == 0:
+		return
+	for node: Node in tree.get_nodes_in_group(MirrorShard.REFLECTOR_GROUP):
+		var shard: MirrorShard = node as MirrorShard
+		if shard == null or _hit_ids.has(shard.get_instance_id()):
+			continue
+		if shard.global_position.distance_to(global_position) <= shard.hit_radius():
+			_hit_ids[shard.get_instance_id()] = true
+			if shard.touch(global_position):
+				_finish()
+				return
 
 
 func _steer(delta: float) -> void:
