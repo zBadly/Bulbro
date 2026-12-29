@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="18" viewBox="0 0 32 18">
-  <path d="M1,6 L31,2 L31,16 L1,12 Z" fill="#FFF4B8" fill-opacity="0.85" stroke="#2A1E2E" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="M3,9 L29,9" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="18" viewBox="0 0 53.33 30">
+<!-- Erzeugt von tools/make_figures.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="projectile_beam-g1"><stop offset="0" stop-color="#FFF4B8" stop-opacity="0.6"/><stop offset="1" stop-color="#FFF4B8" stop-opacity="0"/></radialGradient><clipPath id="projectile_beam-c2"><path d="M4,12 L49,3 L51,15 L49,27 L4,18 Z"/></clipPath></defs>
+<g id="ink"><path d="M3.73,11.85 L49.07,3.28 L51.03,15.31 L48.79,27.35 L3.82,18.18 Z" fill="#1F1529" stroke="#1F1529" stroke-width="4.2" stroke-linejoin="round" transform="translate(0.55 0.85)"/><path d="M4,12 L49,3 L51,15 L49,27 L4,18 Z" fill="#1F1529" stroke="#1F1529" stroke-width="3.02" stroke-linejoin="round"/></g>
+<g id="shot"><ellipse cx="29" cy="15" rx="23" ry="14" fill="url(#projectile_beam-g1)"/><path d="M4,12 L49,3 L51,15 L49,27 L4,18 Z" fill="#F2D77A" opacity="0.85"/><g clip-path="url(#projectile_beam-c2)"><path d="M4,12 L49,3 L51,15 L49,27 L4,18 Z" fill="#FFF4B8" transform="translate(0 -1)" opacity="0.85"/></g><path d="M4,12 L49,3 L51,15 L49,27 L4,18 Z" fill="none" stroke="#1F1529" stroke-width="0.9" stroke-linejoin="round"/><path d="M6,14 C13,12.83 40.83,8.83 48,9 C55.17,9.17 56,13.83 49,15 C42,16.17 13.17,16.17 6,16 C-1.17,15.83 -1,15.17 6,14 Z" fill="#FFFFFF" opacity="0.9"/></g>
 </svg>

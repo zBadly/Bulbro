@@ -4,7 +4,7 @@
 
 Ohne Ordner landen die Figuren im Spiel (art/<art>/, z. B. art/enemies, art/items) samt Animationsbildern, mit
 Ordner unter <ordner>/<art>/. Charaktere, Waffen, Items sowie Begleiter und Bauten stehen in
-tools/figures_characters.py, figures_weapons.py, figures_items.py, figures_pets.py und figures_ui.py. Mit --parts zusätzlich je Teil eine eigene SVG (gleiche Größe,
+tools/figures_characters.py, figures_weapons.py, figures_items.py, figures_pets.py, figures_ui.py und figures_fx.py (Pickups, Kristall, Effekte). Mit --parts zusätzlich je Teil eine eigene SVG (gleiche Größe,
 deckungsgleich), damit juice.gd später einzelne Teile animieren kann (Blinzeln, Wackeln).
 Licht kommt von oben links: Schattenseite unten rechts, Glanzlicht oben links.
 """
@@ -17,6 +17,7 @@ import sys
 
 from figure_kit import INK, Figure, blob, ellipse_points, mirror
 import figures_characters
+import figures_fx
 import figures_items
 import figures_pets
 import figures_ui
@@ -978,6 +979,7 @@ FIGURES = [standardbirne, schattenling, rammkaefer, russspucker, flackerer, mott
            russmutter, schattenweber, finsternis] + figures_characters.CHARACTERS + figures_weapons.WEAPONS
 FIGURES += figures_items.ITEMS + figures_pets.PETS + figures_pets.STRUCTURES
 FIGURES += figures_ui.STATS + figures_ui.BADGES + figures_ui.SYMBOLS
+FIGURES += figures_fx.PICKUPS + figures_fx.WORLD + figures_fx.FX
 
 
 # Ablageort im Projekt je Figur (art/<ordner>/<name>.svg, Animationsbilder in art/<ordner>/anim/).
@@ -991,10 +993,13 @@ FOLDER_BY_MAKE.update({make: "world" for make in figures_pets.STRUCTURES})
 FOLDER_BY_MAKE.update({make: "ui/stats" for make in figures_ui.STATS})
 FOLDER_BY_MAKE.update({make: "achievements" for make in figures_ui.BADGES})
 FOLDER_BY_MAKE.update({make: "ui" for make in figures_ui.SYMBOLS})
+FOLDER_BY_MAKE.update({make: "pickups" for make in figures_fx.PICKUPS})
+FOLDER_BY_MAKE.update({make: "world" for make in figures_fx.WORLD})
+FOLDER_BY_MAKE.update({make: "fx" for make in figures_fx.FX})
 # Ordner ohne Animation (reine Icons bzw. Waffen).
-STILL_FOLDERS = ("weapons", "items", "ui", "ui/stats", "achievements")
+STILL_FOLDERS = ("weapons", "items", "ui", "ui/stats", "achievements", "pickups", "fx")
 # Ordner ohne eigene Resource je Grafik (Interface): nichts zu verknüpfen.
-UNLINKED_FOLDERS = ("ui", "ui/stats", "achievements")
+UNLINKED_FOLDERS = ("ui", "ui/stats", "achievements", "pickups", "fx")
 # Lidfarbe für Augen ohne eigenes Lid (Blinzel-Bild).
 BLINK_COLOR = {
     "schattenling": V_BASE, "rammkaefer": V_DARK, "russspucker": "#5A4680", "flackerer": "#6A4F9C",

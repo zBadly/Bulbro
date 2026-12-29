@@ -143,6 +143,19 @@ func test_redrawn_ui_icons_keep_their_format() -> void:
 		assert_string_contains(FileAccess.get_file_as_string(path), "make_figures.py", "%s: aus dem Baukasten erzeugt" % path)
 
 
+func test_pickups_and_effects_come_from_the_kit() -> void:
+	var paths: Array[String] = ["res://art/world/crystal.svg"]
+	for folder: String in ["res://art/pickups", "res://art/fx"]:
+		for file: String in DirAccess.get_files_at(folder):
+			# Partikel bleiben weiße Vorlagen, die das Spiel einfärbt.
+			if file.ends_with(".svg") and not file.begins_with("particle_"):
+				paths.append("%s/%s" % [folder, file])
+	assert_gt(paths.size(), 25, "Pickups und Effekte gefunden")
+	for path: String in paths:
+		assert_not_null(load(path) as Texture2D, "%s lädt" % path)
+		assert_string_contains(FileAccess.get_file_as_string(path), "make_figures.py", "%s: aus dem Baukasten erzeugt" % path)
+
+
 func test_pets_and_structures_are_animated() -> void:
 	var animated: Array[Array] = []
 	for file: String in DirAccess.get_files_at("res://data/pets"):

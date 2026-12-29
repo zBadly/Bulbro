@@ -37,6 +37,7 @@ Regeln: Läufe mit Fenster mit `--mute`, nie der echte Spielstand, Admin-Runs z�
 | 28.12.2026 | 4c | Gruppe 5c (5 Begleiter, 7 Türme/Bauten und Mine) im Spiel aktiv, mit Blinzeln/Wackeln |
 | 28.12.2026 | 4c | Gruppe 5d (16 Stat-Icons, 11 Erfolgs-Abzeichen, Uhr, Schloss) im Spiel aktiv; Stufe 4c abgeschlossen |
 | 28.12.2026 | – | Sitzungsende. Als Nächstes: restliche Grafiken (Pickups, Effekte/Projektile, Leuchtkristall; Boden bleibt), dann Stufe 2 mit festem Wunsch „Grablicht“ (siehe unten), offene Balancing-Runde nach den 2 Nahkampf-Runs |
+| 29.12.2026 | 4c | Restliche Grafiken (4 Pickups, Leuchtkristall, 24 Effekte und Projektile) im neuen Stil und im Spiel aktiv; Boden und Partikel-Vorlagen unverändert |
 
 ## Stufe 1: Analyse (27.12.2026)
 
@@ -810,9 +811,17 @@ Bilder: `docs/art_study/gruppe5d_vorher_nachher.png` (je Zelle alt oben, neu unt
 
 Damit ist Stufe 4c abgeschlossen: Gegner, Elites, Boss, Charaktere, Porträts, Waffen, Items, Begleiter, Bauten und UI-Grafiken sind neu. Noch im alten Stil: Pickups (`art/pickups`), Effekte und Projektile (`art/fx`), Leuchtkristall und Boden (`art/world/crystal.svg`, `floor_tile.svg`); sie waren nicht Teil der freigegebenen Gruppen.
 
-## Nächste Schritte (Stand 28.12.2026)
+### Restliche Grafiken (29.12.2026)
 
-1. **Restliche Grafiken im neuen Stil:** Pickups (Batterie, Kisten, Funke), Effekte und Projektile, Leuchtkristall. Der Boden bleibt vorerst unverändert.
+Pickups (Batterie, Kiste, Legendäre Kiste, Funke), Leuchtkristall und 24 Effekte und Projektile neu in `tools/figures_fx.py`, Größen und Hitboxen unverändert: 14 Spieler-Projektile (`projectile_*`), Gegnerschuss, Boss-Kugel, Gegnerhieb, Feuerball, Statussymbole (Brand, Fluch, Eis, Ranken), Spawn-Markierung und Fleck (ohne Tusche, weil er als Bodenfleck liegt). Projektile sind mit Glow und hellem Kern auch im Getümmel gut lesbar. Unverändert bleiben der Boden (`floor_tile.svg`) und die Partikel `particle_dot`/`particle_shard`: Das sind weiße Vorlagen, die das Spiel einfärbt. Damit sind alle Spielgrafiken außer dem Boden im neuen Stil.
+
+`tools/figure_scene.gd` kann Waffen feuern lassen (`fire=1`) und mehrere Bilder zu festen Zeiten aufnehmen (`shots=2.2,3.0,3.8`). Neuer Test `test_pickups_and_effects_come_from_the_kit`.
+
+Bilder: `docs/art_study/rest_vorher_nachher_1.png` (Pickups, Kristall, Gegnerschüsse, Status; je Zelle alt oben, neu unten), `rest_vorher_nachher_2.png` (Projektile), `rest_silhouetten.png`, `rest_szene_vorher.png` / `_nachher.png` (Welle 8, fünf Fernkampfwaffen, Schützen) und je `_zoom.png`.
+
+## Nächste Schritte (Stand 29.12.2026)
+
+1. ~~Restliche Grafiken im neuen Stil~~ (erledigt 29.12., siehe oben).
 2. **Stufe 2:** neue Charaktere und Gegner (Recherche, Vorschläge als Tabelle, STOPP für die Auswahl des Spielers), direkt im neuen Grafikstil.
    - **Fester Wunsch „Grablicht“ (Grabkerze), echter Nekromant, getrennt vom Irrlicht:** getötete Gegner werden automatisch wiederbelebt und kämpfen auf seiner Seite; 35 % ihres Kontaktschadens (Startwert, skaliert mit Strom); unsterblich, solange der Nekromant lebt; bleiben über Wellen erhalten; Optik je Gegnertyp Skelett, Ghul oder Geist (klar anders als die Schattengeister des Irrlichts); höchstens 6 Diener (Startwert), neue ersetzen die schwächsten; keine Elites/Bosse; im späteren Koop zerfallen die Diener, wenn der Nekromant niedergeschlagen wird.
 3. **Balancing-Runde nach den 2 Nahkampf-Runs des Spielers** (Boxer + Funkenfaust S3, Standardbirne + Kabelpeitsche S3): Nahkampf-Faktor bestätigen, dann Blitzwerfer, Voodoo-Nadel und die übrigen Kombinationen über 90 / 60 / 35 %, Lampenhammer-Fallen, Lichterkette–Funkenpistole, Vampirbirne auf S5.

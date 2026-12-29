@@ -1,33 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="56" height="72" viewBox="0 0 56 72">
-  <defs>
-    <radialGradient id="glow">
-      <stop offset="0" stop-color="#8FE3FF" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#8FE3FF" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <ellipse cx="28" cy="36" rx="28" ry="34" fill="url(#glow)"/>
-
-  <g stroke-linejoin="round">
-    <!-- Seitenkristalle -->
-    <path d="M15,30 L21,40 L21,58 L11,58 L9,40 Z" fill="#8FE3FF"/>
-    <path d="M15,30 L21,40 L21,58 L17,58 L16,40 Z" fill="#4FB3E0"/>
-    <path d="M15,30 L21,40 L21,58 L11,58 L9,40 Z" fill="none" stroke="#2A1E2E" stroke-width="3.5"/>
-
-    <path d="M42,34 L48,43 L47,58 L38,58 L37,43 Z" fill="#8FE3FF"/>
-    <path d="M42,34 L48,43 L47,58 L43,58 L43,43 Z" fill="#4FB3E0"/>
-    <path d="M42,34 L48,43 L47,58 L38,58 L37,43 Z" fill="none" stroke="#2A1E2E" stroke-width="3.5"/>
-
-    <!-- Hauptkristall -->
-    <path d="M28,5 L38,21 L36,56 L20,56 L18,21 Z" fill="#8FE3FF"/>
-    <path d="M28,5 L38,21 L36,56 L30,56 L31,23 Z" fill="#4FB3E0"/>
-    <path d="M28,5 L18,21 L25,22 Z" fill="#E6FAFF"/>
-    <path d="M22,28 L24,48" stroke="#E6FAFF" stroke-width="3" stroke-linecap="round"/>
-    <path d="M28,5 L38,21 L36,56 L20,56 L18,21 Z" fill="none" stroke="#2A1E2E" stroke-width="4"/>
-
-    <!-- Felssockel -->
-    <path d="M6,60 Q7,52 18,53 L40,53 Q50,52 51,60 Q50,67 28,67 Q6,67 6,60 Z" fill="#41444F"/>
-    <path d="M7,58 Q9,52 18,53 L40,53 Q48,52 49,57 Q40,62 26,62 Q12,62 7,58 Z" fill="#5A5F70"/>
-    <ellipse cx="15" cy="56" rx="4" ry="1.6" fill="#767C90"/>
-    <path d="M6,60 Q7,52 18,53 L40,53 Q50,52 51,60 Q50,67 28,67 Q6,67 6,60 Z" fill="none" stroke="#2A1E2E" stroke-width="4"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="72" viewBox="0 0 74.67 96">
+<!-- Erzeugt von tools/make_figures.py, nicht von Hand bearbeiten -->
+<defs><radialGradient id="crystal-g1"><stop offset="0" stop-color="#8FE3FF" stop-opacity="0.4"/><stop offset="1" stop-color="#8FE3FF" stop-opacity="0"/></radialGradient><clipPath id="crystal-c2"><path d="M16,70 L13,48 L19,38 L25,48 L26,70 Z"/></clipPath><clipPath id="crystal-c3"><path d="M48,70 L49,44 L56,34 L62,46 L59,70 Z"/></clipPath><clipPath id="crystal-c4"><path d="M26,74 L25,30 L37,8 L49,30 L48,74 Z"/></clipPath><clipPath id="crystal-c5"><path d="M8,80 C7.33,77 8.67,72.33 12,70 C15.33,67.67 22,66.67 28,66 C34,65.33 42,65.33 48,66 C54,66.67 60.67,67.67 64,70 C67.33,72.33 68.67,77 68,80 C67.33,83 68.67,86.67 60,88 C51.33,89.33 24.67,89.33 16,88 C7.33,86.67 8.67,83 8,80 Z"/></clipPath></defs>
+<defs><radialGradient id="crystal-shadow"><stop offset="0.55" stop-color="#000000" stop-opacity="0.38"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient></defs>
+<ellipse id="shadow" cx="37.3" cy="90" rx="30" ry="4.5" fill="url(#crystal-shadow)"/>
+<g id="ink"><path d="M15.97,69.98 L13.06,48.31 L18.75,38.05 L25.26,47.78 L26.15,70.04 Z" fill="#1F1529" stroke="#1F1529" stroke-width="4.2" stroke-linejoin="round" transform="translate(0.55 0.85)"/><path d="M16,70 L13,48 L19,38 L25,48 L26,70 Z" fill="#1F1529" stroke="#1F1529" stroke-width="3.02" stroke-linejoin="round"/><path d="M48.12,69.68 L49.08,43.76 L56.18,34.13 L62.13,45.93 L58.69,69.93 Z" fill="#1F1529" stroke="#1F1529" stroke-width="4.2" stroke-linejoin="round" transform="translate(0.55 0.85)"/><path d="M48,70 L49,44 L56,34 L62,46 L59,70 Z" fill="#1F1529" stroke="#1F1529" stroke-width="3.02" stroke-linejoin="round"/><path d="M25.88,73.74 L25.28,30.17 L37.17,8.21 L48.79,30.24 L47.93,73.89 Z" fill="#1F1529" stroke="#1F1529" stroke-width="4.2" stroke-linejoin="round" transform="translate(0.55 0.85)"/><path d="M26,74 L25,30 L37,8 L49,30 L48,74 Z" fill="#1F1529" stroke="#1F1529" stroke-width="3.02" stroke-linejoin="round"/><path d="M8.02,80.33 C7.33,77.36 8.5,72.46 11.82,70.12 C15.14,67.78 21.84,66.95 27.93,66.28 C34.02,65.6 42.35,65.46 48.35,66.08 C54.35,66.7 60.69,67.66 63.93,69.99 C67.17,72.33 68.4,77.06 67.78,80.09 C67.15,83.12 68.83,86.83 60.19,88.15 C51.56,89.46 24.67,89.27 15.97,87.97 C7.27,86.67 8.71,83.31 8.02,80.33 Z" fill="#1F1529" stroke="#1F1529" stroke-width="4.2" stroke-linejoin="round" transform="translate(0.55 0.85)"/><path d="M8,80 C7.33,77 8.67,72.33 12,70 C15.33,67.67 22,66.67 28,66 C34,65.33 42,65.33 48,66 C54,66.67 60.67,67.67 64,70 C67.33,72.33 68.67,77 68,80 C67.33,83 68.67,86.67 60,88 C51.33,89.33 24.67,89.33 16,88 C7.33,86.67 8.67,83 8,80 Z" fill="#1F1529" stroke="#1F1529" stroke-width="3.02" stroke-linejoin="round"/></g>
+<g id="glow"><ellipse cx="37.3" cy="46" rx="34" ry="40" fill="url(#crystal-g1)"/></g>
+<g id="body"><path d="M16,70 L13,48 L19,38 L25,48 L26,70 Z" fill="#2E7FAF"/><g clip-path="url(#crystal-c2)"><path d="M16,70 L13,48 L19,38 L25,48 L26,70 Z" fill="#4FB3E0" transform="translate(-1.4 -1.6)"/></g><path d="M16,68 C15.17,64.67 13.5,52.83 14,48 C14.5,43.17 18.17,35.67 19,39 C19.83,42.33 19.5,63.17 19,68 C18.5,72.83 16.83,71.33 16,68 Z" fill="#8FE3FF" clip-path="url(#crystal-c2)"/><path d="M16,70 L13,48 L19,38 L25,48 L26,70 Z" fill="none" stroke="#1F1529" stroke-width="1.3" stroke-linejoin="round"/><path d="M48,70 L49,44 L56,34 L62,46 L59,70 Z" fill="#2E7FAF"/><g clip-path="url(#crystal-c3)"><path d="M48,70 L49,44 L56,34 L62,46 L59,70 Z" fill="#4FB3E0" transform="translate(-1.4 -1.6)"/></g><path d="M50,68 C49.17,64 49,49.5 50,44 C51,38.5 55.17,31 56,35 C56.83,39 56,62.5 55,68 C54,73.5 50.83,72 50,68 Z" fill="#8FE3FF" clip-path="url(#crystal-c3)"/><path d="M48,70 L49,44 L56,34 L62,46 L59,70 Z" fill="none" stroke="#1F1529" stroke-width="1.3" stroke-linejoin="round"/><path d="M26,74 L25,30 L37,8 L49,30 L48,74 Z" fill="#4FB3E0"/><g clip-path="url(#crystal-c4)"><path d="M26,74 L25,30 L37,8 L49,30 L48,74 Z" fill="#8FE3FF" transform="translate(-1.4 -1.6)"/></g><path d="M27,72 C25.17,65 24.33,40.5 26,30 C27.67,19.5 35.17,2 37,9 C38.83,16 38.67,61.5 37,72 C35.33,82.5 28.83,79 27,72 Z" fill="#E6FAFF" clip-path="url(#crystal-c4)"/><path d="M26,74 L25,30 L37,8 L49,30 L48,74 Z" fill="none" stroke="#1F1529" stroke-width="1.3" stroke-linejoin="round"/><path d="M37,9 L37,73" stroke="#4FB3E0" stroke-width="1" stroke-linecap="round" fill="none"/><path d="M25.5,30 L48.5,30" stroke="#4FB3E0" stroke-width="0.8" stroke-linecap="round" fill="none"/><path d="M32.6,36 C32.6,37.65 32.4,39.78 32.13,40.95 C31.86,42.12 31.38,43 31,43 C30.62,43 30.14,42.12 29.87,40.95 C29.6,39.78 29.4,37.65 29.4,36 C29.4,34.35 29.6,32.22 29.87,31.05 C30.14,29.88 30.62,29 31,29 C31.38,29 31.86,29.88 32.13,31.05 C32.4,32.22 32.6,34.35 32.6,36 Z" fill="#FFFFFF" opacity="0.85"/></g>
+<g id="rock"><path d="M8,80 C7.33,77 8.67,72.33 12,70 C15.33,67.67 22,66.67 28,66 C34,65.33 42,65.33 48,66 C54,66.67 60.67,67.67 64,70 C67.33,72.33 68.67,77 68,80 C67.33,83 68.67,86.67 60,88 C51.33,89.33 24.67,89.33 16,88 C7.33,86.67 8.67,83 8,80 Z" fill="#41444F"/><g clip-path="url(#crystal-c5)"><path d="M8,80 C7.33,77 8.67,72.33 12,70 C15.33,67.67 22,66.67 28,66 C34,65.33 42,65.33 48,66 C54,66.67 60.67,67.67 64,70 C67.33,72.33 68.67,77 68,80 C67.33,83 68.67,86.67 60,88 C51.33,89.33 24.67,89.33 16,88 C7.33,86.67 8.67,83 8,80 Z" fill="#5A5F70" transform="translate(-1.6 -2)"/></g><path d="M13,72 C15.33,70.5 22.83,68.67 28,68 C33.17,67.33 43.67,67.17 44,68 C44.33,68.83 35,71.5 30,73 C25,74.5 16.83,77.17 14,77 C11.17,76.83 10.67,73.5 13,72 Z" fill="#767C90" clip-path="url(#crystal-c5)"/><g clip-path="url(#crystal-c5)"><path d="M30,78 L38,82" stroke="#41444F" stroke-width="1.2" stroke-linecap="round" fill="none"/></g><g clip-path="url(#crystal-c5)"><path d="M50,74 L56,79" stroke="#41444F" stroke-width="1.2" stroke-linecap="round" fill="none"/></g><path d="M8,80 C7.33,77 8.67,72.33 12,70 C15.33,67.67 22,66.67 28,66 C34,65.33 42,65.33 48,66 C54,66.67 60.67,67.67 64,70 C67.33,72.33 68.67,77 68,80 C67.33,83 68.67,86.67 60,88 C51.33,89.33 24.67,89.33 16,88 C7.33,86.67 8.67,83 8,80 Z" fill="none" stroke="#1F1529" stroke-width="1.3" stroke-linejoin="round"/></g>
 </svg>

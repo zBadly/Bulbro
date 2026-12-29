@@ -4,7 +4,7 @@ Ergänzt [GDD.md](GDD.md) und [ART_STYLE.md](ART_STYLE.md). Hier stehen der Stan
 
 ## Nächste Sitzung
 
-Stand 28.12.2026 (Sitzungsende): **Phase 16 läuft**, Arbeitsdokument [PHASE_16.md](PHASE_16.md). Arbeitsbaum sauber, alles gepusht.
+Stand 29.12.2026: **Phase 16 läuft**, Arbeitsdokument [PHASE_16.md](PHASE_16.md).
 
 **Erledigt:**
 - Stufe 1 (Analyse) mit Top 15 und Auswahl des Spielers; Stufe 4a (#8, #9, #10, #13, #14, #15).
@@ -12,9 +12,10 @@ Stand 28.12.2026 (Sitzungsende): **Phase 16 läuft**, Arbeitsdokument [PHASE_16.
 - Balancing-Runden: Balancing-Tabelle, Vorschläge #2, Brand-Mechanik (Feuerzeugwerfer, Zündkerze, Flammenzunge), Taschenlampe, Vampirbirne, Startwaffen-Runde (Schnitt 80 / 48 / 22 %).
 - UI-Paket 3a/3b (Bilder in allen Listen, eigener Charakter und Tooltip im Shop).
 - Stufe 3 und 4c Grafik: neuer Stil mit Figuren-Baukasten (`tools/make_figures.py`); alle Gegner, Elites, Bosse, Charaktere, Porträts, Waffen, Items, Begleiter, Türme/Bauten und UI-Grafiken neu und im Spiel aktiv, Blinzeln/Wackeln, Spieler samt Waffen über den Gegnern.
+- Restliche Grafiken (29.12.): Pickups, Effekte, Projektile und Leuchtkristall neu (`tools/figures_fx.py`); nur der Boden ist noch im alten Stil.
 
-**Als Nächstes (Auftrag des Spielers vom 28.12.):**
-1. **Restliche Grafiken im neuen Stil:** Pickups (Batterie, Kisten, Funke; `art/pickups`), Effekte und Projektile (`art/fx`), Leuchtkristall (`art/world/crystal.svg`). Der Boden bleibt vorerst unverändert. Vorgehen wie in 4c: Silhouetten-Test, Vorher/Nachher, Spielszene, Commit, Push.
+**Als Nächstes (Auftrag des Spielers vom 28./29.12.):**
+1. ~~Restliche Grafiken im neuen Stil~~ (erledigt 29.12.).
 2. **Danach Stufe 2:** neue Charaktere und Gegner (Recherche, Vorschläge als Tabelle, STOPP für die Auswahl des Spielers), direkt im neuen Grafikstil (Baukasten).
    - **Fester Wunsch: echter Nekromant**, Arbeitsname „Grablicht“ (Grabkerze), getrennt vom Irrlicht. Getötete Gegner werden automatisch wiederbelebt und kämpfen auf seiner Seite. Sie machen weniger Schaden (Startwert 35 % ihres Kontaktschadens, skaliert mit Strom), sind aber unsterblich, solange der Nekromant lebt, und bleiben über Wellen erhalten. Optik je nach Gegnertyp: Skelett, Ghul oder Geist, klar anders als die Schattengeister des Irrlichts. Obergrenze an Dienern (Startwert 6), neue ersetzen die schwächsten, keine Elites/Bosse. Im späteren Koop zerfallen die Diener, wenn der Nekromant niedergeschlagen wird.
 3. **Offene Balancing-Runde** nach den 2 Nahkampf-Runs des Spielers (Glühfaden-Boxer + Funkenfaust S3, Standardbirne + Kabelpeitsche S3; je Run Welle, Todesursache, Sonderwelle 11/12): Nahkampf-Faktor bestätigen, dann Blitzwerfer, Voodoo-Nadel und die übrigen Kombinationen über 90 / 60 / 35 %, Lampenhammer-Fallen, Lichterkette–Funkenpistole, Vampirbirne auf S5. Änderungen erst nach OK des Spielers.

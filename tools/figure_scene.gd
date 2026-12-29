@@ -1,10 +1,12 @@
 extends Node
 ## Spielszene für den Grafik-Abgleich (Phase 16, Stufe 3): springt in eine Welle, spawnt die gewünschten Gegner
-## im Ring um den Spieler und speichert Screenshots in echter Größe. Waffen feuern nicht, der Spieler ist unverwundbar.
+## im Ring um den Spieler und speichert Screenshots in echter Größe. Waffen feuern nur mit fire=1, der Spieler ist unverwundbar.
 ## godot --path . res://tools/figure_scene.tscn -- --mute --save=user://shot_figures.json out=<ordner> tag=<name>
 ##   wave=8 enemies=schattenling:6,motte:8 character=standardbirne extra_wait=5 radius=430
 ##   weapons=funkenpistole,kabelpeitsche (Standard: WEAPONS)
 ##   pets=igel,funkenspatz (Begleiter, so viele wie Plätze) towers=lampenturm,heilturm (in einer Reihe über dem Spieler)
+##   shots=0.5,1.3: Zeitpunkte der Screenshots nach dem Spawn (Sekunden)
+##   fire=1: Waffen feuern (Projektile, Treffer, Drops im Bild)
 ##   screen=level_up: Level-up-Auswahl statt Gegnern -> <tag>_level_up.png
 ##   Shop-Bild statt Gegnern: items=kleiner_akku,lupe (Besitz) offers=tesla_spule,supernova (Angebote) -> <tag>_shop.png
 ## Ein Lauf zählt als Admin-Run (keine Freischaltungen/Statistiken).
@@ -19,7 +21,7 @@ const SHOT_TIMES: Array[float] = [0.5, 1.3]
 
 
 func _ready() -> void:
-	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5", "radius": str(RING_RADIUS), "weapons": ",".join(WEAPONS), "items": "", "offers": "", "pets": "", "towers": "", "screen": ""}
+	var args: Dictionary = {"out": "", "tag": "szene", "wave": "8", "enemies": "", "character": "standardbirne", "extra_wait": "5", "radius": str(RING_RADIUS), "weapons": ",".join(WEAPONS), "items": "", "offers": "", "pets": "", "towers": "", "screen": "", "fire": "0", "shots": ""}
 	for arg: String in OS.get_cmdline_user_args():
 		if "=" in arg and not arg.begins_with("--"):
 			args[arg.get_slice("=", 0)] = arg.get_slice("=", 1)
@@ -37,7 +39,8 @@ func _ready() -> void:
 	var slots: Node = player.get("weapon_slots")
 	for path: String in String(args["weapons"]).split(",", false):
 		slots.call("add_weapon", load("res://data/weapons/%s.tres" % path), 1)
-	slots.process_mode = Node.PROCESS_MODE_DISABLED
+	if args["fire"] != "1":
+		slots.process_mode = Node.PROCESS_MODE_DISABLED
 	var pet_slots: Node = player.get("pet_slots")
 	for id: String in String(args["pets"]).split(",", false):
 		if not pet_slots.call("is_full"):
@@ -67,10 +70,15 @@ func _ready() -> void:
 		manager.call("spawn_enemy", load("res://data/enemies/%s.tres" % spawns[index]), center + Vector2.from_angle(angle + 0.5) * (float(args["radius"]) + RING_STEP * (index % 3)))
 	var elapsed: float = 0.0
 	var shot: int = 0
-	while shot < SHOT_TIMES.size():
+	var times: Array[float] = SHOT_TIMES.duplicate()
+	if args["shots"] != "":
+		times.clear()
+		for value: String in String(args["shots"]).split(",", false):
+			times.append(float(value))
+	while shot < times.size():
 		await get_tree().process_frame
 		elapsed += get_process_delta_time()
-		if elapsed >= SHOT_TIMES[shot]:
+		if elapsed >= times[shot]:
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s/%s_%d.png" % [args["out"], args["tag"], shot])
 			shot += 1
