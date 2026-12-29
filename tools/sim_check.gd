@@ -15,7 +15,8 @@ extends Node
 ## Aufruf: godot --headless --path . res://tools/sim_check.tscn -- [weapons] [crowd] [waves] [spannung=0]
 ## (ohne Angabe alles außer "field"; "crowd" nur die Mehrfachtreffer; spacing=88 für eine lockerere Gruppe;
 ## "field" nur die Messung in echten Wellen, etwa 20 Minuten; "field --apply" schreibt data/config/sim_calibration.tres;
-## "field weapons=a,b --set ..." misst nur diese Waffen mit geänderten Werten, ohne zu speichern)
+## "field weapons=a,b --set ..." misst nur diese Waffen mit geänderten Werten, ohne zu speichern;
+## "field weapons=a,b --add" trägt die Messwerte dieser Waffen in die bestehende Kalibrierung ein)
 ## Spieltempo x SPEED mit ebenso vielen Physikschritten mehr, damit jeder Schritt gleich lang bleibt wie im Spiel.
 
 const MAIN_SCENE: String = "res://scenes/world/main.tscn"
@@ -201,6 +202,13 @@ func _check_field(difficulty: DifficultyData) -> void:
 	if "--apply" in OS.get_cmdline_user_args() and _only_weapons.is_empty():
 		var err: Error = ResourceSaver.save(table, CharacterSim.CALIBRATION_PATH)
 		print("Kalibrierung gespeichert: %s (%s)" % [CharacterSim.CALIBRATION_PATH, error_string(err)])
+	elif "--add" in OS.get_cmdline_user_args() and not _only_weapons.is_empty():
+		# Neue Waffen nachtragen, ohne die übrigen Messwerte zu ändern
+		var existing: SimCalibration = CharacterSim.calibration()
+		for id: StringName in table.targets:
+			existing.targets[id] = table.targets[id]
+		var err: Error = ResourceSaver.save(existing, CharacterSim.CALIBRATION_PATH)
+		print("Kalibrierung ergänzt: %s (%s)" % [CharacterSim.CALIBRATION_PATH, error_string(err)])
 
 
 ## Brand rechnet der Simulator getrennt: für die Messung eine Kopie der Waffe ohne Brand.

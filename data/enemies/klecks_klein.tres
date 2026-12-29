@@ -5,12 +5,14 @@
 [ext_resource type="Texture2D" path="res://art/enemies/klecks_klein.svg" id="3_tex"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/klecks_klein_blink.svg" id="fig_blink"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/klecks_klein_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/allies/servants/klecks_klein.svg" id="servant_tex"]
 
 [sub_resource type="Resource" id="Resource_beh"]
 script = ExtResource("1_beh")
 
 [resource]
 script = ExtResource("2_data")
+servant_texture = ExtResource("servant_tex")
 counter_key = "COUNTER_ENEMY_KLECKS_KLEIN"
 behavior_key = "BEHAVIOR_ENEMY_KLECKS_KLEIN"
 lore_text = "LORE_ENEMY_KLECKS_KLEIN"

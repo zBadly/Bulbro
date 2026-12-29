@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_effect.gd" id="1_eff"]
+[ext_resource type="Script" path="res://scripts/data/stat_modifier.gd" id="2_mod"]
+[ext_resource type="Script" path="res://scripts/data/stat_effect.gd" id="3_stat"]
+[ext_resource type="Texture2D" path="res://art/items/zebrastreifen.svg" id="4_icon"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="5_item"]
+
+[sub_resource type="Resource" id="Mod_0"]
+script = ExtResource("2_mod")
+stat = &"speed"
+value = 6.0
+
+[sub_resource type="Resource" id="Mod_1"]
+script = ExtResource("2_mod")
+stat = &"armor"
+value = 3.0
+
+[sub_resource type="Resource" id="Mod_2"]
+script = ExtResource("2_mod")
+stat = &"dodge"
+value = 3.0
+
+[sub_resource type="Resource" id="Effect_0"]
+script = ExtResource("3_stat")
+modifiers = Array[ExtResource("2_mod")]([SubResource("Mod_0"), SubResource("Mod_1"), SubResource("Mod_2")])
+
+[resource]
+script = ExtResource("5_item")
+lore_text = "LORE_ITEM_ZEBRASTREIFEN"
+id = &"zebrastreifen"
+name_key = "ITEM_ZEBRASTREIFEN"
+tier = 3
+icon = ExtResource("4_icon")
+price = 70
+tags = Array[StringName]([&"speed"])
+effects = Array[ExtResource("1_eff")]([SubResource("Effect_0")])

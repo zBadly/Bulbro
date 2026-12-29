@@ -1406,3 +1406,73 @@ PHASE_NAME_ENEMY_ZERRSPIEGEL_1,Spiegelwand,Mirror Wall
 PHASE_ENEMY_ZERRSPIEGEL_1,Vier Scherben kreisen um ihn und werfen jedes zweite Projektil auf dich zurück; dazu feuert er Fächer.,Four shards circle it and throw every second projectile back at you; it also fires fans.
 PHASE_NAME_ENEMY_ZERRSPIEGEL_2,Scherbenbild,Shard Image
 PHASE_ENEMY_ZERRSPIEGEL_2,"Ruft zwei Spiegelbilder ohne Schatten herbei, die beim ersten Treffer zu Splitterringen zerplatzen; nach einer Pause kommen neue.",Summons two shadowless reflections that shatter into splinter rings on the first hit; new ones follow after a pause.
+WEAPON_TOTENGLOCKE,Totenglocke,Death Knell
+LORE_WEAPON_TOTENGLOCKE,"Läutet für die, die gleich wieder aufstehen.",Tolls for those about to get back up.
+WEAPON_BRENNLINSE,Brennlinse,Burning Lens
+LORE_WEAPON_BRENNLINSE,"Sonnenschein, gebündelt und schlecht gelaunt.","Sunshine, focused and in a bad mood."
+WEAPON_PULSE,"Glockenschlag: trifft alle Gegner im Radius um dich, %d %% langsamer für %s s","Knell: hits all enemies in a radius around you, %d %% slower for %s s"
+WEAPON_BEAM,Dauerstrahl: +%d %% Krit je Treffer in Folge auf dasselbe Ziel (bis +%d %%),Continuous beam: +%d %% crit per consecutive hit on the same target (up to +%d %%)
+CHAR_GRABLICHT,Grablicht,Grave Light
+LORE_CHAR_GRABLICHT,Brennt still auf dem Friedhof. Bis jemand die Ruhe stört.,Burns quietly in the graveyard. Until someone disturbs the peace.
+TIP_CHAR_GRABLICHT,"Jeder Kill kann ein Diener werden: Lass zuerst starke Gegner wie Klötze und Hetzer fallen. Strom macht deine Diener stärker, Waffen bleiben schwächer.",Every kill can become a servant: take down strong enemies like Blocks and Chasers first. Elemental makes your servants stronger; weapons stay weaker.
+CHAR_SIGNALFEUER,Signalfeuer,Signal Fire
+LORE_CHAR_SIGNALFEUER,Hat nur ein Licht. Aber was für eins.,Has only one light. But what a light.
+TIP_CHAR_SIGNALFEUER,"Eine Waffe, dafür riesig: Kaufe Kopien deiner Waffe bis Tier IV, danach wird jede weitere zu Überladung (+15 % Schaden).","One weapon, but huge: buy copies of it up to tier IV; every further copy becomes Overload (+15 % damage)."
+CHAR_BRENNGLAS,Brennglas,Burning Glass
+LORE_CHAR_BRENNGLAS,Bringt die Dinge auf den Punkt. Auf einen sehr heißen Punkt.,Gets straight to the point. A very hot point.
+TIP_CHAR_BRENNGLAS,"Ohne Krit triffst du schwach: Sammle Krit, bis er über 100 % steigt; der Rest wird zu Krit-Schaden. Bleib auf einem Ziel, um Brennpunkte auszunutzen.",Without crits you hit weakly: stack crit until it passes 100 %; the rest becomes crit damage. Stay on one target to exploit focus points.
+CHAR_HOCHVOLTBIRNE,Hochvoltbirne,High-Voltage Bulb
+LORE_CHAR_HOCHVOLTBIRNE,Steht unter Spannung. Und will mehr davon.,Under high tension. And wants more of it.
+TIP_CHAR_HOCHVOLTBIRNE,"Jede Welle wird stärker, für dich und die Gegner: Baue früh Rüstung und Heilung auf, damit dich die späten Wellen nicht überrollen.","Every wave gets stronger, for you and the enemies: build armor and healing early so the late waves don't overrun you."
+CHAR_AMPEL,Ampel,Traffic Light
+LORE_CHAR_AMPEL,Hält sich an die Regeln. Ihre eigenen.,Follows the rules. Its own.
+TIP_CHAR_AMPEL,Grün: laufen und schießen. Gelb: Abstand halten und kritisch treffen. Rot: stehen bleiben und hart zuschlagen.,Green: run and shoot. Yellow: keep your distance and crit. Red: stand your ground and hit hard.
+HINT_GRABLICHT_SEELENLATERNE,Zielsuchend und Strom-skaliert wie deine Diener; sichere Kills aus der Ferne.,Homing and elemental-scaled like your servants; safe kills from afar.
+HINT_GRABLICHT_DORNENRANKE,"Hält Gegner fest, damit deine Diener sie erreichen.",Roots enemies so your servants can reach them.
+HINT_GRABLICHT_TOTENGLOCKE,"Trifft alles um dich und bremst es; ideal, wenn die Diener vorne kämpfen.",Hits everything around you and slows it; ideal while your servants fight up front.
+HINT_SIGNALFEUER_FUNKENPISTOLE,"Schnell und günstig auf Tier IV, aber wenig Schaden pro Schuss.","Fast and cheap to tier IV, but little damage per shot."
+HINT_SIGNALFEUER_TASCHENLAMPENSTRAHL,Durchschlägt alles und profitiert voll von +150 Reichweite.,Pierces everything and fully profits from +150 range.
+HINT_SIGNALFEUER_LEUCHTRAKETE,"Explosionen räumen Schwärme ab, die eine Waffe allein sonst überrennen.",Explosions clear swarms that would otherwise overrun a single weapon.
+HINT_SIGNALFEUER_LAMPENHAMMER,"Riesiger Schaden, aber Nahkampf bekommt nur die halbe Reichweite.","Huge damage, but melee only gets half of the range."
+HINT_BRENNGLAS_GLASSCHERBE,Hoher Krit-Multiplikator; jeder Krit-Punkt zählt doppelt.,High crit multiplier; every point of crit counts double.
+HINT_BRENNGLAS_LASERPOINTER,Viele schnelle Treffer setzen und nutzen Brennpunkte.,Many fast hits set and use focus points.
+HINT_BRENNGLAS_BRENNLINSE,"Je länger auf einem Ziel, desto sicherer der Krit.","The longer on one target, the surer the crit."
+HINT_HOCHVOLTBIRNE_BLITZWERFER,Ketten erreichen die zusätzlichen Gegner.,Chains reach the extra enemies.
+HINT_HOCHVOLTBIRNE_PRISMA,"Mehrere Strahlen für mehr Gegner, wächst mit Strom.","Several beams for more enemies, grows with elemental."
+HINT_HOCHVOLTBIRNE_LAMPENHAMMER,"Hoher Schaden pro Schlag, aber -2 Rüstung schmerzt im Nahkampf.","High damage per swing, but -2 armor hurts in melee."
+HINT_AMPEL_FUNKENPISTOLE,Profitiert in Grün vom Angriffstempo und in Gelb von der Reichweite.,Profits from attack speed in green and range in yellow.
+HINT_AMPEL_KABELPEITSCHE,"Reichweite für die gelbe Phase, Schwung für die rote.","Reach for the yellow phase, swing for the red one."
+HINT_AMPEL_LAMPENHAMMER,In Rot ein Fels: +40 % Schaden und +5 Rüstung beim Standhalten.,A rock in red: +40 % damage and +5 armor while holding your ground.
+EFFECT_SERVANTS,"Getötete Gegner stehen als Diener auf: %d %% ihres Kontaktschadens %s, unverwundbar, bleiben über Wellen; höchstens %d, ein stärkerer ersetzt den schwächsten (keine Elites und Bosse)","Slain enemies rise as servants: %d %% of their contact damage %s, invulnerable, stay between waves; at most %d, a stronger one replaces the weakest (no elites or bosses)"
+EFFECT_WEAPON_DAMAGE,Waffenschaden %+d %%,Weapon damage %+d %%
+EFFECT_CRIT_FOCUS,"Krit über 100 %% wird 1:1 zu Krit-Schaden; ein Krit macht das Ziel %s s lang zum Brennpunkt (nächster Krit darauf +%d %%); Treffer ohne Krit -%d %% Schaden","Crit above 100 %% turns 1:1 into crit damage; a crit marks the target as a focus point for %s s (next crit on it +%d %%); non-crit hits -%d %% damage"
+EFFECT_WAVE_STACK,"Zu Beginn jeder Welle +1 Überlast (höchstens %d), je Stufe: %s","At the start of each wave +1 Overload (max %d), per stack: %s"
+EFFECT_STANCE_CYCLE,Wechselt alle %s s die Phase:,Changes phase every %s s:
+AMPEL_GRUEN,Grün,Green
+AMPEL_GELB,Gelb,Yellow
+AMPEL_ROT,Rot,Red
+CHAR_RULE_NO_SETS,Keine Set-Boni,No set bonuses
+CHAR_RULE_OVERLOAD,Jede weitere Kopie einer Tier-IV-Waffe: +%d %% Schaden (Überladung),Every further copy of a tier IV weapon: +%d %% damage (Overload)
+CHALLENGE_19,Einen Run auf Spannung %s gewinnen,Win a run on Tension %s
+CHALLENGE_28,Mit %s Welle %s erreichen,"With %s, reach wave %s"
+CHALLENGE_29,"Welle %s erreichen, ohne je mehr als eine Waffe zu tragen",Reach wave %s without ever carrying more than one weapon
+CHALLENGE_30,In einem Run %s %% Krit erreichen,Reach %s %% crit in one run
+CHALLENGE_31,"Einen Run gewinnen, in dem du gleichzeitig Waffen aus %s verschiedenen Klassen trägst",Win a run carrying weapons from %s different classes at once
+ITEM_GRABGESTECK,Grabgesteck,Grave Wreath
+LORE_ITEM_GRABGESTECK,Immergrün. Wie die Diener.,Evergreen. Like the servants.
+ITEM_NEBELHORN,Nebelhorn,Foghorn
+LORE_ITEM_NEBELHORN,"Weit zu hören, noch weiter zu spüren.","Heard from afar, felt from even farther."
+ITEM_SAMMELLINSE,Sammellinse,Converging Lens
+LORE_ITEM_SAMMELLINSE,Alles Licht auf einen Punkt. Genau da.,All the light on one point. Right there.
+ITEM_STARKSTROMKABEL,Starkstromkabel,Power Cable
+LORE_ITEM_STARKSTROMKABEL,"Nicht in die Steckdose. Doch, genau da rein.","Don't plug it in. Yes, right there."
+ITEM_ZEBRASTREIFEN,Zebrastreifen,Crosswalk
+LORE_ITEM_ZEBRASTREIFEN,"Erst links, dann rechts, dann zuschlagen.","Look left, look right, then strike."
+ACH_TOTENWACHE,Totenwache,Night Watch
+ACH_TOTENWACHE_DESC,Führe {value} Verbündete gleichzeitig in einem Run.,Lead {value} allies at once in one run.
+ACH_UEBERLADEN,Überladen,Overloaded
+ACH_UEBERLADEN_DESC,Lade eine Tier-IV-Waffe {value}-mal über.,Overload a tier IV weapon {value} times.
+ACH_BRENNPUNKT,Brennpunkt,Focal Point
+ACH_BRENNPUNKT_DESC,Erreiche {value} % Krit in einem Run.,Reach {value} % crit in one run.
+ACH_KURZSCHLUSS,Kurzschluss,Short Circuit
+ACH_KURZSCHLUSS_DESC,Erreiche {value} Stufen Überlast.,Reach {value} stacks of Overload.

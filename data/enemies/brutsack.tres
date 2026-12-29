@@ -6,12 +6,14 @@
 [ext_resource type="Texture2D" path="res://art/enemies/brutsack.svg" id="4_8enar"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/brutsack_blink.svg" id="fig_blink"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/brutsack_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/allies/servants/brutsack.svg" id="servant_tex"]
 
 [sub_resource type="Resource" id="Resource_7g28i"]
 script = ExtResource("1_06nx6")
 
 [resource]
 script = ExtResource("3_tgkiu")
+servant_texture = ExtResource("servant_tex")
 counter_key = "COUNTER_ENEMY_BRUTSACK"
 behavior_key = "BEHAVIOR_ENEMY_BRUTSACK"
 lore_text = "LORE_ENEMY_BRUTSACK"

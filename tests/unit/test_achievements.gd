@@ -4,7 +4,7 @@ extends GutTest
 
 const TEST_PATH: String = "user://test_achievements.json"
 const STATS_SCENE: PackedScene = preload("res://scenes/ui/stats_screen.tscn")
-const ACHIEVEMENT_COUNT: int = 45
+const ACHIEVEMENT_COUNT: int = 49
 const IRRLICHT: CharacterData = preload("res://data/characters/irrlicht.tres")
 const TOWERS: TowerConfig = preload("res://data/config/tower_config.tres")
 const SHOP: ShopConfig = preload("res://data/config/shop_config.tres")

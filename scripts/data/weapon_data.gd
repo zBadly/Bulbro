@@ -38,6 +38,19 @@ const MAX_TIER: int = 4
 @export var damage_per_same_weapon: float = 0.0
 ## Baut zu Beginn jeder Welle diese Struktur (Schraubenzieher -> Lampenturm).
 @export var structure: StructureData
+## Glockenschlag (Totenglocke): Jeder Angriff ist ein Ring um den Spieler, der alle Gegner in Reichweite trifft und
+## um `pulse_slow_pct` % für `pulse_slow_duration` Sekunden verlangsamt.
+@export var pulse_ring: bool = false
+@export var pulse_slow_pct: float = 0.0
+@export var pulse_slow_duration: float = 0.0
+@export var pulse_color: Color = Color.WHITE
+## Dauerstrahl (Brennlinse): trifft das Ziel direkt ohne Projektil. Jeder Treffer auf dasselbe Ziel erhöht die
+## Krit-Chance um `beam_crit_per_hit` (0..1), höchstens `beam_crit_max`; ein Zielwechsel setzt zurück.
+@export var beam: bool = false
+@export var beam_crit_per_hit: float = 0.0
+@export var beam_crit_max: float = 0.0
+@export var beam_color: Color = Color.WHITE
+@export var beam_width: float = 0.0
 
 
 func is_melee() -> bool:

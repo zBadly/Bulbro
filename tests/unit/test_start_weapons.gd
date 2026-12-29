@@ -26,6 +26,12 @@ const EXPECTED: Dictionary[StringName, Array] = {
 	&"stroboskop": [&"laserpointer", &"prisma", &"taschenlampenstrahl"],
 	&"vampirbirne": [&"glasscherbe", &"kabelpeitsche", &"funkenfaust"],
 	&"spiegelkugel": [&"prisma", &"glasscherbe", &"laserpointer"],
+	# Phase 16, Stufe 2, Etappe 1
+	&"grablicht": [&"seelenlaterne", &"dornenranke", &"totenglocke"],
+	&"signalfeuer": [&"funkenpistole", &"taschenlampenstrahl", &"leuchtrakete", &"lampenhammer"],
+	&"brennglas": [&"glasscherbe", &"laserpointer", &"brennlinse"],
+	&"hochvoltbirne": [&"blitzwerfer", &"prisma", &"lampenhammer"],
+	&"ampel": [&"funkenpistole", &"kabelpeitsche", &"lampenhammer"],
 }
 
 

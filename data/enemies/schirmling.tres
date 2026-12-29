@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://art/enemies/schirmling_schirm.svg" id="4_shield"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/schirmling_blink.svg" id="fig_blink"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/schirmling_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/allies/servants/schirmling.svg" id="servant_tex"]
 
 [sub_resource type="Resource" id="Resource_beh"]
 script = ExtResource("1_beh")
@@ -16,6 +17,7 @@ shield_offset = 30.0
 
 [resource]
 script = ExtResource("2_data")
+servant_texture = ExtResource("servant_tex")
 counter_key = "COUNTER_ENEMY_SCHIRMLING"
 behavior_key = "BEHAVIOR_ENEMY_SCHIRMLING"
 lore_text = "LORE_ENEMY_SCHIRMLING"

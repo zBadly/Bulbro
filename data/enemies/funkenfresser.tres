@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://art/enemies/funkenfresser.svg" id="3_tex"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/funkenfresser_blink.svg" id="fig_blink"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/funkenfresser_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/allies/servants/funkenfresser.svg" id="servant_tex"]
 
 [sub_resource type="Resource" id="Resource_beh"]
 script = ExtResource("1_beh")
@@ -20,6 +21,7 @@ retarget_interval = 0.4
 
 [resource]
 script = ExtResource("2_data")
+servant_texture = ExtResource("servant_tex")
 counter_key = "COUNTER_ENEMY_FUNKENFRESSER"
 behavior_key = "BEHAVIOR_ENEMY_FUNKENFRESSER"
 lore_text = "LORE_ENEMY_FUNKENFRESSER"

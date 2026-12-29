@@ -50,6 +50,7 @@ static func capture(player: Player) -> Dictionary:
 		"run_stats": run.to_dict(),
 		"admin_used": GameState.admin.used,
 		"souls": GameState.souls.souls,
+		"servants": Array(GameState.servants).map(func(id: StringName) -> String: return String(id)),
 		"shop": GameState.shop.to_dict(),
 		"endless": GameState.endless,
 		"endless_start_wave": GameState.endless_start_wave,
@@ -83,6 +84,9 @@ static func restore_state(data: Dictionary) -> void:
 	GameState.run_stats = RunStats.from_dict(data["run_stats"])
 	GameState.admin.used = bool(data.get("admin_used", false))
 	GameState.souls.souls = int(data.get("souls", 0))
+	GameState.servants.clear()
+	for id: Variant in data.get("servants", []):
+		GameState.servants.append(StringName(str(id)))
 	GameState.shop.load_dict(data["shop"])
 	GameState.endless = bool(data.get("endless", false))
 	GameState.endless_start_wave = int(data.get("endless_start_wave", 0))

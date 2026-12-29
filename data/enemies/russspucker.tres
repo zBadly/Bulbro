@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://art/enemies/russspucker.svg" id="4_ia51j"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/russspucker_blink.svg" id="fig_blink"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/russspucker_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/allies/servants/russspucker.svg" id="servant_tex"]
 
 [sub_resource type="Resource" id="Resource_s6xt0"]
 script = ExtResource("2_s0vv7")
@@ -19,6 +20,7 @@ projectile_texture = ExtResource("1_pfque")
 
 [resource]
 script = ExtResource("3_1qpvf")
+servant_texture = ExtResource("servant_tex")
 counter_key = "COUNTER_ENEMY_RUSSSPUCKER"
 behavior_key = "BEHAVIOR_ENEMY_RUSSSPUCKER"
 lore_text = "LORE_ENEMY_RUSSSPUCKER"

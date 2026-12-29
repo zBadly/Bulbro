@@ -26,6 +26,8 @@ const AIM_STICK_DEADZONE: float = 0.3
 ## Effekt-Blitz (Stroboskop): Lichtstärke kurz mal diesem Faktor.
 const EFFECT_LIGHT_BOOST: float = 2.5
 ## Wie schnell das Licht beim Dimmen nachzieht (Anteil der vollen Energie pro Sekunde).
+## Ab so vielen Brennpunkt-Einträgen werden abgelaufene entfernt.
+const FOCUS_MARK_CLEANUP: int = 64
 const LIGHT_DIM_RATE: float = 3.0
 
 @export var config: PlayerConfig
@@ -72,6 +74,16 @@ var preview: bool = false
 
 ## Schwächungen durch Gegner (Lichtfresser: Reichweite, Teer: Tempo).
 var debuffs: PlayerDebuffs = PlayerDebuffs.new()
+## Brennglas: Krit-Regeln für Waffentreffer (null = normale Regeln).
+var crit_focus: CritFocusEffect
+## Faktor auf allen Waffenschaden (Grablicht: 0,8).
+var weapon_damage_factor: float = 1.0
+## Hochvoltbirne: Stapel je Welle, als dynamische Modifikatoren in update_weapon_modifiers.
+var wave_stack_effects: Array[WaveStackEffect] = []
+## Ampel: Modifikatoren der aktuellen Phase.
+var _stance_modifiers: Array[StatModifier] = []
+## Brennpunkt-Markierungen: Instanz-ID des Ziels -> Ablaufzeit (in _elapsed).
+var _focus_marks: Dictionary[int, float] = {}
 ## Zusätzliche Bewegung von außen in diesem Bild (Sog des Nachtschlunds), wird nach der Bewegung geleert.
 var _push_velocity: Vector2 = Vector2.ZERO
 var _set_modifiers: Array[StatModifier] = []
@@ -267,6 +279,10 @@ func _apply_character_rules(data: CharacterData) -> void:
 	if data.weapon_slots > 0:
 		weapon_slots.max_slots = data.weapon_slots
 	set_bonus_multiplier = data.set_bonus_multiplier.duplicate()
+	if data.no_set_bonuses:
+		for weapon_class: StringName in WeaponClasses.ALL:
+			set_bonus_multiplier[weapon_class] = 0.0
+	weapon_slots.overload_pct = data.overload_damage_pct
 	_applying_origin = DamageSource.character(data.id)
 	for effect: ItemEffect in data.effects:
 		_apply_character_effect(effect)
@@ -288,10 +304,15 @@ func rebuild() -> void:
 	class_bonuses.clear()
 	per_weapon_effects.clear()
 	standing_still_modifiers.clear()
+	wave_stack_effects.clear()
+	_stance_modifiers = []
+	weapon_damage_factor = 1.0
+	weapon_slots.overload_pct = 0.0
 	_still_active = false
 	low_hp_effects.clear()
 	_low_hp_active.clear()
 	rules.clear()
+	crit_focus = null
 	lifesteal_interval_factor = 1.0
 	set_bonus_multiplier.clear()
 	_set_modifiers = []
@@ -447,6 +468,8 @@ func update_weapon_modifiers() -> void:
 	var weapon_count: int = weapon_slots.get_weapons().size()
 	for effect: PerWeaponStatEffect in per_weapon_effects:
 		new_mods.append(StatModifier.create(effect.stat, effect.value_per_weapon * weapon_count))
+	for effect: WaveStackEffect in wave_stack_effects:
+		new_mods.append_array(effect.modifiers_for(effect.stacks()))
 	stats.remove_modifiers(_set_modifiers)
 	_set_modifiers = new_mods
 	stats.add_modifiers(new_mods)
@@ -555,6 +578,7 @@ func _track_run() -> void:
 	run.max_damage_pct = maxf(run.max_damage_pct, stats.get_stat(Stats.DAMAGE_PCT))
 	run.max_speed_pct = maxf(run.max_speed_pct, stats.get_stat(Stats.SPEED))
 	run.max_elemental = maxf(run.max_elemental, stats.get_stat(Stats.ELEMENTAL_DMG))
+	run.max_crit_pct = maxi(run.max_crit_pct, floori(stats.get_stat(Stats.CRIT_CHANCE)))
 	var ids: Dictionary[StringName, bool] = {}
 	var classes: Dictionary[StringName, int] = {}
 	for weapon: Weapon in weapon_slots.get_weapons():
@@ -564,6 +588,7 @@ func _track_run() -> void:
 		for weapon_class: StringName in weapon.data.classes:
 			classes[weapon_class] = classes.get(weapon_class, 0) + 1
 	run.max_distinct_weapons = maxi(run.max_distinct_weapons, ids.size())
+	run.max_classes = maxi(run.max_classes, classes.size())
 	run.max_weapons = maxi(run.max_weapons, weapon_slots.get_weapons().size())
 	run.max_class_weapons = maxi(run.max_class_weapons, classes.values().max() if not classes.is_empty() else 0)
 
@@ -618,3 +643,43 @@ func _on_stats_changed() -> void:
 	_known_max_hp = new_max
 	hp_changed.emit(current_hp, new_max)
 	_track_run()
+
+
+## Brennpunkt setzen (Brennglas).
+func set_focus_mark(target: Object, duration: float) -> void:
+	_focus_marks[target.get_instance_id()] = _elapsed + duration
+
+
+## true, wenn das Ziel gerade als Brennpunkt markiert ist; die Markierung wird dabei verbraucht.
+func consume_focus_mark(target: Object) -> bool:
+	var id: int = target.get_instance_id()
+	var until: float = _focus_marks.get(id, -INF)
+	_focus_marks.erase(id)
+	if _focus_marks.size() > FOCUS_MARK_CLEANUP:
+		for key: int in _focus_marks.keys():
+			if _focus_marks[key] < _elapsed:
+				_focus_marks.erase(key)
+	return until >= _elapsed
+
+
+## Ampel: ersetzt die Modifikatoren der bisherigen Phase.
+func set_stance_modifiers(mods: Array[StatModifier]) -> void:
+	stats.remove_modifiers(_stance_modifiers)
+	_stance_modifiers = mods
+	stats.add_modifiers(mods)
+
+
+## Wechselt das Aussehen (Ampel-Phasen); leere Bilder lassen die Animation weg.
+func set_figure(base: Texture2D, frames: Array[Texture2D], blink: Texture2D) -> void:
+	_sprite.texture = base
+	_animator.setup(base, frames, blink)
+
+
+## Signalfeuer: eine weitere Kopie der Tier-IV-Waffe wird zu Überladung (+Schaden für den Rest des Runs).
+func add_overload(pct: float) -> void:
+	add_run_modifier(StatModifier.create(Stats.DAMAGE_PCT, pct))
+	GameState.run_stats.overloads += 1
+
+
+func get_figure_sprite() -> Sprite2D:
+	return _sprite

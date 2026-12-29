@@ -25,6 +25,8 @@ const BOUNCE_FACTOR: float = 0.5
 const CHAIN_FACTOR: float = 0.8
 const EXPLOSION_FACTOR: float = 2.5
 const SWING_FACTOR: float = 1.5
+## Glockenschlag (Ring um den Spieler) trifft wie eine Explosion mehrere Gegner.
+const PULSE_FACTOR: float = 2.5
 
 # Bewertung: Build-DPS / benötigte DPS
 const TOO_HARD: float = 0.8
@@ -99,6 +101,8 @@ static func targets_per_attack(weapon: WeaponData, t: WeaponTierStats) -> float:
 		factor *= EXPLOSION_FACTOR
 	if weapon.kind == WeaponData.Kind.SWING:
 		factor *= SWING_FACTOR
+	if weapon.pulse_ring:
+		factor *= PULSE_FACTOR
 	return factor
 
 

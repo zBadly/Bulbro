@@ -4,7 +4,7 @@
 
 Ohne Ordner landen die Figuren im Spiel (art/<art>/, z. B. art/enemies, art/items) samt Animationsbildern, mit
 Ordner unter <ordner>/<art>/. Charaktere, Waffen, Items sowie Begleiter und Bauten stehen in
-tools/figures_characters.py, figures_enemies.py (neue Gegner aus Stufe 2), figures_weapons.py, figures_items.py, figures_pets.py, figures_ui.py und figures_fx.py (Pickups, Kristall, Effekte). Mit --parts zusätzlich je Teil eine eigene SVG (gleiche Größe,
+tools/figures_characters.py, figures_characters2.py (Etappe-1-Charaktere), figures_enemies.py (neue Gegner aus Stufe 2), figures_weapons.py, figures_items.py, figures_pets.py, figures_ui.py und figures_fx.py (Pickups, Kristall, Effekte). Mit --parts zusätzlich je Teil eine eigene SVG (gleiche Größe,
 deckungsgleich), damit juice.gd später einzelne Teile animieren kann (Blinzeln, Wackeln).
 Licht kommt von oben links: Schattenseite unten rechts, Glanzlicht oben links.
 """
@@ -17,6 +17,7 @@ import sys
 
 from figure_kit import INK, Figure, blob, ellipse_points, mirror
 import figures_characters
+import figures_characters2
 import figures_enemies
 import figures_fx
 import figures_items
@@ -977,7 +978,7 @@ def finsternis():
 
 FIGURES = [standardbirne, schattenling, rammkaefer, russspucker, flackerer, motte, kolbengolem, dimmer,
            brutsack, funkendieb, helmmotte, hetzer, russschuetze, schattenklotz, verstaerker, training_dummy,
-           russmutter, schattenweber, finsternis] + figures_characters.CHARACTERS + figures_weapons.WEAPONS
+           russmutter, schattenweber, finsternis] + figures_characters.CHARACTERS + figures_characters2.CHARACTERS + figures_weapons.WEAPONS
 FIGURES += figures_items.ITEMS + figures_pets.PETS + figures_pets.STRUCTURES
 FIGURES += figures_ui.STATS + figures_ui.BADGES + figures_ui.SYMBOLS
 FIGURES += figures_fx.PICKUPS + figures_fx.WORLD + figures_fx.FX
@@ -986,7 +987,7 @@ FIGURES += figures_enemies.ENEMIES
 
 # Ablageort im Projekt je Figur (art/<ordner>/<name>.svg, Animationsbilder in art/<ordner>/anim/).
 FOLDER = {"standardbirne": "characters"}
-FOLDER.update({make.__name__: "characters" for make in figures_characters.CHARACTERS})
+FOLDER.update({make.__name__: "characters" for make in figures_characters.CHARACTERS + figures_characters2.CHARACTERS})
 # Waffen, Items, Begleiter und Bauten nach Erzeugerfunktion, weil Item-Icons und Bauten gleich heißen (flammenturm ...).
 FOLDER_BY_MAKE = {make: "weapons" for make in figures_weapons.WEAPONS}
 FOLDER_BY_MAKE.update({make: "items" for make in figures_items.ITEMS})
@@ -1030,6 +1031,7 @@ WOBBLE = {
     "finsternis": {"arms": "translate(130 124) scale(1.04 0.97) translate(-130 -124)", "crown": "translate(0 -1.5)"},
 }
 WOBBLE.update(figures_characters.WOBBLE)
+WOBBLE.update(figures_characters2.WOBBLE)
 WOBBLE.update(figures_enemies.WOBBLE)
 BLINK_COLOR.update(figures_enemies.BLINK_COLOR)
 WOBBLE.update(figures_pets.WOBBLE)

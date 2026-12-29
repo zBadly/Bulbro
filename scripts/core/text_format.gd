@@ -93,6 +93,10 @@ static func character_special_lines(character: CharacterData) -> PackedStringArr
 		lines.append(t("CHAR_RULE_NO_MELEE"))
 	for weapon_class: StringName in character.banned_classes:
 		lines.append(t("CHAR_RULE_BANNED") % t(WeaponClasses.label_key(weapon_class)))
+	if character.no_set_bonuses:
+		lines.append(t("CHAR_RULE_NO_SETS"))
+	if character.overload_damage_pct > 0.0:
+		lines.append(t("CHAR_RULE_OVERLOAD") % roundi(character.overload_damage_pct))
 	for weapon_class: StringName in character.set_bonus_multiplier:
 		lines.append(t("CHAR_RULE_SET_MULT") % [t(WeaponClasses.label_key(weapon_class)), number(character.set_bonus_multiplier[weapon_class])])
 	return lines
@@ -171,4 +175,8 @@ static func weapon_special_lines(weapon: WeaponData, tier: int) -> PackedStringA
 		lines.append(t("WEAPON_PER_SAME") % number(weapon.damage_per_same_weapon))
 	if weapon.structure != null:
 		lines.append(t("WEAPON_STRUCTURE") % t(weapon.structure.name_key))
+	if weapon.pulse_ring:
+		lines.append(t("WEAPON_PULSE") % [roundi(weapon.pulse_slow_pct), number(weapon.pulse_slow_duration)])
+	if weapon.beam:
+		lines.append(t("WEAPON_BEAM") % [roundi(weapon.beam_crit_per_hit * 100.0), roundi(weapon.beam_crit_max * 100.0)])
 	return lines

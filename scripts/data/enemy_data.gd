@@ -61,6 +61,10 @@ extends Resource
 ## Nicht als eigener Eintrag (Teilstücke wie der kleine Klecks stehen beim Hauptgegner).
 @export var hide_in_lexicon: bool = false
 
+@export_group("Grablicht")
+## Aussehen als Diener des Grablichts (Skelett, Ghul oder Geist; tools/make_servants.py). Leer = kann kein Diener werden.
+@export var servant_texture: Texture2D
+
 
 func hp_for_wave(wave: int) -> float:
 	return base_hp + hp_per_wave * maxi(0, wave - 1)

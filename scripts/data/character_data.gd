@@ -32,6 +32,10 @@ enum IdleStyle { BOB, HOVER_FLICKER }
 ## Waffenklassen, die nicht getragen werden können.
 @export var banned_classes: Array[StringName] = []
 @export var no_melee: bool = false
+## Keine Set-Boni für alle Klassen (Signalfeuer).
+@export var no_set_bonuses: bool = false
+## Schaden-% je weiterer Kopie einer Waffe auf Tier IV (Signalfeuer, „Überladung“); 0 = aus.
+@export var overload_damage_pct: float = 0.0
 
 @export_group("Freischaltung")
 ## Von Beginn an spielbar (sonst über eine Challenge).

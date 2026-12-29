@@ -2,8 +2,8 @@ extends GutTest
 ## Lädt jede .tres unter res://data und prüft die Pflichtfelder je Typ.
 
 const DATA_ROOT: String = "res://data"
-const EXPECTED_WEAPONS: int = 22
-const EXPECTED_ITEMS: int = 58
+const EXPECTED_WEAPONS: int = 24
+const EXPECTED_ITEMS: int = 63
 
 
 func _all_resource_paths(dir_path: String) -> PackedStringArray:
@@ -76,7 +76,7 @@ func _check_weapon(w: WeaponData) -> PackedStringArray:
 		if t.base_damage <= 0.0 or t.cooldown <= 0.0 or t.range <= 0.0 or t.price <= 0:
 			p.append("Tier-Werte <= 0")
 			break
-	if w.kind == WeaponData.Kind.RANGED and (w.projectile_texture == null or w.projectile_speed <= 0.0):
+	if w.kind == WeaponData.Kind.RANGED and not w.beam and (w.projectile_texture == null or w.projectile_speed <= 0.0):
 		p.append("Projektil fehlt")
 	return p
 

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://art/enemies/hetzer.svg" id="3_uidvd"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/hetzer_blink.svg" id="fig_blink"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/hetzer_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/allies/servants/hetzer.svg" id="servant_tex"]
 
 [sub_resource type="Resource" id="Resource_8kqwu"]
 script = ExtResource("1_ulmhr")
@@ -14,6 +15,7 @@ acceleration = 45.0
 
 [resource]
 script = ExtResource("2_hp02v")
+servant_texture = ExtResource("servant_tex")
 counter_key = "COUNTER_ENEMY_HETZER"
 behavior_key = "BEHAVIOR_ENEMY_HETZER"
 lore_text = "LORE_ENEMY_HETZER"

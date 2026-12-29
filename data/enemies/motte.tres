@@ -4,12 +4,14 @@
 [ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="2_r0bvq"]
 [ext_resource type="Texture2D" path="res://art/enemies/motte.svg" id="3_oyfrg"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/motte_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/allies/servants/motte.svg" id="servant_tex"]
 
 [sub_resource type="Resource" id="Resource_11g48"]
 script = ExtResource("1_mkjgu")
 
 [resource]
 script = ExtResource("2_r0bvq")
+servant_texture = ExtResource("servant_tex")
 counter_key = "COUNTER_ENEMY_MOTTE"
 behavior_key = "BEHAVIOR_ENEMY_MOTTE"
 lore_text = "LORE_ENEMY_MOTTE"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChallengeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/challenge_data.gd" id="e1"]
+[ext_resource type="Resource" path="res://data/characters/brennglas.tres" id="e2"]
+[ext_resource type="Resource" path="res://data/items/sammellinse.tres" id="e3"]
+
+[resource]
+script = ExtResource("e1")
+id = &"win_brennglas"
+condition = 7
+character = ExtResource("e2")
+reward_item = ExtResource("e3")

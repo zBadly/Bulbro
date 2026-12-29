@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://art/enemies/schattenspringer.svg" id="3_tex"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/schattenspringer_blink.svg" id="fig_blink"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/schattenspringer_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/allies/servants/schattenspringer.svg" id="servant_tex"]
 
 [sub_resource type="Resource" id="Resource_beh"]
 script = ExtResource("1_beh")
@@ -19,6 +20,7 @@ fade_alpha = 0.3
 
 [resource]
 script = ExtResource("2_data")
+servant_texture = ExtResource("servant_tex")
 counter_key = "COUNTER_ENEMY_SCHATTENSPRINGER"
 behavior_key = "BEHAVIOR_ENEMY_SCHATTENSPRINGER"
 lore_text = "LORE_ENEMY_SCHATTENSPRINGER"

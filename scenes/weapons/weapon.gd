@@ -33,6 +33,11 @@ var _attack_info: DamageInfo
 var _hit_ids: Dictionary[int, bool] = {}
 ## Optische Flammenzunge (nur bei WeaponData.flame_tongue)
 var _flame: FlameTongue
+## Dauerstrahl: sichtbare Linie zum Ziel, aktuelles Ziel und Treffer in Folge darauf.
+var _beam_line: Line2D
+var _beam_target_id: int = 0
+var _beam_streak: int = 0
+var _beam_flash_left: float = 0.0
 
 @onready var _sprite: Sprite2D = $Sprite
 @onready var _hitbox: Area2D = $Hitbox
@@ -65,6 +70,19 @@ func _apply_data() -> void:
 	elif not data.flame_tongue and _flame != null:
 		_flame.queue_free()
 		_flame = null
+	if data.beam and _beam_line == null:
+		_beam_line = Line2D.new()
+		_beam_line.top_level = true
+		_beam_line.width = data.beam_width
+		_beam_line.default_color = data.beam_color
+		_beam_line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		_beam_line.end_cap_mode = Line2D.LINE_CAP_ROUND
+		_beam_line.z_index = 1
+		_beam_line.hide()
+		add_child(_beam_line)
+	elif not data.beam and _beam_line != null:
+		_beam_line.queue_free()
+		_beam_line = null
 
 
 ## Kontur in der Tier-Farbe, damit das Tier auch im Getümmel erkennbar ist.
@@ -108,6 +126,7 @@ func _physics_process(delta: float) -> void:
 	if player == null or data == null or player.is_dead:
 		if _flame != null:
 			_flame.set_active(false)
+		_update_beam(delta)
 		return
 	_cooldown_left -= delta
 	if _attacking:
@@ -128,11 +147,16 @@ func _physics_process(delta: float) -> void:
 	else:
 		_aim((_target.get_hit_position() - global_position).angle())
 	_update_flame(_target != null)
+	_update_beam(delta)
 	if _cooldown_left <= 0.0:
 		_cooldown_left = get_cooldown()
 		if not is_clone:
 			player.weapon_attacked.emit(self, _target)
-		if data.kind == WeaponData.Kind.RANGED:
+		if data.pulse_ring:
+			_pulse()
+		elif data.beam:
+			_beam_hit()
+		elif data.kind == WeaponData.Kind.RANGED:
 			_fire()
 		else:
 			_melee()
@@ -196,11 +220,15 @@ func _roll_damage() -> DamageInfo:
 	var t: WeaponTierStats = get_tier_stats()
 	var s: StatSystem = player.stats
 	var base: float = get_base_damage()
-	var crit: bool = not player.has_rule(Player.Rule.NO_CRIT) 		and player.rng.randf() < CombatMath.crit_chance(t.crit_chance, s.get_stat(Stats.CRIT_CHANCE))
+	var chance: float = CombatMath.raw_crit_chance(t.crit_chance, s.get_stat(Stats.CRIT_CHANCE)) + _beam_crit_bonus()
+	var crit: bool = not player.has_rule(Player.Rule.NO_CRIT) and player.rng.randf() < chance
 	var amount: int = CombatMath.weapon_damage(
 		base, CombatMath.scaling_bonus(t.scalings, s), s.get_stat(Stats.DAMAGE_PCT), t.crit_multiplier if crit else 1.0)
-	if damage_factor != 1.0:
-		amount = maxi(CombatMath.MIN_DAMAGE, roundi(amount * damage_factor))
+	var factor: float = damage_factor * player.weapon_damage_factor
+	if player.crit_focus != null:
+		factor *= player.crit_focus.damage_factor(player, _target, crit, chance)
+	if factor != 1.0:
+		amount = maxi(CombatMath.MIN_DAMAGE, roundi(amount * factor))
 	if _bonus_factor != 1.0:
 		amount = maxi(CombatMath.MIN_DAMAGE, roundi(amount * _bonus_factor))
 	var info: DamageInfo = DamageInfo.create(amount, crit, t.knockback + s.get_stat(Stats.KNOCKBACK), self, get_origin())
@@ -265,6 +293,67 @@ func _recoil() -> void:
 	var tween: Tween = create_tween()
 	tween.tween_property(_sprite, "position:x", -COMBAT.recoil_distance, COMBAT.recoil_time * 0.3)
 	tween.tween_property(_sprite, "position:x", 0.0, COMBAT.recoil_time * 0.7)
+
+
+# --- Glockenschlag und Dauerstrahl ---
+
+## Glockenschlag: ein Ring um den Spieler trifft alle Gegner in Reichweite und verlangsamt sie.
+func _pulse() -> void:
+	var center: Vector2 = player.get_center()
+	var radius: float = get_range()
+	var info: DamageInfo = _roll_damage()
+	info.is_area = true
+	Fx.pulse(get_tree(), center, radius, data.pulse_color)
+	AudioManager.play(&"swing")
+	for target: Damageable in Hits.alive_targets(get_tree()):
+		if center.distance_to(target.get_hit_position()) > radius:
+			continue
+		info.knockback_dir = (target.global_position - center).normalized()
+		Hits.apply_weapon_hit(target, info, player, not is_clone)
+		var enemy: Enemy = target as Enemy
+		if enemy != null and enemy.is_alive():
+			enemy.apply_slow(1.0 - data.pulse_slow_pct / CombatMath.PERCENT, data.pulse_slow_duration)
+	_recoil()
+
+
+## Krit-Bonus des Dauerstrahls für das aktuelle Ziel (0 für andere Waffen).
+func _beam_crit_bonus() -> float:
+	if not data.beam:
+		return 0.0
+	return minf(data.beam_crit_max, data.beam_crit_per_hit * _beam_streak)
+
+
+## Dauerstrahl: trifft das Ziel direkt; Treffer in Folge auf dasselbe Ziel erhöhen die Krit-Chance.
+func _beam_hit() -> void:
+	if _target == null or not is_instance_valid(_target):
+		return
+	var id: int = _target.get_instance_id()
+	if id != _beam_target_id:
+		_beam_target_id = id
+		_beam_streak = 0
+	var info: DamageInfo = _roll_damage()
+	info.knockback_dir = (_target.global_position - player.global_position).normalized()
+	_beam_streak += 1
+	_beam_flash_left = COMBAT.recoil_time
+	Hits.apply_weapon_hit(_target, info, player, not is_clone)
+
+
+## Linie zum Ziel, solange eins in Reichweite ist; kurz breiter nach jedem Treffer.
+func _update_beam(delta: float) -> void:
+	if _beam_line == null:
+		return
+	var active: bool = player != null and not player.is_dead and _target != null and is_instance_valid(_target) \
+		and _target.is_alive()
+	_beam_line.visible = active
+	if not active:
+		_beam_streak = 0
+		_beam_target_id = 0
+		return
+	_beam_flash_left = maxf(0.0, _beam_flash_left - delta)
+	var muzzle: Vector2 = global_position + Vector2.from_angle(_aim_angle) * COMBAT.muzzle_offset
+	_beam_line.points = PackedVector2Array([muzzle, _target.get_hit_position()])
+	var heat: float = 1.0 + _beam_crit_bonus() / maxf(data.beam_crit_max, 0.01)
+	_beam_line.width = data.beam_width * heat * (1.5 if _beam_flash_left > 0.0 else 1.0)
 
 
 # --- Nahkampf ---

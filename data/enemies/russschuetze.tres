@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://art/enemies/russschuetze.svg" id="4_tfn7s"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/russschuetze_blink.svg" id="fig_blink"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/russschuetze_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/allies/servants/russschuetze.svg" id="servant_tex"]
 
 [sub_resource type="Resource" id="Resource_0dleb"]
 script = ExtResource("2_nts2d")
@@ -18,6 +19,7 @@ projectile_texture = ExtResource("1_7g2ok")
 
 [resource]
 script = ExtResource("3_w7sa7")
+servant_texture = ExtResource("servant_tex")
 counter_key = "COUNTER_ENEMY_RUSSSCHUETZE"
 behavior_key = "BEHAVIOR_ENEMY_RUSSSCHUETZE"
 lore_text = "LORE_ENEMY_RUSSSCHUETZE"

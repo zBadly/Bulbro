@@ -43,13 +43,11 @@ static func active_count(tree: SceneTree) -> int:
 func _ready() -> void:
 	_material = ShaderMaterial.new()
 	_material.shader = OUTLINE_SHADER
-	_material.set_shader_parameter(OUTLINE_PARAM, STATUS.ally_outline_color)
-	_material.set_shader_parameter(&"outline_width", STATUS.ally_outline_width)
-	_material.set_shader_parameter(Enemy.TINT_PARAM, STATUS.ally_tint)
 	_sprite.material = _material
 	_trail = _make_trail()
 	add_child(_trail)
 	move_child(_trail, 0)
+	_apply_look(null)
 
 
 func is_active() -> bool:
@@ -57,17 +55,20 @@ func is_active() -> bool:
 
 
 ## Aus dem Pool geholt: übernimmt Aussehen und Tempo des Gegnertyps.
-func summon(p_data: EnemyData, spawn_position: Vector2, p_damage: int, lifetime: float, bounds: Rect2) -> void:
+## `texture` und `look` ersetzen das Schattengeist-Aussehen (Diener des Grablichts); `lifetime` INF = dauerhaft.
+func summon(p_data: EnemyData, spawn_position: Vector2, p_damage: int, lifetime: float, bounds: Rect2,
+		texture: Texture2D = null, look: AllyLook = null) -> void:
 	data = p_data
 	damage = p_damage
 	arena_bounds = bounds
 	global_position = spawn_position
-	_sprite.texture = data.texture
-	var half_height: float = data.texture.get_height() * 0.5
+	_sprite.texture = texture if texture != null else data.texture
+	_apply_look(look)
+	var half_height: float = _sprite.texture.get_height() * 0.5
 	_sprite.offset = Vector2(0.0, -half_height)
 	_shape.position = Vector2(0.0, -half_height)
 	(_shape.shape as CircleShape2D).radius = data.collision_radius
-	_sprite.modulate = Color(1.0, 1.0, 1.0, STATUS.ally_alpha)
+	_sprite.modulate = Color(1.0, 1.0, 1.0, look.alpha if look != null else STATUS.ally_alpha)
 	_trail.position = Vector2(0.0, -half_height)
 	_trail.emitting = true
 	Juice.flicker(_sprite)
@@ -137,6 +138,16 @@ func _deactivate() -> void:
 	_trail.emitting = false
 	if is_in_group(ACTIVE_GROUP):
 		remove_from_group(ACTIVE_GROUP)
+
+
+func _apply_look(look: AllyLook) -> void:
+	_material.set_shader_parameter(OUTLINE_PARAM, look.outline_color if look != null else STATUS.ally_outline_color)
+	_material.set_shader_parameter(&"outline_width", look.outline_width if look != null else STATUS.ally_outline_width)
+	_material.set_shader_parameter(Enemy.TINT_PARAM, look.tint if look != null else STATUS.ally_tint)
+	var trail_color: Color = look.trail_color if look != null else STATUS.ally_trail_color
+	var ramp: Gradient = ((_trail.process_material as ParticleProcessMaterial).color_ramp as GradientTexture1D).gradient
+	ramp.set_color(0, trail_color)
+	ramp.set_color(1, Color(trail_color, 0.0))
 
 
 ## Bläuliche Partikel, die hinter dem Geist zurückbleiben und aufsteigen.

@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="e1"]
+[ext_resource type="Script" path="res://scripts/data/effects/crit_focus_effect.gd" id="e2"]
+[ext_resource type="Script" path="res://scripts/data/stat_modifier.gd" id="e3"]
+[ext_resource type="Script" path="res://scripts/data/stat_effect.gd" id="e4"]
+[ext_resource type="Resource" path="res://data/weapons/glasscherbe.tres" id="e5"]
+[ext_resource type="Resource" path="res://data/weapons/laserpointer.tres" id="e6"]
+[ext_resource type="Resource" path="res://data/weapons/brennlinse.tres" id="e7"]
+[ext_resource type="Texture2D" path="res://art/characters/brennglas.svg" id="e8"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/brennglas_wobble.svg" id="e9"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/brennglas_blink.svg" id="e10"]
+[ext_resource type="Texture2D" path="res://art/portraits/brennglas.svg" id="e11"]
+[ext_resource type="Script" path="res://scripts/data/item_effect.gd" id="e12"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="e13"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("e2")
+overflow_ratio = 1.0
+mark_duration = 2.0
+mark_bonus = 1.5
+non_crit_factor = 0.6
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("e3")
+stat = &"crit_chance"
+value = 50.0
+kind = 2
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("e4")
+modifiers = Array[ExtResource("e3")]([SubResource("s2")])
+
+[resource]
+script = ExtResource("e1")
+id = &"brennglas"
+name_key = "CHAR_BRENNGLAS"
+texture = ExtResource("e8")
+anim_frames = Array[Texture2D]([ExtResource("e9")])
+blink_texture = ExtResource("e10")
+portrait = ExtResource("e11")
+effects = Array[ExtResource("e12")]([SubResource("s3"), SubResource("s1")])
+starting_weapons = Array[ExtResource("e13")]([ExtResource("e5"), ExtResource("e6"), ExtResource("e7")])
+start_weapon_hints = Dictionary[StringName, String]({
+&"glasscherbe": "HINT_BRENNGLAS_GLASSCHERBE",
+&"laserpointer": "HINT_BRENNGLAS_LASERPOINTER",
+&"brennlinse": "HINT_BRENNGLAS_BRENNLINSE"
+})
+weapon_slots = 6
+preferred_tags = Array[StringName]([&"crit"])
+order = 24
+lore_text = "LORE_CHAR_BRENNGLAS"
+tip_key = "TIP_CHAR_BRENNGLAS"
+light_color = Color(1, 0.91, 0.66, 1)

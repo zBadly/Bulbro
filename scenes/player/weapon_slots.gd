@@ -8,6 +8,10 @@ const WEAPON_SCENE: PackedScene = preload("res://scenes/weapons/weapon.tscn")
 
 var player: Player
 var max_slots: int = 0
+## Signalfeuer: Schaden-% je Kopie einer Waffe, die schon auf Tier IV ist (0 = keine Überladung).
+var overload_pct: float = 0.0
+## Der letzte Kauf war eine Überladung (für die Run-Statistik im Shop).
+var last_was_overload: bool = false
 var orbit_radius: float = 0.0
 
 var _weapons: Array[Weapon] = []
@@ -66,16 +70,32 @@ func find_combine_partner(data: WeaponData, tier: int, exclude: Weapon = null) -
 func can_accept(data: WeaponData, tier: int) -> bool:
 	if player != null and not player.can_use_weapon(data):
 		return false
-	return not is_full() or find_combine_partner(data, tier) != null
+	return not is_full() or find_combine_partner(data, tier) != null or find_overload_target(data) != null
+
+
+## Waffe derselben Art auf Tier IV, die eine weitere Kopie als Überladung aufnimmt (nur Signalfeuer).
+func find_overload_target(data: WeaponData) -> Weapon:
+	if overload_pct <= 0.0:
+		return null
+	for weapon: Weapon in _weapons:
+		if weapon.data.id == data.id and weapon.tier >= WeaponData.MAX_TIER:
+			return weapon
+	return null
 
 
 ## Kauf: freier Slot -> hinzufügen; Slots voll -> automatisch mit gleicher Waffe gleichen Tiers kombinieren.
 func add_or_combine(data: WeaponData, tier: int) -> Weapon:
+	last_was_overload = false
 	if not is_full():
 		return add_weapon(data, tier)
 	var partner: Weapon = find_combine_partner(data, tier)
 	if partner == null:
-		return null
+		var target: Weapon = find_overload_target(data)
+		if target != null and player != null:
+			player.add_overload(overload_pct)
+			last_was_overload = true
+			Juice.effect_flash(target)
+		return target
 	remove_weapon(partner)
 	return add_weapon(data, tier + 1)
 

@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="e1"]
+[ext_resource type="Script" path="res://scripts/data/stat_modifier.gd" id="e2"]
+[ext_resource type="Script" path="res://scripts/data/effects/wave_stack_effect.gd" id="e3"]
+[ext_resource type="Script" path="res://scripts/data/stat_effect.gd" id="e4"]
+[ext_resource type="Resource" path="res://data/weapons/blitzwerfer.tres" id="e5"]
+[ext_resource type="Resource" path="res://data/weapons/prisma.tres" id="e6"]
+[ext_resource type="Resource" path="res://data/weapons/lampenhammer.tres" id="e7"]
+[ext_resource type="Texture2D" path="res://art/characters/hochvoltbirne.svg" id="e8"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/hochvoltbirne_wobble.svg" id="e9"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/hochvoltbirne_blink.svg" id="e10"]
+[ext_resource type="Texture2D" path="res://art/portraits/hochvoltbirne.svg" id="e11"]
+[ext_resource type="Script" path="res://scripts/data/item_effect.gd" id="e12"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="e13"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("e2")
+stat = &"damage_pct"
+value = 6.0
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("e2")
+stat = &"attack_speed"
+value = 4.0
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("e2")
+stat = &"kill_spark_pct"
+value = 5.0
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("e2")
+stat = &"enemies_pct"
+value = 6.0
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("e2")
+stat = &"enemy_speed_pct"
+value = 3.0
+
+[sub_resource type="Resource" id="s6"]
+script = ExtResource("e3")
+max_stacks = 10
+per_stack = Array[ExtResource("e2")]([SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5")])
+
+[sub_resource type="Resource" id="s7"]
+script = ExtResource("e2")
+stat = &"armor"
+value = -2.0
+
+[sub_resource type="Resource" id="s8"]
+script = ExtResource("e4")
+modifiers = Array[ExtResource("e2")]([SubResource("s7")])
+
+[resource]
+script = ExtResource("e1")
+id = &"hochvoltbirne"
+name_key = "CHAR_HOCHVOLTBIRNE"
+texture = ExtResource("e8")
+anim_frames = Array[Texture2D]([ExtResource("e9")])
+blink_texture = ExtResource("e10")
+portrait = ExtResource("e11")
+effects = Array[ExtResource("e12")]([SubResource("s6"), SubResource("s8")])
+starting_weapons = Array[ExtResource("e13")]([ExtResource("e5"), ExtResource("e6"), ExtResource("e7")])
+start_weapon_hints = Dictionary[StringName, String]({
+&"blitzwerfer": "HINT_HOCHVOLTBIRNE_BLITZWERFER",
+&"prisma": "HINT_HOCHVOLTBIRNE_PRISMA",
+&"lampenhammer": "HINT_HOCHVOLTBIRNE_LAMPENHAMMER"
+})
+weapon_slots = 6
+preferred_tags = Array[StringName]([&"elemental", &"damage"])
+order = 25
+lore_text = "LORE_CHAR_HOCHVOLTBIRNE"
+tip_key = "TIP_CHAR_HOCHVOLTBIRNE"
+light_color = Color(1, 0.83, 0.23, 1)

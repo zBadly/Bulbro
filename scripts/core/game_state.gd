@@ -57,6 +57,8 @@ var run_stats: RunStats = RunStats.new()
 var admin: AdminState = AdminState.new()
 ## Seelenglas des Irrlichts (wird beim Fortsetzen gespeichert).
 var souls: SoulCounter = SoulCounter.new()
+## Diener des Grablichts (Gegner-IDs, bleiben über Wellen und beim Fortsetzen erhalten).
+var servants: Array[StringName] = []
 
 ## Run-Einstellungen aus dem Menü (bleiben über start_run und Neustart erhalten).
 var character: CharacterData
@@ -192,6 +194,7 @@ func start_run(seed_value: int = 0) -> void:
 	run_stats = RunStats.new()
 	admin = AdminState.new()
 	souls = SoulCounter.new()
+	servants.clear()
 	endless = false
 	endless_start_wave = 0
 	run_reported = false

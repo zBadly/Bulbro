@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="e1"]
+[ext_resource type="Script" path="res://scripts/data/stat_modifier.gd" id="e2"]
+[ext_resource type="Texture2D" path="res://art/characters/ampel.svg" id="e3"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/ampel_wobble.svg" id="e4"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/ampel_blink.svg" id="e5"]
+[ext_resource type="Script" path="res://scripts/data/effects/stance_phase.gd" id="e6"]
+[ext_resource type="Texture2D" path="res://art/characters/ampel_gelb.svg" id="e7"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/ampel_gelb_wobble.svg" id="e8"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/ampel_gelb_blink.svg" id="e9"]
+[ext_resource type="Texture2D" path="res://art/characters/ampel_rot.svg" id="e10"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/ampel_rot_wobble.svg" id="e11"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/ampel_rot_blink.svg" id="e12"]
+[ext_resource type="Script" path="res://scripts/data/effects/stance_cycle_effect.gd" id="e13"]
+[ext_resource type="Resource" path="res://data/weapons/funkenpistole.tres" id="e14"]
+[ext_resource type="Resource" path="res://data/weapons/kabelpeitsche.tres" id="e15"]
+[ext_resource type="Resource" path="res://data/weapons/lampenhammer.tres" id="e16"]
+[ext_resource type="Texture2D" path="res://art/portraits/ampel.svg" id="e17"]
+[ext_resource type="Script" path="res://scripts/data/item_effect.gd" id="e18"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="e19"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("e2")
+stat = &"speed"
+value = 30.0
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("e2")
+stat = &"attack_speed"
+value = 25.0
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("e6")
+name_key = "AMPEL_GRUEN"
+modifiers = Array[ExtResource("e2")]([SubResource("s1"), SubResource("s2")])
+texture = ExtResource("e3")
+anim_frames = Array[Texture2D]([ExtResource("e4")])
+blink_texture = ExtResource("e5")
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("e2")
+stat = &"crit_chance"
+value = 20.0
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("e2")
+stat = &"range"
+value = 50.0
+
+[sub_resource type="Resource" id="s6"]
+script = ExtResource("e6")
+name_key = "AMPEL_GELB"
+modifiers = Array[ExtResource("e2")]([SubResource("s4"), SubResource("s5")])
+texture = ExtResource("e7")
+anim_frames = Array[Texture2D]([ExtResource("e8")])
+blink_texture = ExtResource("e9")
+
+[sub_resource type="Resource" id="s7"]
+script = ExtResource("e2")
+stat = &"damage_pct"
+value = 40.0
+
+[sub_resource type="Resource" id="s8"]
+script = ExtResource("e2")
+stat = &"armor"
+value = 5.0
+
+[sub_resource type="Resource" id="s9"]
+script = ExtResource("e2")
+stat = &"speed"
+value = -40.0
+
+[sub_resource type="Resource" id="s10"]
+script = ExtResource("e6")
+name_key = "AMPEL_ROT"
+modifiers = Array[ExtResource("e2")]([SubResource("s7"), SubResource("s8"), SubResource("s9")])
+texture = ExtResource("e10")
+anim_frames = Array[Texture2D]([ExtResource("e11")])
+blink_texture = ExtResource("e12")
+
+[sub_resource type="Resource" id="s11"]
+script = ExtResource("e13")
+phase_duration = 6.0
+phases = Array[ExtResource("e6")]([SubResource("s3"), SubResource("s6"), SubResource("s10")])
+
+[resource]
+script = ExtResource("e1")
+id = &"ampel"
+name_key = "CHAR_AMPEL"
+texture = ExtResource("e3")
+anim_frames = Array[Texture2D]([ExtResource("e4")])
+blink_texture = ExtResource("e5")
+portrait = ExtResource("e17")
+effects = Array[ExtResource("e18")]([SubResource("s11")])
+starting_weapons = Array[ExtResource("e19")]([ExtResource("e14"), ExtResource("e15"), ExtResource("e16")])
+start_weapon_hints = Dictionary[StringName, String]({
+&"funkenpistole": "HINT_AMPEL_FUNKENPISTOLE",
+&"kabelpeitsche": "HINT_AMPEL_KABELPEITSCHE",
+&"lampenhammer": "HINT_AMPEL_LAMPENHAMMER"
+})
+weapon_slots = 6
+preferred_tags = Array[StringName]([&"speed"])
+order = 26
+lore_text = "LORE_CHAR_AMPEL"
+tip_key = "TIP_CHAR_AMPEL"
+light_color = Color(0.36, 0.84, 0.35, 1)

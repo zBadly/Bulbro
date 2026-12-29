@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cor0tvduo40j7" path="res://art/enemies/funkendieb.svg" id="3_gnu1y"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/funkendieb_blink.svg" id="fig_blink"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/funkendieb_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/allies/servants/funkendieb.svg" id="servant_tex"]
 
 [sub_resource type="Resource" id="Resource_3vxvg"]
 script = ExtResource("1_kmacv")
@@ -13,6 +14,7 @@ calm_speed_factor = 0.5
 
 [resource]
 script = ExtResource("2_vasd3")
+servant_texture = ExtResource("servant_tex")
 counter_key = "COUNTER_ENEMY_FUNKENDIEB"
 behavior_key = "BEHAVIOR_ENEMY_FUNKENDIEB"
 lore_text = "LORE_ENEMY_FUNKENDIEB"

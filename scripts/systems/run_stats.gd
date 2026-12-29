@@ -6,6 +6,7 @@ extends RefCounted
 const SAVED_COUNTERS: PackedStringArray = [
 	"max_weapons", "max_class_weapons", "tier4_bought", "tier4_combined", "max_uniques", "max_pet_tier", "max_towers",
 	"best_clean_wave", "max_hit", "max_allies", "ally_kills", "max_frozen", "cursed_kills", "elite_kills", "boss_kills",
+	"overloads", "max_crit_pct", "max_surge", "max_classes",
 ]
 
 var healed: float = 0.0
@@ -73,6 +74,12 @@ var best_clean_wave: int = 0
 var max_hit: int = 0
 ## Höchstzahl gleichzeitiger Schattengeister; gleichzeitig eingefrorener oder festgehaltener Gegner.
 var max_allies: int = 0
+## Signalfeuer: Überladungen; höchste Krit-Chance in % (Brennglas); höchste Überlast (Hochvoltbirne).
+var overloads: int = 0
+var max_crit_pct: int = 0
+var max_surge: int = 0
+## Höchstzahl verschiedener Waffenklassen gleichzeitig (Ampel).
+var max_classes: int = 0
 var max_frozen: int = 0
 ## Kills durch Verbündete (Schattengeister des Irrlichts).
 var ally_kills: int = 0

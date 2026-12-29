@@ -900,12 +900,35 @@ Technik:
 - Tests: `tests/unit/test_new_enemies.gd`; bestehende Zähl-Tests angepasst (29 Gegner-Resources, 5 Elites).
 - Bilder: [Silhouetten](art_study/stufe2_silhouetten.png), [Figuren](art_study/stufe2_gegner.png), [Spielszene](art_study/stufe2_szene.png), [Nachtschlund](art_study/stufe2_nachtschlund.png), [Zerrspiegel](art_study/stufe2_zerrspiegel.png).
 
-Offen in Etappe 1: Charaktere Grablicht, Signalfeuer, Brennglas, Hochvoltbirne, Ampel mit Totenglocke und Brennlinse, Freischaltungen, Achievements, Simulator-Modelle (auch für die neuen Gegner), danach Balancing-Tabelle.
+### Umsetzung: Etappe 1, Charaktere und Waffen (29.12.2026)
+
+Grablicht, Signalfeuer, Brennglas, Hochvoltbirne und Ampel mit Totenglocke und Brennlinse, Werte wie in der Tabelle (Startwerte, Balancing folgt), Grafik im Baukasten (`tools/figures_characters2.py`, Porträts, Blinzeln/Wackeln), Lexikon, Freischaltungen, Sieg-Items, Achievements und Simulator-Modelle.
+
+Regeln und Abweichungen:
+- **Grablicht:** Ein Kill füllt die Dienerliste (`GameState.servants`, gespeichert beim Fortsetzen). Bei 6 Dienern ersetzt ein neuer nur dann den schwächsten, wenn er stärker ist (Kontaktschaden der aktuellen Welle). Diener stehen zu Wellenbeginn alle um den Spieler auf und verschwinden am Wellenende. Optik: eigene Diener-Grafik je Gegnertyp (`art/allies/servants/`, Farbumbau mit `tools/make_servants.py`: Skelett knochenweiß, Ghul fahlgrün, Geist blassgrün-weiß durchscheinend), dazu Kontur/Schweif über `AllyLook`. 21 normale Gegner können dienen, Elites, Bosse und Lexikon-versteckte Teile nicht.
+- **Signalfeuer:** 1 Slot; eine weitere Kopie einer Waffe auf Tier IV ist eine Überladung (+15 % Schaden als Run-Modifikator), keine Set-Boni.
+- **Brennglas:** Krit-Chance über 100 % wird 1:1 Krit-Schaden; Brennpunkt-Markierung pro Gegner (2 s).
+- **Hochvoltbirne:** Überlast = aktuelle Welle (max. 10), wirkt auch im Endlos-Modus nicht weiter.
+- **Ampel:** Phasen mit eigener Figur (grün/gelb/rot).
+- **Abweichung Ampel-Freischaltung:** „Sieg mit Waffen aus 3 verschiedenen Klassen“ wäre trivial, weil jede Waffe 2 Klassen hat (schon eine Startwaffe erfüllt fast 3). Umgesetzt als **6 verschiedene Klassen** gleichzeitig beim Sieg. Bitte bestätigen oder einen anderen Wert nennen.
+- Freischaltungen: neue Bedingungen „Welle mit Charakter“, „Welle mit nur einer Waffe“, „Krit-Chance %“, „Sieg mit verschiedenen Klassen“; Hochvoltbirne nutzt „Sieg auf Spannung“.
+- Sieg-Items (Tier III, 70): Grabgesteck, Nebelhorn, Sammellinse, Starkstromkabel, Zebrastreifen.
+- Achievements: Totenwache (6 Diener gleichzeitig), Überladen (5 Überladungen), Brennpunkt (100 % Krit), Kurzschluss (10 Überlast).
+- Charakterauswahl jetzt 8 Spalten (27 Charaktere in 4 Reihen).
+
+Prüfungen:
+- Performance (Fenster, Welle 15, 100 Gegner, 10 s): mit 6 Dienern 25,5 ms Prozess / 13,1 ms Physik, ohne Diener 25,5 / 12,9, Standardbirne 26,1 / 12,1. Die Diener kosten praktisch nichts (ca. 0,1 ms).
+- Endlos (Simulator, 60 Runs je Charakter, Spannung 0): Grablicht Median Endlos 4, P90 8; kein Ausreißer, weil die Diener auf 6 begrenzt sind und nur mit dem Kontaktschaden der Welle wachsen. Hochvoltbirne P90 17 (höchster Wert, Überlast endet bei 10).
+- Simulator-Modelle: Diener (Kontaktanteil 50 %), Überladung (0,7 pro Welle ab Tier IV), Dauerstrahl-Serie, Brennpunkt, Phasen-Mittel der Ampel, Puls der Totenglocke; Feldmessung Treffer je Angriff für Brennlinse und Totenglocke in `sim_calibration.tres`. Neu: weniger als 6 Slots steigern das Waffen-Tier schneller und geben das gesparte Waffengeld anteilig in Items (`SLOT_TIER_SPEEDUP`, `FREED_WEAPON_BUDGET`), sonst lag das Signalfeuer künstlich bei 0 %.
+- Tests: `tests/unit/test_stage2_characters.gd`; Zähl-Tests angepasst (27 Charaktere, 24 Waffen, 63 Items, 49 Challenges, 49 Achievements).
+- Bilder: [Silhouetten](art_study/stufe2_etappe1_silhouetten.png), [Figuren](art_study/stufe2_etappe1_figuren.png), [Diener](art_study/stufe2_etappe1_diener.png), [Waffen und Items](art_study/stufe2_etappe1_waffen_items.png), [Szene Grablicht](art_study/stufe2_etappe1_szene_grablicht.png), [Szene Brennlinse](art_study/stufe2_etappe1_szene_brennlinse.png), [Auswahl](art_study/stufe2_etappe1_auswahl.png).
+
+Offen: Balancing-Tabelle zu Etappe 1 (STOPP für das OK), danach Etappe 2.
 
 ## Nächste Schritte (Stand 29.12.2026)
 
 1. ~~Restliche Grafiken im neuen Stil~~ (erledigt 29.12., siehe oben).
-2. **Stufe 2, Etappe 1:** Gegner und Elites fertig (29.12.); als Nächstes die 5 Charaktere mit Totenglocke und Brennlinse, dann Balancing-Tabelle und STOPP; danach Etappe 2.
+2. **Stufe 2, Etappe 1:** Gegner, Elites und die 5 Charaktere mit Totenglocke und Brennlinse fertig (29.12.); als Nächstes Balancing-Tabelle und STOPP; danach Etappe 2.
    - **Fester Wunsch „Grablicht“ (Grabkerze), echter Nekromant, getrennt vom Irrlicht:** getötete Gegner werden automatisch wiederbelebt und kämpfen auf seiner Seite; 35 % ihres Kontaktschadens (Startwert, skaliert mit Strom); unsterblich, solange der Nekromant lebt; bleiben über Wellen erhalten; Optik je Gegnertyp Skelett, Ghul oder Geist (klar anders als die Schattengeister des Irrlichts); höchstens 6 Diener (Startwert), neue ersetzen die schwächsten; keine Elites/Bosse; im späteren Koop zerfallen die Diener, wenn der Nekromant niedergeschlagen wird.
 3. **Balancing-Runde nach den 2 Nahkampf-Runs des Spielers** (Boxer + Funkenfaust S3, Standardbirne + Kabelpeitsche S3): Nahkampf-Faktor bestätigen, dann Blitzwerfer, Voodoo-Nadel und die übrigen Kombinationen über 90 / 60 / 35 %, Lampenhammer-Fallen, Lichterkette–Funkenpistole, Vampirbirne auf S5.
 4. **Später Phase 17:** lokaler Koop bis 4 Spieler und Versus mit Splitscreen und Sabotage-Shop, erst nach Abschluss von Phase 16.

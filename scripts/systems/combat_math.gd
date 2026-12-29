@@ -81,6 +81,11 @@ static func crit_chance(weapon_crit: float, crit_stat: float) -> float:
 	return clampf(weapon_crit + crit_stat / PERCENT, 0.0, 1.0)
 
 
+## Krit-Chance ohne Obergrenze (Brennglas: der Teil über 1 wird zu Krit-Schaden).
+static func raw_crit_chance(weapon_crit: float, crit_stat: float) -> float:
+	return maxf(0.0, weapon_crit + crit_stat / PERCENT)
+
+
 ## Lebensraub-Chance 0..1 pro Treffer.
 static func lifesteal_chance(lifesteal: float) -> float:
 	return clampf(lifesteal / PERCENT, 0.0, 1.0)

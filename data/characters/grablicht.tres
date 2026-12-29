@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/character_data.gd" id="e1"]
+[ext_resource type="Script" path="res://scripts/data/ally_look.gd" id="e2"]
+[ext_resource type="Script" path="res://scripts/data/effects/servant_effect.gd" id="e3"]
+[ext_resource type="Script" path="res://scripts/data/effects/weapon_damage_effect.gd" id="e4"]
+[ext_resource type="Script" path="res://scripts/data/stat_modifier.gd" id="e5"]
+[ext_resource type="Script" path="res://scripts/data/stat_effect.gd" id="e6"]
+[ext_resource type="Resource" path="res://data/weapons/seelenlaterne.tres" id="e7"]
+[ext_resource type="Resource" path="res://data/weapons/dornenranke.tres" id="e8"]
+[ext_resource type="Resource" path="res://data/weapons/totenglocke.tres" id="e9"]
+[ext_resource type="Texture2D" path="res://art/characters/grablicht.svg" id="e10"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/grablicht_wobble.svg" id="e11"]
+[ext_resource type="Texture2D" path="res://art/characters/anim/grablicht_blink.svg" id="e12"]
+[ext_resource type="Texture2D" path="res://art/portraits/grablicht.svg" id="e13"]
+[ext_resource type="Script" path="res://scripts/data/item_effect.gd" id="e14"]
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="e15"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("e2")
+outline_color = Color(0.75, 1, 0.82, 1)
+outline_width = 3.0
+tint = Color(1, 1, 1, 0)
+alpha = 1.0
+trail_color = Color(0.7, 1, 0.8, 0.7)
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("e3")
+max_servants = 6
+contact_share = 0.35
+scalings = Dictionary[StringName, float]({
+&"elemental_dmg": 0.5
+})
+rise_radius = 80.0
+look = SubResource("s1")
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("e4")
+factor = 0.8
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("e5")
+stat = &"max_hp"
+value = -20.0
+kind = 2
+
+[sub_resource type="Resource" id="s5"]
+script = ExtResource("e6")
+modifiers = Array[ExtResource("e5")]([SubResource("s4")])
+
+[resource]
+script = ExtResource("e1")
+id = &"grablicht"
+name_key = "CHAR_GRABLICHT"
+texture = ExtResource("e10")
+anim_frames = Array[Texture2D]([ExtResource("e11")])
+blink_texture = ExtResource("e12")
+portrait = ExtResource("e13")
+effects = Array[ExtResource("e14")]([SubResource("s2"), SubResource("s3"), SubResource("s5")])
+starting_weapons = Array[ExtResource("e15")]([ExtResource("e7"), ExtResource("e8"), ExtResource("e9")])
+start_weapon_hints = Dictionary[StringName, String]({
+&"seelenlaterne": "HINT_GRABLICHT_SEELENLATERNE",
+&"dornenranke": "HINT_GRABLICHT_DORNENRANKE",
+&"totenglocke": "HINT_GRABLICHT_TOTENGLOCKE"
+})
+weapon_slots = 6
+preferred_tags = Array[StringName]([&"elemental"])
+order = 22
+lore_text = "LORE_CHAR_GRABLICHT"
+tip_key = "TIP_CHAR_GRABLICHT"
+light_color = Color(1, 0.55, 0.35, 1)

@@ -382,6 +382,8 @@ func _on_reroll() -> void:
 func _track_weapon_purchase(offer: ShopOffer, weapon: Weapon) -> void:
 	var run: RunStats = GameState.run_stats
 	run.record_purchase(offer.weapon.id)
+	if player.weapon_slots.last_was_overload:
+		return
 	if offer.tier >= WeaponData.MAX_TIER:
 		run.tier4_bought += 1
 	elif weapon != null and weapon.tier >= WeaponData.MAX_TIER:

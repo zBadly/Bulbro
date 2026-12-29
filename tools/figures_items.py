@@ -909,7 +909,92 @@ def zuendspule():
     return fig
 
 
-ITEMS = [blitzableiter, blitzwuerfel, blutrote_fassung, discosplitter, dynamo, energieriegel, ersatzsicherung, ewige_flamme,
+# --- Sieg-Items der Etappe-1-Charaktere (Phase 16, Stufe 2) ---
+
+def grabgesteck():
+    """Efeukranz mit roten Beeren und Schleife."""
+    fig = new("grabgesteck", 300)
+    p = fig.part("icon")
+    ring = ellipse_points(40, 40, 27, 27, 28)
+    p.shape(ring, LEAF, LEAF_SHADE, shift=(1.6, 2))
+    p.shape(ellipse_points(40, 40, 15, 15, 20), "#2A2233", "#1A1520", shift=(0, 0), ink=True)
+    for i in range(10):
+        a = math.tau * i / 10
+        cx, cy = 40 + 21 * math.cos(a), 40 + 21 * math.sin(a)
+        p.shape(ellipse_points(cx, cy, 5.5, 3.4, 8, math.degrees(a) + 90), LEAF_LIGHT, LEAF, shift=(0.5, 0.6), edge=1.0)
+    for a in (0.6, 2.2, 3.9, 5.3):
+        p.shape(circle(40 + 21 * math.cos(a), 40 + 21 * math.sin(a), 3.4, 8), RED, RED_SHADE, shift=(0.5, 0.6), edge=1.0,
+                light=[(circle(39 + 21 * math.cos(a), 39 + 21 * math.sin(a), 1, 5), RED_LIGHT)])
+    p.shape([(40, 62), (28, 74), (34, 76), (40, 68), (46, 76), (52, 74)], "#B8233A", "#7E1828", shift=(0.8, 1))
+    p.shape(circle(40, 63, 4.5, 10), "#D63A4E", "#7E1828", shift=(0.6, 0.8))
+    return fig
+
+
+def nebelhorn():
+    """Messinghorn mit Schalltrichter und Schallbögen."""
+    fig = new("nebelhorn", 301)
+    p = fig.part("icon")
+    for r, o in ((10, 0.8), (17, 0.55), (24, 0.35)):
+        p.raw('<path d="M%s,%s A%s,%s 0 0 1 %s,%s" stroke="#FFF4B8" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="%s"/>'
+              % (f(60 + r * 0.3), f(40 - r), r, r, f(60 + r * 0.3), f(40 + r), o))
+    p.shape([(8, 34), (30, 32), (50, 22), (60, 16), (62, 40), (60, 64), (50, 58), (30, 48), (8, 46)], "#E8B53A", "#A97A1E",
+            shift=(1.6, 2), light=[([(12, 35), (30, 34), (48, 25), (48, 29), (30, 38), (12, 39)], "#FFE08A")])
+    p.shape(ellipse_points(61, 40, 4.5, 24, 16), "#6E4F14", "#4A3410", shift=(0.5, 0.5))
+    p.shape(rrect(4, 33, 12, 47, 2), DARK_LIGHT, DARK, kind="polygon", shift=(0.6, 0.8))
+    return fig
+
+
+def sammellinse():
+    """Bikonvexe Linse auf einem Ständer, die drei Lichtstrahlen in einem Punkt sammelt."""
+    fig = new("sammellinse", 302)
+    p = fig.part("icon")
+    for y in (22, 34, 46):
+        p.raw(line(4, y, 30, y, "#FFE066", 2.6, 0.9))
+        p.raw(line(40, y, 66, 34, "#FFE066", 2.0, 0.9))
+    p.shape(rrect(32, 60, 40, 72, 1.5), DARK_LIGHT, DARK, kind="polygon", shift=(0.6, 0.8))
+    p.shape(rrect(22, 70, 50, 76, 2), DARK_LIGHT, DARK, kind="polygon", shift=(0.6, 0.8))
+    p.shape([(36, 8), (42, 22), (43, 34), (42, 46), (36, 60), (30, 46), (29, 34), (30, 22)], GLASS, GLASS_SHADE, shift=(1.4, 1.6),
+            light=[([(33.5, 16), (35.5, 16), (34, 40), (32.5, 38)], "#FFFFFF")])
+    p.glow(66, 34, 9, 9, SPARK, 0.9)
+    p.shape(star(66, 34, 7, 2.6), SPARK_LIGHT, SPARK, kind="polygon", shift=(0.4, 0.4), edge=0.9)
+    return fig
+
+
+def starkstromkabel():
+    """Dickes schwarzes Kabel in Schlaufen mit Stecker und gelbem Blitz."""
+    fig = new("starkstromkabel", 303)
+    p = fig.part("icon")
+    p.raw('<ellipse cx="34" cy="44" rx="24" ry="16" stroke="%s" stroke-width="9" fill="none"/>' % "#1A1520")
+    p.raw('<ellipse cx="34" cy="44" rx="24" ry="16" stroke="%s" stroke-width="6" fill="none"/>' % DARK)
+    p.raw('<ellipse cx="34" cy="38" rx="20" ry="13" stroke="%s" stroke-width="9" fill="none"/>' % "#1A1520")
+    p.raw('<ellipse cx="34" cy="38" rx="20" ry="13" stroke="%s" stroke-width="6" fill="none"/>' % DARK_LIGHT)
+    p.limb([(54, 38), (62, 30), (66, 22)], [4.4, 4.2, 4.0], DARK, DARK_SHADE, steps=5)
+    p.shape(rrect(60, 8, 74, 24, 2.5), "#E8E4DA", "#B4AE9E", kind="polygon", shift=(0.8, 1.2))
+    p.raw(line(64, 8, 64, 2, METAL_SHADE, 2.4) + line(70, 8, 70, 2, METAL_SHADE, 2.4))
+    p.glow(30, 40, 12, 12, SPARK, 0.6)
+    p.shape([(32, 26), (22, 42), (29, 42), (25, 56), (40, 36), (32, 36), (37, 26)], SPARK, SPARK_SHADE, kind="polygon",
+            shift=(0.8, 1), edge=1.1)
+    return fig
+
+
+def zebrastreifen():
+    """Schräge Straßenkachel mit weißen Zebrastreifen."""
+    fig = new("zebrastreifen", 304)
+    p = fig.part("icon")
+    tile = [(10, 22), (64, 10), (72, 56), (16, 70)]
+    stripes = []
+    for i in range(4):
+        t0, t1 = 0.08 + i * 0.235, 0.2 + i * 0.235
+        def pt(t, top):
+            a, b = (tile[0], tile[1]) if top else (tile[3], tile[2])
+            return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+        pts = [pt(t0, True), pt(t1, True), pt(t1, False), pt(t0, False)]
+        stripes.append('<path d="M%s,%s L%s,%s L%s,%s L%s,%s Z" fill="#F4F1EA"/>' % tuple(f(v) for q in pts for v in q))
+    p.shape(tile, "#4A4E5E", "#2E3140", kind="polygon", shift=(1.6, 2), details=stripes)
+    return fig
+
+
+ITEMS = [grabgesteck, nebelhorn, sammellinse, starkstromkabel, zebrastreifen, blitzableiter, blitzwuerfel, blutrote_fassung, discosplitter, dynamo, energieriegel, ersatzsicherung, ewige_flamme,
          flammenturm, frostturm, funkenmagnet, geisterkerze, glasfaser, gleichrichter, gluecksfassung, gluehwuermchenglas,
          gummihandschuh, heilturm, hochspannungsschild, hochspannungsspeicher, isolierband, kernreaktor, kleiner_akku,
          kondensator, kristallprisma, kupferdraht, ladestation, laserzielfernrohr, leuchtturm, lupe, panzerglas,

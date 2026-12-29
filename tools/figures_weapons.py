@@ -526,6 +526,50 @@ def voodoo_nadel():
     return fig
 
 
+BRONZE = "#C79A4A"
+BRONZE_SHADE = "#8A6428"
+BRONZE_LIGHT = "#EBCB86"
+GRAVE_GLOW = "#C8F2D0"
+
+
+def totenglocke():
+    """Handglocke aus Bronze am dunklen Holzgriff, Öffnung nach rechts, fahlgrüner Klang."""
+    fig = new("totenglocke", 140)
+    p = fig.part("weapon")
+    handle(p, 3, 24, 32, 4.2, wraps=2, color=DARK_LIGHT, shade=DARK, light="#8A8496", wrap=DARK_SHADE)
+    p.shape(circle(5, 32, 4.6, 10), DARK_LIGHT, DARK, shift=(0.6, 0.8))
+    for r, o in ((7, 0.55), (12, 0.35)):
+        p.raw('<path d="M%s,%s A%s,%s 0 0 1 %s,%s" stroke="%s" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="%s"/>'
+              % (f(58 + r * 0.2), f(32 - r), f(r), f(r), f(58 + r * 0.2), f(32 + r), GRAVE_GLOW, f(o)))
+    p.glow(48, 32, 14, 18, GRAVE_GLOW, 0.45)
+    p.shape(rrect(22, 28.5, 28, 35.5, 1.5), BRONZE, BRONZE_SHADE, kind="polygon", shift=(0.5, 0.8))
+    bell = [(27, 26), (34, 22.5), (42, 20.5), (49, 17), (54, 14.5), (56, 32), (54, 49.5), (49, 47), (42, 43.5),
+            (34, 41.5), (27, 38)]
+    p.shape(bell, BRONZE, BRONZE_SHADE, shift=(1.4, 1.8),
+            light=[([(30, 26.5), (40, 23), (47, 20.5), (46, 23.5), (38, 26), (31, 29)], BRONZE_LIGHT)],
+            details=[line(44, 19.5, 44, 44.5, BRONZE_SHADE, 1.2, 0.8)])
+    p.shape(ellipse_points(55, 32, 3.4, 17.5, 14), "#5A4320", "#3A2A12", shift=(0.4, 0.4))
+    p.shape(circle(57.5, 38, 3.2, 10), DARK_LIGHT, DARK, shift=(0.5, 0.6))
+    return fig
+
+
+def brennlinse():
+    """Lupe mit Holzgriff und Messingring, im Glas ein heller Brennpunkt."""
+    fig = new("brennlinse", 141)
+    p = fig.part("weapon")
+    handle(p, 3, 26, 32, 4.4, wraps=3)
+    p.shape(rrect(24, 29, 31, 35, 1.5), BRONZE, BRONZE_SHADE, kind="polygon", shift=(0.5, 0.8))
+    p.glow(45, 32, 19, 19, "#FFE9A8", 0.5)
+    p.shape(circle(45, 32, 15, 22), BRONZE, BRONZE_SHADE, shift=(1.2, 1.6),
+            light=[(ellipse_points(39, 21, 5, 1.6, 8, -30), BRONZE_LIGHT)])
+    p.shape(circle(45, 32, 11.5, 22), GLASS, GLASS_SHADE, shift=(1.6, 2), edge=1.2,
+            light=[(ellipse_points(40.5, 27, 4, 2.4, 8, -35), "#FFFFFF")])
+    p.glow(48.5, 35.5, 6, 6, "#FFD43B", 0.9)
+    p.shape(star(48.5, 35.5, 3.6, 1.4), SPARK_LIGHT, SPARK, kind="polygon", shift=(0.3, 0.3), edge=0.8)
+    return fig
+
+
 WEAPONS = [ast, batterie_schleuder, blitzwerfer, dornenranke, feuerzeugwerfer, funkenfaust, funkenpistole, funkensieb,
            glasscherbe, gluehwuermchen_stab, heilstrahl, kabelpeitsche, kristallstab, lampenhammer, laserpointer,
-           leuchtrakete, loetkolben, prisma, schraubenzieher, seelenlaterne, taschenlampenstrahl, voodoo_nadel]
+           leuchtrakete, loetkolben, prisma, schraubenzieher, seelenlaterne, taschenlampenstrahl, voodoo_nadel, totenglocke,
+           brennlinse]

@@ -26,7 +26,7 @@ func _player(id: String) -> Player:
 
 func test_all_characters_are_valid() -> void:
 	var characters: Array[CharacterData] = Unlocks.all_characters()
-	assert_eq(characters.size(), 22)
+	assert_eq(characters.size(), 27)
 	for c: CharacterData in characters:
 		assert_not_null(c.texture, String(c.id))
 		assert_ne(tr(c.name_key), c.name_key, "Name: " + c.name_key)

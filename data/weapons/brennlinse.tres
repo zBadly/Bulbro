@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://scripts/data/weapon_tier_stats.gd" id="2_tier"]
+[ext_resource type="Texture2D" path="res://art/weapons/brennlinse.svg" id="3_tex"]
+
+[sub_resource type="Resource" id="Resource_t1"]
+script = ExtResource("2_tier")
+base_damage = 3
+scalings = Dictionary[StringName, float]({
+&"elemental_dmg": 0.6
+})
+cooldown = 0.25
+range = 380.0
+crit_chance = 0.05
+crit_multiplier = 3.0
+price = 35
+
+[sub_resource type="Resource" id="Resource_t2"]
+script = ExtResource("2_tier")
+base_damage = 5
+scalings = Dictionary[StringName, float]({
+&"elemental_dmg": 0.6
+})
+cooldown = 0.24
+range = 380.0
+crit_chance = 0.05
+crit_multiplier = 3.0
+price = 70
+
+[sub_resource type="Resource" id="Resource_t3"]
+script = ExtResource("2_tier")
+base_damage = 7
+scalings = Dictionary[StringName, float]({
+&"elemental_dmg": 0.6
+})
+cooldown = 0.23
+range = 380.0
+crit_chance = 0.05
+crit_multiplier = 3.0
+price = 126
+
+[sub_resource type="Resource" id="Resource_t4"]
+script = ExtResource("2_tier")
+base_damage = 10
+scalings = Dictionary[StringName, float]({
+&"elemental_dmg": 0.6
+})
+cooldown = 0.22
+range = 380.0
+crit_chance = 0.05
+crit_multiplier = 3.0
+price = 228
+
+[resource]
+script = ExtResource("1_data")
+lore_text = "LORE_WEAPON_BRENNLINSE"
+id = &"brennlinse"
+name_key = "WEAPON_BRENNLINSE"
+kind = 2
+classes = Array[StringName]([&"precise", &"elemental"])
+texture = ExtResource("3_tex")
+tiers = Array[ExtResource("2_tier")]([SubResource("Resource_t1"), SubResource("Resource_t2"), SubResource("Resource_t3"), SubResource("Resource_t4")])
+beam = true
+beam_crit_per_hit = 0.1
+beam_crit_max = 0.5
+beam_color = Color(1, 0.78, 0.35, 0.85)
+beam_width = 4.0

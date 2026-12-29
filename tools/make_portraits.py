@@ -29,8 +29,11 @@ GLOW = {
     "irrlicht": "#6FD3FF", "zuendkerze": "#FFB347", "kronleuchter": "#FFD27A",
     "schwarzlicht": "#B07CFF", "gewaechshauslampe": "#9BE36A", "smartbulb": "#8FE3FF",
     "drohnenleuchte": "#FFD27A", "stroboskop": "#FFF4B8", "vampirbirne": "#FF5C6A",
-    "spiegelkugel": "#E6FAFF",
+    "spiegelkugel": "#E6FAFF", "grablicht": "#FF8C5A", "signalfeuer": "#FFE066", "brennglas": "#FFE9A8",
+    "hochvoltbirne": "#FFD43B", "ampel": "#5CD65A",
 }
+# Zusatzbilder ohne eigenes Porträt (Ampel-Phasen)
+SKIP = {"ampel_gelb", "ampel_rot"}
 
 
 def inner(path: str, prefix: str) -> str:
@@ -82,6 +85,8 @@ def main() -> None:
         if not name.endswith(".svg") or SWING_SUFFIX in name:
             continue
         char_id = name[:-4]
+        if char_id in SKIP:
+            continue
         with open(os.path.join(DST, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(portrait(char_id))
         count += 1

@@ -5,12 +5,14 @@
 [ext_resource type="Texture2D" path="res://art/enemies/schattenling.svg" id="3_oc2c1"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/schattenling_blink.svg" id="fig_blink"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/schattenling_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/allies/servants/schattenling.svg" id="servant_tex"]
 
 [sub_resource type="Resource" id="Resource_11g48"]
 script = ExtResource("1_ohajf")
 
 [resource]
 script = ExtResource("2_1cf27")
+servant_texture = ExtResource("servant_tex")
 counter_key = "COUNTER_ENEMY_SCHATTENLING"
 behavior_key = "BEHAVIOR_ENEMY_SCHATTENLING"
 lore_text = "LORE_ENEMY_SCHATTENLING"

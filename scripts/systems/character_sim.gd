@@ -26,6 +26,11 @@ const MAX_ENDLESS: int = 100
 # --- Build-Entwicklung ---
 ## Waffenzahl wächst wie im BalanceModel (bei 6 Slots: +1 alle 3 Wellen), bei mehr/weniger Slots anteilig.
 const BASE_SLOTS: float = 6.0
+## Weniger Slots (Signalfeuer): Das Geld fließt in Kopien derselben Waffe, das Tier steigt schneller. Tier-Takt
+## = WAVES_PER_TIER * (1 - SLOT_TIER_SPEEDUP * fehlende Slots / BASE_SLOTS).
+const SLOT_TIER_SPEEDUP: float = 0.5
+## Anteil des Waffen-Budgets, der bei fehlenden Slots in Items geht (je fehlendem Slot anteilig).
+const FREED_WEAPON_BUDGET: float = 0.3
 ## Anteil Kopien der Startwaffe unter den weiteren Waffen.
 const DUPLICATE_SHARE: float = 0.5
 ## Zuwachs pro Welle aus Level-ups und Items (vor Wirtschafts- und Glücksfaktor).
@@ -64,6 +69,14 @@ const EXPLOSION_TARGETS: float = 2.5
 const NOVA_TARGETS: float = 3.0
 const CHAIN_HIT_SHARE: float = 0.8
 const GHOST_UPTIME: float = 0.5
+## Diener des Grablichts: Anteil der Zeit im Kontakt (laufen dauerhaft mit, wie die Geister).
+const SERVANT_UPTIME: float = 0.5
+## Signalfeuer: gekaufte Überladungen je Welle, sobald die Waffe Tier IV hat.
+const OVERLOADS_PER_WAVE: float = 0.7
+## Dauerstrahl: mittlerer Anteil des Krit-Bonus (Treffer in Folge auf dasselbe Ziel).
+const BEAM_STREAK_SHARE: float = 0.5
+## Brennglas: Anteil der Krits, die einen markierten Brennpunkt treffen (je höher die Krit-Chance, desto öfter).
+const FOCUS_SHARE: float = 0.5
 const ROOT_STOP_SHARE: float = 0.03
 const ROOT_HIT_STOP_SHARE: float = 0.5
 const SLOW_DEFENSE_SHARE: float = 0.5
@@ -220,6 +233,7 @@ func simulate_run(character: CharacterData, difficulty: DifficultyData, rng: Ran
 	player.rng = rng
 	host.add_child(player)
 	player.apply_character(data)
+	_average_stances(player)
 	var start: WeaponData = options.get("weapon", null)
 	if start == null:
 		start = character.starting_weapons[rng.randi_range(0, character.starting_weapons.size() - 1)]
@@ -236,6 +250,7 @@ func simulate_run(character: CharacterData, difficulty: DifficultyData, rng: Ran
 		_apply_items(player, wave.wave_number, options, state)
 		_update_weapons(player, wave.wave_number, start, pool, rng, state)
 		_update_pets(wave.wave_number, options, state)
+		_character_wave(player, wave.wave_number, state)
 		var special: String = specials.get(wave.wave_number, "")
 		var special_scale: Dictionary = {}
 		if special == WaveManager.SPECIAL_HORDE:
@@ -264,6 +279,7 @@ func _play_endless(player: Player, difficulty: DifficultyData, rng: RandomNumber
 		_grow(player, number, start, luck, state, EndlessRules.harvest_factor(level))
 		_update_weapons(player, number, start, pool, rng, state)
 		_update_pets(number, options, state)
+		_character_wave(player, number, state)
 		var scale: Dictionary = {"hp": EndlessRules.hp_factor(level), "damage": EndlessRules.damage_factor(level),
 			"speed": EndlessRules.speed_factor(level), "density": EndlessRules.density_factor(level)}
 		var alive: bool = true
@@ -319,7 +335,9 @@ func _update_weapons(player: Player, wave_number: int, start: WeaponData, pool: 
 	var slots: int = player.weapon_slots.max_slots
 	var progress: float = wave_number - 1
 	var count: int = mini(slots, 1 + floori(progress * slots / (BASE_SLOTS * BalanceModel.WAVES_PER_WEAPON)))
-	var tier: int = clampi(1 + int(progress) / BalanceModel.WAVES_PER_TIER - (1 if slots > int(BASE_SLOTS) else 0), WeaponData.MIN_TIER, WeaponData.MAX_TIER)
+	var missing: float = maxf(0.0, BASE_SLOTS - slots) / BASE_SLOTS
+	var tier_waves: float = BalanceModel.WAVES_PER_TIER * (1.0 - SLOT_TIER_SPEEDUP * missing)
+	var tier: int = clampi(1 + floori(progress / tier_waves) - (1 if slots > int(BASE_SLOTS) else 0), WeaponData.MIN_TIER, WeaponData.MAX_TIER)
 	var ids: Array = state["weapon_ids"]
 	while ids.size() < count:
 		ids.append(start if pool.is_empty() or rng.randf() < DUPLICATE_SHARE else pool[rng.randi_range(0, pool.size() - 1)])
@@ -335,6 +353,40 @@ func _update_weapons(player: Player, wave_number: int, start: WeaponData, pool: 
 		player.weapon_slots.add_weapon(weapon_data, tier)
 
 
+## Ampel: zeitgewichteter Mittelwert der Phasen (jede Phase gleich lang).
+func _average_stances(player: Player) -> void:
+	for entry: TriggerEntry in player.triggers:
+		var cycle: StanceCycleEffect = entry.effect as StanceCycleEffect
+		if cycle == null or cycle.phases.is_empty():
+			continue
+		var mods: Array[StatModifier] = []
+		for phase: StancePhase in cycle.phases:
+			for mod: StatModifier in phase.modifiers:
+				mods.append(StatModifier.create(mod.stat, mod.value / cycle.phases.size(), mod.kind))
+		player.set_stance_modifiers(mods)
+
+
+## Wellenabhängige Charakterregeln: Überlast-Stapel (Hochvoltbirne) und Überladung (Signalfeuer).
+func _character_wave(player: Player, wave_number: int, state: Dictionary) -> void:
+	GameState.current_wave = wave_number
+	if not player.wave_stack_effects.is_empty():
+		player.update_weapon_modifiers()
+	var overload_pct: float = player.weapon_slots.overload_pct
+	if overload_pct <= 0.0:
+		return
+	var at_max: bool = false
+	for weapon: Weapon in player.weapon_slots.get_weapons():
+		at_max = at_max or weapon.tier >= WeaponData.MAX_TIER
+	if not at_max:
+		return
+	var since: int = int(state.get("overload_since", wave_number))
+	state["overload_since"] = since
+	var wanted: int = floori((wave_number - since) * OVERLOADS_PER_WAVE)
+	while int(state.get("overloads", 0)) < wanted:
+		player.add_run_modifier(StatModifier.create(Stats.DAMAGE_PCT, overload_pct))
+		state["overloads"] = int(state.get("overloads", 0)) + 1
+
+
 ## Stat-Zuwachs der Welle als Run-Modifikatoren (damit "X-Modifikationen" wirken).
 func _grow(player: Player, wave_number: int, start: WeaponData, luck: float, state: Dictionary, harvest_factor: float = 1.0) -> void:
 	if wave_number <= 1:
@@ -342,6 +394,7 @@ func _grow(player: Player, wave_number: int, start: WeaponData, luck: float, sta
 	var stats: StatSystem = player.stats
 	var items: float = (1.0 + stats.get_stat(Stats.KILL_SPARK_PCT) / PERCENT + maxf(0.0, stats.get_stat(Stats.HARVESTING)) * harvest_factor / SPARKS_PER_WAVE_REF) \
 		/ maxf(0.3, 1.0 + stats.get_stat(Stats.ITEM_PRICE_PCT) / PERCENT) * (1.0 + LUCK_ITEM_PER_100 * stats.get_stat(Stats.LUCK) / PERCENT)
+	items *= 1.0 + FREED_WEAPON_BUDGET * maxf(0.0, BASE_SLOTS - player.weapon_slots.max_slots) / BASE_SLOTS
 	var levels: float = maxf(0.0, 1.0 + stats.get_stat(Stats.XP_GAIN_PCT) / PERCENT)
 	var factor: float = luck * (ITEM_SHARE * items + (1.0 - ITEM_SHARE) * levels)
 	var growth: Dictionary[StringName, float] = GROWTH_PER_WAVE.duplicate()
@@ -502,6 +555,7 @@ func _wave_core(player: Player, wave: WaveData, difficulty: DifficultyData, stat
 	var count: float = load_info["count"] * enemy_factor
 	var spawn_rate: float = count / duration
 	state["wave"] = wave.wave_number
+	_track_servant_type(wave, state)
 	var low_hp: Array[StatModifier] = _add_low_hp_bonus(player)
 	state["density"] = enemy_factor
 	var offense: Dictionary = _offense(player, state, spawn_rate)
@@ -666,6 +720,17 @@ func _is_shooter(enemy: EnemyData) -> bool:
 # --- Schaden ---
 
 ## Gesamt-DPS (mit Mehrfachtreffern), Einzelziel-DPS (Boss) und Anteile je Quelle.
+## Grablicht: Diener werden mit der Zeit zum stärksten Gegnertyp, der schon erschienen ist.
+func _track_servant_type(wave: WaveData, state: Dictionary) -> void:
+	var best: EnemyData = state.get("servant_type", null)
+	for group: SpawnGroupData in wave.groups:
+		if not ServantEffect.can_serve(group.enemy):
+			continue
+		if best == null or group.enemy.damage_for_wave(wave.wave_number) > best.damage_for_wave(wave.wave_number):
+			best = group.enemy
+	state["servant_type"] = best
+
+
 func _offense(player: Player, state: Dictionary, spawn_rate: float) -> Dictionary:
 	var stats: StatSystem = player.stats
 	var parts: Dictionary[String, float] = {}
@@ -803,6 +868,14 @@ func _offense(player: Player, state: Dictionary, spawn_rate: float) -> Dictionar
 				var dmg: float = ctx.effect_damage(re.base_damage, re.scalings) + floorf(souls / maxf(1.0, re.souls_per_step)) * re.bonus_per_step
 				_add(parts, "Geister", ghosts * dmg / STATUS.ally_contact_interval * GHOST_UPTIME)
 				single += ghosts * dmg / STATUS.ally_contact_interval * GHOST_UPTIME
+		elif effect is ServantEffect:
+			var servant: ServantEffect = effect
+			var type: EnemyData = state.get("servant_type", null)
+			if type != null:
+				var count: float = minf(servant.max_servants, float(state["kills"]))
+				var dmg: float = ctx.effect_damage(type.damage_for_wave(int(state.get("wave", 1))) * servant.contact_share, servant.scalings)
+				_add(parts, "Diener", count * dmg / STATUS.ally_contact_interval * SERVANT_UPTIME)
+				single += count * dmg / STATUS.ally_contact_interval * SERVANT_UPTIME
 		elif effect is CurseOnHitEffect:
 			var curse: CurseOnHitEffect = effect
 			var applications: float = hits_per_second * curse.chance
@@ -980,8 +1053,17 @@ static func weapon_model(player: Player, weapon: Weapon, wave: int = 0) -> Dicti
 	var t: WeaponTierStats = weapon.get_tier_stats()
 	var base: float = t.base_damage + weapon.data.damage_per_same_weapon * (player.weapon_slots.count_of(weapon.data.id) - 1)
 	var hit: float = CombatMath.weapon_damage(base, CombatMath.scaling_bonus(t.scalings, stats), stats.get_stat(Stats.DAMAGE_PCT), 1.0)
-	var crit: float = 0.0 if player.has_rule(Player.Rule.NO_CRIT) else CombatMath.crit_chance(t.crit_chance, stats.get_stat(Stats.CRIT_CHANCE))
+	var raw_crit: float = CombatMath.raw_crit_chance(t.crit_chance, stats.get_stat(Stats.CRIT_CHANCE))
+	if weapon.data.beam:
+		raw_crit += weapon.data.beam_crit_max * BEAM_STREAK_SHARE
+	var crit: float = 0.0 if player.has_rule(Player.Rule.NO_CRIT) else minf(1.0, raw_crit)
 	var per_hit: float = hit * (1.0 + crit * (t.crit_multiplier - 1.0))
+	var focus: CritFocusEffect = player.crit_focus
+	if focus != null:
+		var crit_factor: float = t.crit_multiplier * (1.0 + maxf(0.0, raw_crit - 1.0) * focus.overflow_ratio) \
+			* (1.0 + (focus.mark_bonus - 1.0) * crit * FOCUS_SHARE)
+		per_hit = hit * ((1.0 - crit) * focus.non_crit_factor + crit * crit_factor)
+	per_hit *= player.weapon_damage_factor
 	var range_gain: float = weapon.get_range() / maxf(1.0, CombatMath.effective_range(t.range, 0.0, weapon.data.is_melee())) - 1.0
 	if weapon.data.is_melee():
 		per_hit *= 1.0 + clampf(range_gain * MELEE_RANGE_DPS_FACTOR, -RANGE_EFFECT_MAX, RANGE_EFFECT_MAX)

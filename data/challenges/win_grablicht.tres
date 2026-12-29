@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChallengeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/challenge_data.gd" id="e1"]
+[ext_resource type="Resource" path="res://data/characters/grablicht.tres" id="e2"]
+[ext_resource type="Resource" path="res://data/items/grabgesteck.tres" id="e3"]
+
+[resource]
+script = ExtResource("e1")
+id = &"win_grablicht"
+condition = 7
+character = ExtResource("e2")
+reward_item = ExtResource("e3")

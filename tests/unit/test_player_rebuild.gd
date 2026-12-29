@@ -124,7 +124,7 @@ func _assert_same(actual: Dictionary, expected: Dictionary, context: String) -> 
 
 func test_rebuild_matches_normal_build_for_every_character() -> void:
 	var characters: Array[CharacterData] = Unlocks.all_characters()
-	assert_eq(characters.size(), 22)
+	assert_eq(characters.size(), 27)
 	for character: CharacterData in characters:
 		GameState.start_run(72)
 		GameState.phase = GameState.Phase.SHOP

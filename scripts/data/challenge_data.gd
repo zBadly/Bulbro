@@ -33,6 +33,11 @@ enum Condition {
 	WIN_MAX_WEAPONS, ## Run gewinnen, nie mehr als `value` Waffen gleichzeitig
 	BOSS_KILL_TIME, ## einen Boss höchstens `value` Sekunden nach seinem Erscheinen besiegen
 	ENDLESS_WAVE, ## im Endlos-Modus diese Gesamtwelle erreichen (21 = Endlos 1)
+	# Phase 16, Stufe 2 (neue Charaktere)
+	REACH_WAVE_WITH_CHARACTER, ## mit `character` diese Welle erreichen
+	REACH_WAVE_ONE_WEAPON, ## diese Welle erreichen, ohne je mehr als eine Waffe zu tragen
+	CRIT_PCT, ## in einem Run diese Krit-Chance (in %) erreichen
+	WIN_DISTINCT_CLASSES, ## Run gewinnen, in dem Waffen aus so vielen verschiedenen Klassen gleichzeitig getragen wurden
 }
 
 @export var id: StringName
@@ -53,7 +58,7 @@ enum Condition {
 ## Siegbedingungen werden ausschließlich am Run-Ende geprüft.
 func needs_victory() -> bool:
 	return condition in [Condition.WIN_PRIMITIVE_ONLY, Condition.WIN_WITH_CHARACTER, Condition.WIN_ELEMENTAL,
-		Condition.WIN_NO_REROLL, Condition.WIN_MAX_WEAPONS]
+		Condition.WIN_NO_REROLL, Condition.WIN_MAX_WEAPONS, Condition.WIN_DISTINCT_CLASSES]
 
 
 func needs_run_end() -> bool:
@@ -122,6 +127,14 @@ func current_value(ctx: ChallengeContext) -> float:
 			return run.lifesteal_healed
 		Condition.WAVE_SAME_WEAPONS:
 			return run.max_same_weapons
+		Condition.REACH_WAVE_WITH_CHARACTER:
+			return ctx.current_wave if character != null and character.id == ctx.character_id else 0.0
+		Condition.REACH_WAVE_ONE_WEAPON:
+			return ctx.current_wave if run.max_weapons <= 1 else 0.0
+		Condition.CRIT_PCT:
+			return run.max_crit_pct
+		Condition.WIN_DISTINCT_CLASSES:
+			return run.max_classes
 		Condition.RUN_VALUE:
 			return run.value_of(stat_key)
 		Condition.WON_DIFFICULTIES:
@@ -156,6 +169,8 @@ func is_met(ctx: ChallengeContext) -> bool:
 			return ctx.victory and ctx.run.rerolls == 0
 		Condition.WIN_MAX_WEAPONS:
 			return ctx.victory and ctx.run.max_weapons <= value
+		Condition.WIN_DISTINCT_CLASSES:
+			return ctx.victory and ctx.run.max_classes >= value
 		Condition.BOSS_KILL_TIME:
 			return ctx.run.fastest_boss_kill > 0.0 and ctx.run.fastest_boss_kill <= value
 		Condition.COLLECTION:
@@ -178,6 +193,8 @@ func condition_text() -> String:
 	var text: String = TextFormat.t("CHALLENGE_%d" % condition)
 	if condition == Condition.WIN_WITH_CHARACTER:
 		return text % TextFormat.t(character.name_key)
+	if condition == Condition.REACH_WAVE_WITH_CHARACTER:
+		return text % [TextFormat.t(character.name_key), TextFormat.number(value)]
 	if condition == Condition.TOTAL_WEAPON_KILLS:
 		return text % [TextFormat.number(value), TextFormat.t(weapon.name_key)]
 	return text % TextFormat.number(value) if text.contains("%s") else text

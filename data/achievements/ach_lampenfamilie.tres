@@ -7,7 +7,7 @@
 script = ExtResource("1_ach")
 id = &"ach_lampenfamilie"
 condition = 21
-value = 22.0
+value = 27.0
 name_key = "ACH_LAMPENFAMILIE"
 description_key = "ACH_LAMPENFAMILIE_DESC"
 icon = ExtResource("2_icon")

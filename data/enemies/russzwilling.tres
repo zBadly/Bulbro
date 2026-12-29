@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://art/enemies/russzwilling.svg" id="3_tex"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/russzwilling_blink.svg" id="fig_blink"]
 [ext_resource type="Texture2D" path="res://art/enemies/anim/russzwilling_wobble.svg" id="fig_wobble"]
+[ext_resource type="Texture2D" path="res://art/allies/servants/russzwilling.svg" id="servant_tex"]
 
 [sub_resource type="Resource" id="Resource_beh"]
 script = ExtResource("1_beh")
@@ -18,6 +19,7 @@ tether_color = Color(0.42, 0.25, 0.65, 0.85)
 
 [resource]
 script = ExtResource("2_data")
+servant_texture = ExtResource("servant_tex")
 counter_key = "COUNTER_ENEMY_RUSSZWILLING"
 behavior_key = "BEHAVIOR_ENEMY_RUSSZWILLING"
 lore_text = "LORE_ENEMY_RUSSZWILLING"
