@@ -923,7 +923,34 @@ Prüfungen:
 - Tests: `tests/unit/test_stage2_characters.gd`; Zähl-Tests angepasst (27 Charaktere, 24 Waffen, 63 Items, 49 Challenges, 49 Achievements).
 - Bilder: [Silhouetten](art_study/stufe2_etappe1_silhouetten.png), [Figuren](art_study/stufe2_etappe1_figuren.png), [Diener](art_study/stufe2_etappe1_diener.png), [Waffen und Items](art_study/stufe2_etappe1_waffen_items.png), [Szene Grablicht](art_study/stufe2_etappe1_szene_grablicht.png), [Szene Brennlinse](art_study/stufe2_etappe1_szene_brennlinse.png), [Auswahl](art_study/stufe2_etappe1_auswahl.png).
 
-Offen: Balancing-Tabelle zu Etappe 1 (STOPP für das OK), danach Etappe 2.
+### Balancing-Runde Etappe 1 (29.12.2026, wartet auf OK)
+
+Simulator, 150 Runs je Paar, Siegquote S0 / S3 / S5. Ziel wie in der Startwaffen-Runde (Schnitt 80 / 48 / 22 %). Varianten nur per `--set`, nichts geändert.
+
+| Charakter | Startwaffe | Jetzt | Vorschlag | Änderung |
+|---|---|---|---|---|
+| Signalfeuer | Funkenpistole | 35 / 6 / 1 | 85 / 55 / 18 | Schaden +150 → +300 %, Angriffstempo +50 → +75 %, Tempo -20 → -10 % |
+| Signalfeuer | Leuchtrakete | 28 / 2 / 1 | 83 / 45 / 11 | (wie oben) |
+| Signalfeuer | Taschenlampenstrahl | 19 / 2 / 1 | 73 / 36 / 9 | (wie oben) |
+| Signalfeuer | Lampenhammer | 19 / 2 / 0 | 71 / 31 / 7 | (wie oben) |
+| Hochvoltbirne | Blitzwerfer | 97 / 87 / 56 | 97 / 81 / 49 | Schaden je Stapel 6 → 4 % |
+| Hochvoltbirne | Prisma | 95 / 62 / 29 | 89 / 49 / 19 | (wie oben) |
+| Hochvoltbirne | Lampenhammer | 43 / 7 / 0 | 33 / 3 / 0 | (Nahkampf-Falle, siehe offene Runde) |
+| Grablicht | Seelenlaterne | 59 / 23 / 4 | 78 / 41 / 14 | Dieneranteil 35 → 60 %, Waffenschaden -20 % → 0 % |
+| Grablicht | Dornenranke | 17 / 1 / 0 | 37 / 8 / 1 | (wie oben) |
+| Grablicht | Totenglocke | 13 / 3 / 0 | 55 / 17 / 6 | dazu Totenglocke neu |
+| Brennglas | Brennlinse | 64 / 26 / 6 | 78 / 43 / 22 | ohne Krit -40 → -20 %, Brennpunkt +50 → +100 %, Krit-Modifikationen +50 → +75 % |
+| Brennglas | Glasscherbe | 48 / 10 / 3 | 71 / 27 / 7 | (wie oben) |
+| Brennglas | Laserpointer | 36 / 4 / 1 | 63 / 17 / 5 | (wie oben) |
+| Ampel | Funkenpistole | 84 / 48 / 19 | 85 / 51 / 22 | Rot +40 → +50 % Schaden, Gelb +20 → +25 % Krit (optional) |
+| Ampel | Kabelpeitsche | 77 / 37 / 14 | 77 / 41 / 15 | (wie oben) |
+| Ampel | Lampenhammer | 40 / 5 / 1 | 43 / 5 / 1 | (Nahkampf-Falle) |
+
+Totenglocke als Waffe (Standardbirne): jetzt 5 / 1 / 0 (Kabelpeitsche 67 / 29 / 5). Im Radius 130 stehen zu selten Gegner. Vorschlag: Radius 130 → 180 (Tier I–IV 180/185/190/195), Schaden 9/14/20/29 → 14/21/30/44, Abklingzeit 1,5 → 1,3 s: 42 / 5 / 1. Feldmessung bei Radius 180: 1,42 / 0,90 / 1,30 / 1,65 Treffer je Schlag. Sie bleibt eine Nahkampfwaffe und hängt wie Lampenhammer am noch unbestätigten Nahkampf-Faktor 2,0.
+
+Modellkorrektur (schon umgesetzt, keine Spielwerte): Charaktere mit weniger als 6 Slots steigern das Tier schneller und geben gespartes Waffengeld anteilig in Items (`SLOT_TIER_SPEEDUP` 0,5, `FREED_WEAPON_BUDGET` 0,3). Signalfeuer vorher 3 / 0 / 0.
+
+Offen: Etappe 2 nach dem OK.
 
 ## Nächste Schritte (Stand 29.12.2026)
 
