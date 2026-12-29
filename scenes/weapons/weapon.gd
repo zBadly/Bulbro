@@ -133,7 +133,8 @@ func _physics_process(delta: float) -> void:
 		_process_melee_hits()
 		return
 	_retarget_left -= delta
-	if _retarget_left <= 0.0 or not _is_valid_target(_target):
+	# Erst die Instanz prüfen: ein freigegebener Gegner (z. B. Klecks-Teil, Trugbild) scheitert schon am typisierten Parameter
+	if _retarget_left <= 0.0 or not is_instance_valid(_target) or not _is_valid_target(_target):
 		_target = _find_target()
 		_retarget_left = COMBAT.target_refresh_interval
 	if player.manual_aim:
@@ -226,7 +227,8 @@ func _roll_damage() -> DamageInfo:
 		base, CombatMath.scaling_bonus(t.scalings, s), s.get_stat(Stats.DAMAGE_PCT), t.crit_multiplier if crit else 1.0)
 	var factor: float = damage_factor * player.weapon_damage_factor
 	if player.crit_focus != null:
-		factor *= player.crit_focus.damage_factor(player, _target, crit, chance)
+		var focus_target: Object = _target if is_instance_valid(_target) else null
+		factor *= player.crit_focus.damage_factor(player, focus_target, crit, chance)
 	if factor != 1.0:
 		amount = maxi(CombatMath.MIN_DAMAGE, roundi(amount * factor))
 	if _bonus_factor != 1.0:

@@ -200,6 +200,12 @@ func _check_field(difficulty: DifficultyData) -> void:
 				wave, result["build"], result["model"], result["real"], SimCheck.deviation(result) * 100.0])
 		table.targets[weapon_data.id] = values
 	if "--apply" in OS.get_cmdline_user_args() and _only_weapons.is_empty():
+		# Nur Wellen und Treffer je Angriff ersetzen; Verteidigung (auch "human") und Brand bleiben erhalten
+		var saved: SimCalibration = CharacterSim.calibration()
+		if saved != null:
+			saved.waves = table.waves
+			saved.targets = table.targets
+			table = saved
 		var err: Error = ResourceSaver.save(table, CharacterSim.CALIBRATION_PATH)
 		print("Kalibrierung gespeichert: %s (%s)" % [CharacterSim.CALIBRATION_PATH, error_string(err)])
 	elif "--add" in OS.get_cmdline_user_args() and not _only_weapons.is_empty():

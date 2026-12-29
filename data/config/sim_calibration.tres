@@ -6,35 +6,35 @@
 script = ExtResource("1_6oqef")
 waves = Array[int]([3, 8, 13, 18])
 targets = Dictionary[StringName, PackedFloat32Array]({
-&"ast": PackedFloat32Array(1.18, 0.97, 0.9, 1.09),
-&"batterie_schleuder": PackedFloat32Array(0.7, 0.69, 0.75, 0.79),
-&"blitzwerfer": PackedFloat32Array(1.51, 1, 0.88, 1.06),
-&"brennlinse": PackedFloat32Array(0.43, 0.45, 0.25, 0.26),
-&"dornenranke": PackedFloat32Array(1.37, 1, 1.14, 1.3),
-&"feuerzeugwerfer": PackedFloat32Array(1.56, 1.04, 1.05, 1.06),
-&"funkenfaust": PackedFloat32Array(1.24, 1.13, 1.26, 1.23),
-&"funkenpistole": PackedFloat32Array(0.73, 0.59, 0.64, 0.64),
-&"funkensieb": PackedFloat32Array(1.66, 1.35, 1.38, 1.73),
-&"glasscherbe": PackedFloat32Array(1.03, 0.81, 0.89, 0.9),
-&"gluehwuermchen_stab": PackedFloat32Array(0.45, 0.55, 0.53, 0.55),
-&"heilstrahl": PackedFloat32Array(0.33, 0.5, 0.55, 0.55),
-&"kabelpeitsche": PackedFloat32Array(1.27, 1, 0.82, 1.06),
-&"kristallstab": PackedFloat32Array(0.67, 0.52, 0.53, 0.58),
-&"lampenhammer": PackedFloat32Array(0.44, 0.42, 0.46, 0.54),
-&"laserpointer": PackedFloat32Array(0.63, 0.59, 0.55, 0.56),
-&"leuchtrakete": PackedFloat32Array(0.72, 0.54, 0.56, 0.71),
-&"loetkolben": PackedFloat32Array(1.03, 1.25, 1.11, 1.24),
-&"prisma": PackedFloat32Array(1.21, 0.93, 1.02, 1.07),
-&"schraubenzieher": PackedFloat32Array(1.1, 0.73, 0.86, 1.14),
-&"seelenlaterne": PackedFloat32Array(0.28, 0.43, 0.46, 0.5),
-&"taschenlampenstrahl": PackedFloat32Array(0.83, 0.64, 0.67, 0.6),
-&"totenglocke": PackedFloat32Array(0.86, 0.88, 1.02, 1.54),
-&"voodoo_nadel": PackedFloat32Array(1.16, 0.88, 0.96, 1.01)
+&"ast": PackedFloat32Array(1.17, 1.24, 1.19, 0.97),
+&"batterie_schleuder": PackedFloat32Array(0.71, 0.81, 0.84, 0.84),
+&"blitzwerfer": PackedFloat32Array(1.44, 1.07, 1.07, 1.15),
+&"brennlinse": PackedFloat32Array(0.44, 0.48, 0.22, 0.46),
+&"dornenranke": PackedFloat32Array(1.32, 1.12, 1.17, 1.13),
+&"feuerzeugwerfer": PackedFloat32Array(2.58, 1.59, 1.79, 2.02),
+&"funkenfaust": PackedFloat32Array(1.43, 1.09, 1.41, 1.37),
+&"funkenpistole": PackedFloat32Array(0.77, 0.69, 0.64, 0.73),
+&"funkensieb": PackedFloat32Array(0.89, 1.05, 1.22, 1.34),
+&"glasscherbe": PackedFloat32Array(0.94, 0.78, 0.81, 0.86),
+&"gluehwuermchen_stab": PackedFloat32Array(0.37, 0.57, 0.47, 0.58),
+&"heilstrahl": PackedFloat32Array(0.35, 0.53, 0.55, 0.55),
+&"kabelpeitsche": PackedFloat32Array(0.63, 0.79, 0.7, 0.89),
+&"kristallstab": PackedFloat32Array(0.59, 0.5, 0.41, 0.53),
+&"lampenhammer": PackedFloat32Array(0.28, 0.39, 0.46, 0.49),
+&"laserpointer": PackedFloat32Array(0.7, 0.6, 0.51, 0.54),
+&"leuchtrakete": PackedFloat32Array(0.79, 0.63, 0.64, 0.81),
+&"loetkolben": PackedFloat32Array(1.11, 1, 0.91, 1.12),
+&"prisma": PackedFloat32Array(1.28, 1.14, 1.07, 1.26),
+&"schraubenzieher": PackedFloat32Array(0.75, 0.74, 0.8, 0.99),
+&"seelenlaterne": PackedFloat32Array(0.35, 0.5, 0.46, 0.53),
+&"taschenlampenstrahl": PackedFloat32Array(0.83, 0.71, 0.6, 0.68),
+&"totenglocke": PackedFloat32Array(0.53, 0.72, 1.03, 1.19),
+&"voodoo_nadel": PackedFloat32Array(1.24, 1.14, 0.97, 1.15)
 })
 defense = Dictionary[StringName, PackedFloat32Array]({
-&"evasive": PackedFloat32Array(0.027, 0.8, 0.6),
 &"human": PackedFloat32Array(0.111, 0.86, 2),
-&"square": PackedFloat32Array(0.285, 0.9, 0.9)
+&"evasive": PackedFloat32Array(0.032, 0.3, 1),
+&"square": PackedFloat32Array(0.412, 0.3, 0.6)
 })
 burn = PackedFloat32Array(0.1, 0.09, 0.16, 0.15)
 burning_kill = PackedFloat32Array(0.58, 0.23, 0.17, 0.17)

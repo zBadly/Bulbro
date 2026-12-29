@@ -952,6 +952,31 @@ Modellkorrektur (schon umgesetzt, keine Spielwerte): Charaktere mit weniger als 
 
 **Entscheidung des Spielers (29.12.):** alle Vorschläge übernommen (Hochvoltbirne 4 % je Stapel, Ampel-Variante), Ampel-Freischaltung mit 6 Klassen bleibt. Totenglocke Abklingzeit je Tier 1,3 / 1,3 / 1,2 / 1,1 s. Dornenranke beim Grablicht ersetzt; Kandidaten mit den neuen Werten (S0 / S3 / S5): Seelenlaterne 79 / 42 / 16, **Glühwürmchen-Stab 73 / 35 / 12 (gewählt)**, Voodoo-Nadel 78 / 44 / 21 (steht auf der Liste zu starker Waffen), Kristallstab 75 / 47 / 20, Heilstrahl 61 / 19 / 3, Totenglocke 53 / 15 / 4. Die Blitzwerfer-Runde (auch Hochvoltbirne mit Blitzwerfer) kommt mit dem Nahkampf-Faktor nach den 2 Nahkampf-Runs des Spielers, danach Etappe 2.
 
+### Neue Kalibrierung nach den neuen Gegnern (29.12.2026, wartet auf Entscheidung)
+
+Auftrag: Feld- und Verteidigungs-Kalibrierung neu messen, Schnitt aller 27 Charaktere, Verschiebung der Gesamtschwierigkeit.
+
+Schnitt `--characters` (Zufalls-Startwaffe, 150 Runs, Modell „Mensch“), Siegquote S0 / S3 / S5:
+
+| Stand | 22 bisherige Charaktere | 5 neue | alle 27 |
+|---|---|---|---|
+| vor den neuen Gegnern (Commit `bc3f746`, Worktree) | 80 / 48 / 22 | – | – |
+| neue Gegner, alte Kalibrierung | 73 / 36 / 14 | 72 / 36 / 13 | 73 / 36 / 14 |
+| neue Gegner, neue Kalibrierung („Mensch“ unverändert) | 72 / 38 / 17 | 70 / 36 / 15 | **72 / 37 / 17** |
+| dazu „Mensch“ +20 % Treffer (wie gemessen beim Quadrat-Bot) | 60 / 22 / 8 | 55 / 24 / 8 | 59 / 23 / 8 |
+
+Befund:
+- **Die neuen Gegner machen das Spiel spürbar schwerer.** Ursache: Sie kommen ab Welle 5 zusätzlich zu den bisherigen Gegnern, statt einen Teil zu ersetzen. Ab Welle 7 sind es rund 9 % mehr Gegner mit 20–38 % mehr Gesamt-HP (Welle 10: 4.135 → 5.719 HP, Welle 19: 37.401 → 45.121).
+- Offensive (Treffer je Angriff) im Mittel fast gleich (Wellen 3/8/13/18: ×0,96 / 1,06 / 1,02 / 1,06), einzelne Waffen streuen (Feuerzeugwerfer höher, Kabelpeitsche niedriger). Totenglocke mit den neuen Werten 0,53 / 0,72 / 1,03 / 1,19 (mehr Overkill durch höheren Schaden).
+- Verteidigung: Der Quadrat-Bot wird in den neuen Wellen öfter angegriffen (0,231 → 0,278 Versuche/s, +20 %), der Ausweich-Bot 0,018 → 0,028 (wenige Treffer, unsicher). Beide Fits landen am Rand des Suchbereichs (Exponent 0,30): Der Druck hängt in den neuen Wellen kaum noch vom DPS-Verhältnis ab (Fähigkeiten wie Teerspur, Sprung, Lichtfresser treffen auch gut aufgestellte Spieler). Neue Bot-Werte gespeichert, „Mensch“ (0,111 / 0,86 / 2,0) bleibt, bis die Nahkampf-Runs des Spielers vorliegen.
+- Grablicht mit Zufalls-Startwaffe jetzt 70 / 29 / 10 (Totenglocke-Messung niedriger), Hochvoltbirne 64 / 46 / 27.
+
+Nebenbei behoben:
+- `Weapon`: Ein freigegebenes Ziel (Leuchtkristall wird beim Zerstören gelöscht) scheiterte am typisierten Parameter von `_is_valid_target` (SCRIPT ERROR im Spiel möglich); jetzt vorher `is_instance_valid`, ebenso beim Brennpunkt-Ziel.
+- `sim_check -- field --apply` begann mit einer leeren Tabelle und löschte Verteidigung („human“) und Brand-Kalibrierung; jetzt werden nur Wellen und Treffer je Angriff ersetzt. „human“ und Brand aus der Sicherung wiederhergestellt.
+
+**Entscheidung nötig:** Gesamtschwierigkeit lassen (jetzt 72 / 37 / 17) oder die Wellen-Last zurücknehmen (neue Gegner ersetzen einen Teil der bisherigen), Ziel wieder etwa 80 / 48 / 22.
+
 ## Nächste Schritte (Stand 29.12.2026)
 
 1. ~~Restliche Grafiken im neuen Stil~~ (erledigt 29.12., siehe oben).
