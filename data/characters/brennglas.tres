@@ -18,13 +18,13 @@
 script = ExtResource("e2")
 overflow_ratio = 1.0
 mark_duration = 2.0
-mark_bonus = 1.5
-non_crit_factor = 0.6
+mark_bonus = 2.0
+non_crit_factor = 0.8
 
 [sub_resource type="Resource" id="s2"]
 script = ExtResource("e3")
 stat = &"crit_chance"
-value = 50.0
+value = 75.0
 kind = 2
 
 [sub_resource type="Resource" id="s3"]

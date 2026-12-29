@@ -923,7 +923,7 @@ Prüfungen:
 - Tests: `tests/unit/test_stage2_characters.gd`; Zähl-Tests angepasst (27 Charaktere, 24 Waffen, 63 Items, 49 Challenges, 49 Achievements).
 - Bilder: [Silhouetten](art_study/stufe2_etappe1_silhouetten.png), [Figuren](art_study/stufe2_etappe1_figuren.png), [Diener](art_study/stufe2_etappe1_diener.png), [Waffen und Items](art_study/stufe2_etappe1_waffen_items.png), [Szene Grablicht](art_study/stufe2_etappe1_szene_grablicht.png), [Szene Brennlinse](art_study/stufe2_etappe1_szene_brennlinse.png), [Auswahl](art_study/stufe2_etappe1_auswahl.png).
 
-### Balancing-Runde Etappe 1 (29.12.2026, wartet auf OK)
+### Balancing-Runde Etappe 1 (29.12.2026, übernommen)
 
 Simulator, 150 Runs je Paar, Siegquote S0 / S3 / S5. Ziel wie in der Startwaffen-Runde (Schnitt 80 / 48 / 22 %). Varianten nur per `--set`, nichts geändert.
 
@@ -950,7 +950,7 @@ Totenglocke als Waffe (Standardbirne): jetzt 5 / 1 / 0 (Kabelpeitsche 67 / 29 / 
 
 Modellkorrektur (schon umgesetzt, keine Spielwerte): Charaktere mit weniger als 6 Slots steigern das Tier schneller und geben gespartes Waffengeld anteilig in Items (`SLOT_TIER_SPEEDUP` 0,5, `FREED_WEAPON_BUDGET` 0,3). Signalfeuer vorher 3 / 0 / 0.
 
-Offen: Etappe 2 nach dem OK.
+**Entscheidung des Spielers (29.12.):** alle Vorschläge übernommen (Hochvoltbirne 4 % je Stapel, Ampel-Variante), Ampel-Freischaltung mit 6 Klassen bleibt. Totenglocke Abklingzeit je Tier 1,3 / 1,3 / 1,2 / 1,1 s. Dornenranke beim Grablicht ersetzt; Kandidaten mit den neuen Werten (S0 / S3 / S5): Seelenlaterne 79 / 42 / 16, **Glühwürmchen-Stab 73 / 35 / 12 (gewählt)**, Voodoo-Nadel 78 / 44 / 21 (steht auf der Liste zu starker Waffen), Kristallstab 75 / 47 / 20, Heilstrahl 61 / 19 / 3, Totenglocke 53 / 15 / 4. Die Blitzwerfer-Runde (auch Hochvoltbirne mit Blitzwerfer) kommt mit dem Nahkampf-Faktor nach den 2 Nahkampf-Runs des Spielers, danach Etappe 2.
 
 ## Nächste Schritte (Stand 29.12.2026)
 

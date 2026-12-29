@@ -3,11 +3,10 @@
 [ext_resource type="Script" path="res://scripts/data/character_data.gd" id="e1"]
 [ext_resource type="Script" path="res://scripts/data/ally_look.gd" id="e2"]
 [ext_resource type="Script" path="res://scripts/data/effects/servant_effect.gd" id="e3"]
-[ext_resource type="Script" path="res://scripts/data/effects/weapon_damage_effect.gd" id="e4"]
 [ext_resource type="Script" path="res://scripts/data/stat_modifier.gd" id="e5"]
 [ext_resource type="Script" path="res://scripts/data/stat_effect.gd" id="e6"]
 [ext_resource type="Resource" path="res://data/weapons/seelenlaterne.tres" id="e7"]
-[ext_resource type="Resource" path="res://data/weapons/dornenranke.tres" id="e8"]
+[ext_resource type="Resource" path="res://data/weapons/gluehwuermchen_stab.tres" id="e8"]
 [ext_resource type="Resource" path="res://data/weapons/totenglocke.tres" id="e9"]
 [ext_resource type="Texture2D" path="res://art/characters/grablicht.svg" id="e10"]
 [ext_resource type="Texture2D" path="res://art/characters/anim/grablicht_wobble.svg" id="e11"]
@@ -27,16 +26,12 @@ trail_color = Color(0.7, 1, 0.8, 0.7)
 [sub_resource type="Resource" id="s2"]
 script = ExtResource("e3")
 max_servants = 6
-contact_share = 0.35
+contact_share = 0.6
 scalings = Dictionary[StringName, float]({
 &"elemental_dmg": 0.5
 })
 rise_radius = 80.0
 look = SubResource("s1")
-
-[sub_resource type="Resource" id="s3"]
-script = ExtResource("e4")
-factor = 0.8
 
 [sub_resource type="Resource" id="s4"]
 script = ExtResource("e5")
@@ -56,11 +51,11 @@ texture = ExtResource("e10")
 anim_frames = Array[Texture2D]([ExtResource("e11")])
 blink_texture = ExtResource("e12")
 portrait = ExtResource("e13")
-effects = Array[ExtResource("e14")]([SubResource("s2"), SubResource("s3"), SubResource("s5")])
+effects = Array[ExtResource("e14")]([SubResource("s2"), SubResource("s5")])
 starting_weapons = Array[ExtResource("e15")]([ExtResource("e7"), ExtResource("e8"), ExtResource("e9")])
 start_weapon_hints = Dictionary[StringName, String]({
 &"seelenlaterne": "HINT_GRABLICHT_SEELENLATERNE",
-&"dornenranke": "HINT_GRABLICHT_DORNENRANKE",
+&"gluehwuermchen_stab": "HINT_GRABLICHT_GLUEHWUERMCHEN_STAB",
 &"totenglocke": "HINT_GRABLICHT_TOTENGLOCKE"
 })
 weapon_slots = 6

@@ -72,9 +72,9 @@ func test_characters_are_complete_locked_and_have_win_items() -> void:
 
 # --- Grablicht ---
 
-func test_grablicht_weakens_weapons_and_max_hp_modifications() -> void:
+func test_grablicht_weakens_max_hp_modifications_only() -> void:
 	var player: Player = _player("grablicht")
-	assert_almost_eq(player.weapon_damage_factor, 0.8, 0.001)
+	assert_almost_eq(player.weapon_damage_factor, 1.0, 0.001, "Waffenschaden unverändert (Balancing 29.12.)")
 	player.stats.add_modifier(StatModifier.create(Stats.MAX_HP, 10.0))
 	var standard: Player = _player("standardbirne")
 	standard.stats.add_modifier(StatModifier.create(Stats.MAX_HP, 10.0))
@@ -174,15 +174,15 @@ func test_brennglas_crit_rules() -> void:
 	assert_not_null(focus)
 	var target: Node = Node.new()
 	add_child_autofree(target)
-	assert_almost_eq(focus.damage_factor(player, target, false, 0.5), 0.6, 0.001, "ohne Krit -40 %")
+	assert_almost_eq(focus.damage_factor(player, target, false, 0.5), 0.8, 0.001, "ohne Krit -20 %")
 	assert_almost_eq(focus.damage_factor(player, target, true, 1.3), 1.3, 0.001, "30 % über 100 werden Krit-Schaden")
-	assert_almost_eq(focus.damage_factor(player, target, true, 1.0), 1.5, 0.001, "Brennpunkt: nächster Krit +50 %")
-	assert_almost_eq(focus.damage_factor(player, target, true, 1.0), 1.5, 0.001, "der Krit markiert erneut")
+	assert_almost_eq(focus.damage_factor(player, target, true, 1.0), 2.0, 0.001, "Brennpunkt: nächster Krit +100 %")
+	assert_almost_eq(focus.damage_factor(player, target, true, 1.0), 2.0, 0.001, "der Krit markiert erneut")
 	var standard: Player = _player("standardbirne")
 	standard.stats.add_modifier(StatModifier.create(Stats.CRIT_CHANCE, 10.0))
 	player.stats.add_modifier(StatModifier.create(Stats.CRIT_CHANCE, 10.0))
-	assert_almost_eq(player.stats.get_stat(Stats.CRIT_CHANCE) - standard.stats.get_stat(Stats.CRIT_CHANCE), 5.0, 0.01,
-		"Krit-Modifikationen +50 %")
+	assert_almost_eq(player.stats.get_stat(Stats.CRIT_CHANCE) - standard.stats.get_stat(Stats.CRIT_CHANCE), 7.5, 0.01,
+		"Krit-Modifikationen +75 %")
 
 
 # --- Hochvoltbirne ---

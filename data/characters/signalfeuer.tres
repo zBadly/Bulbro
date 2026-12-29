@@ -17,12 +17,12 @@
 [sub_resource type="Resource" id="s1"]
 script = ExtResource("e2")
 stat = &"damage_pct"
-value = 150.0
+value = 300.0
 
 [sub_resource type="Resource" id="s2"]
 script = ExtResource("e2")
 stat = &"attack_speed"
-value = 50.0
+value = 75.0
 
 [sub_resource type="Resource" id="s3"]
 script = ExtResource("e2")
@@ -37,7 +37,7 @@ value = 1.0
 [sub_resource type="Resource" id="s5"]
 script = ExtResource("e2")
 stat = &"speed"
-value = -20.0
+value = -10.0
 
 [sub_resource type="Resource" id="s6"]
 script = ExtResource("e3")
